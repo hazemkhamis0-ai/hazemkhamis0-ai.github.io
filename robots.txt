@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hazemkhamis0-ai.github.io/sitemap.xml
