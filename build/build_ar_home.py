@@ -21,7 +21,10 @@ TR = [
  "في شراء الإعلانات في مصر والسعودية ودول الخليج. لا أكتفي بتشغيل الإعلانات، بل أبني نظام التتبُّع الذي يقوم عليه قياسها، ليكون كل جنيه وكل ريال محسوبًا بدقة."),
 ("Meta · TikTok · Google Ads · Snapchat — with Pixel, CAPI, GTM, data layer and GA4 owned end-to-end. Available for senior roles and freelance engagements, remote.",
  "ميتا · تيك توك · إعلانات جوجل · سناب شات — مع إدارة كاملة للبكسل وواجهة التحويلات (CAPI) وGoogle Tag Manager وطبقة البيانات وGA4. متاح للأدوار القيادية والتعاقدات المستقلة، عن بُعد."),
-("Start a conversation →", "ابدأ المحادثة ←"),
+("Message me on WhatsApp →", "راسلني على واتساب ←"),
+(">Email me<", ">راسلني بالبريد<"),
+(">WhatsApp<", ">واتساب<"),
+("Cairo, Egypt (EET) — one tap to chat", "القاهرة، مصر (EET) — بضغطة واحدة"),
 # numbers
 ("Brands grown across EG, KSA, UAE &amp; the wider Gulf", "علامة تجارية نمَت في مصر والسعودية والإمارات ودول الخليج"),
 ("Video views generated across paid and organic campaigns", "مشاهدة فيديو عبر حملات مدفوعة وطبيعية"),
@@ -210,6 +213,12 @@ h = re.sub(r'(<link href=")https://fonts\.googleapis\.com/css2[^"]*(" rel="style
 h = h.replace('href="/videos/"', 'href="/ar/videos/"')
 h = h.replace('<a class="lang" href="/ar/" hreflang="ar">العربية</a>',
               '<a class="lang" href="/" hreflang="en">English</a>')
+h = h.replace('text=Hello%20Hazem%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.',
+              'text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84.')
+ARSOC = ("متخصص في تسويق الأداء — إعلانات مدفوعة وتتبُّع في مصر والسعودية والخليج. "
+         "عائد 5.01x في دراسة حالة Kleen Gaming. ميتا وتيك توك وجوجل وسناب شات.")
+h = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1)+ARSOC+m.group(2), h, count=1)
+h = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")', lambda m: m.group(1)+ARSOC+m.group(2), h, count=1)
 h = h.replace('src="assets/', 'src="/assets/')
 h = h.replace('href="assets/', 'href="/assets/')
 
