@@ -111,7 +111,7 @@ def thumb(v): return f"https://i.ytimg.com/vi/{v['youtube']}/maxresdefault.jpg"
 def index_page(lang, videos):
     t = T[lang]
     url, alt = paths(lang), paths("ar" if lang == "en" else "en")
-    image = f"{SITE}/assets/og-image.jpg"
+    image = f"{SITE}/assets/og-image-v2.jpg"
     if videos:
         items = ",".join(
             f'{{"@type":"ListItem","position":{i+1},"url":"{SITE}{paths(lang, v["slug"])}"}}'
