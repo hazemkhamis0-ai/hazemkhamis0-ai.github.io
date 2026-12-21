@@ -28,6 +28,8 @@ img{max-width:100%}
 .top-links a:hover{color:var(--text);border-color:var(--line-soft)}
 .top-links a.gold{color:#0B0B0E;background:var(--gold);border-color:var(--gold)}
 .top-links a.gold:hover{background:var(--gold2)}
+.top-links a.lang{border-color:var(--line);color:var(--gold2)}
+.top-links a.lang:hover{background:rgba(198,161,91,.12)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--gold2);font-weight:700;border:1px solid var(--line);
   padding:8px 14px;border-radius:999px;margin:0}
@@ -79,7 +81,7 @@ footer a{color:var(--muted);text-decoration:none;padding:8px 4px;display:inline-
 @media (max-width:820px){
   .vgrid{grid-template-columns:1fr;gap:12px}
   .page-head{padding:34px 0 6px}
-  .top-links a:not(.gold){display:none}
+  .top-links a:not(.gold):not(.lang){display:none}
   .article{font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

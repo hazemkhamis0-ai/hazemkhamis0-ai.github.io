@@ -208,6 +208,8 @@ h = re.sub(r'(<link href=")https://fonts\.googleapis\.com/css2[^"]*(" rel="style
            r'\1https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap\2', h, count=1)
 # internal links back to the English site stay absolute
 h = h.replace('href="/videos/"', 'href="/ar/videos/"')
+h = h.replace('<a class="lang" href="/ar/" hreflang="ar">العربية</a>',
+              '<a class="lang" href="/" hreflang="en">English</a>')
 h = h.replace('src="assets/', 'src="/assets/')
 h = h.replace('href="assets/', 'href="/assets/')
 

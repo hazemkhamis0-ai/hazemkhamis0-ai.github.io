@@ -92,6 +92,10 @@
 
 
   .visit-link,.case-name-link{min-height:24px; display:inline-flex; align-items:center}
+
+  /* language switch — always visible, including on mobile */
+  .top-links a.lang{border-color:var(--line);color:var(--gold2)}
+  .top-links a.lang:hover{background:rgba(198,161,91,.12);color:var(--gold2)}
   /* subtle backdrop */
   .bg-glow{
     position:fixed; inset:0; pointer-events:none; z-index:0;
@@ -345,7 +349,7 @@
     .topbar{padding-top:14px; gap:10px}
     .mark-text strong{font-size:13px}
     .mark-text span{font-size:11px}
-    .top-links a:not(.gold){display:none}
+    .top-links a:not(.gold):not(.lang){display:none}
     .top-links a.gold{font-size:13px; padding:9px 14px; min-height:38px}
 
     /* hero: headline + one paragraph + actions; the platforms line is cut */
@@ -467,7 +471,7 @@
       <a href="#work">Case Studies</a>
       <a href="#experience">Experience</a>
       <a href="/videos/">Videos</a>
-      <a href="/ar/" hreflang="ar">العربية</a>
+      <a class="lang" href="/ar/" hreflang="ar">العربية</a>
       <a class="gold" href="mailto:hazem.khamis0@gmail.com">Email Me</a>
     </nav>
   </header>

@@ -83,6 +83,7 @@ def head(lang, title, desc, url, alt_url, image, extra_ld=""):
     <nav class="top-links" aria-label="{t['videos']}">
       <a href="/">{t['home']}</a>
       <a href="{paths(lang)}">{t['videos']}</a>
+      <a class="lang" href="{alt_url}" hreflang="{'ar' if lang=='en' else 'en'}">{'العربية' if lang=='en' else 'English'}</a>
       <a class="gold" href="mailto:hazem.khamis0@gmail.com">{t['email']}</a>
     </nav>
   </header>
