@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hazemkhamis0-ai.github.io/sitemap.xml
+Sitemap: https://hazemkhamis.online/sitemap.xml

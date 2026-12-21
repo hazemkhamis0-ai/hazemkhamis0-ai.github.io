@@ -15,22 +15,22 @@ sitemap.xml           خريطة الموقع
 
 ## خطوات الرفع
 
-1. على GitHub اعمل repo جديد باسم **`hazemkhamis0-ai.github.io`** بالظبط كده، Public.
+1. على GitHub اعمل repo جديد باسم **`hazemkhamis.online`** بالظبط كده، Public.
 2. افتح الريبو → **Add file → Upload files** → اسحب كل الملفات **وفولدر assets** جواه.
    (لو بتستخدم الموبايل: نزّل الـ zip على اللاب الأول — الرفع محتاج سحب فولدر.)
 3. Commit.
 4. **Settings → Pages** → Source: `Deploy from a branch` → Branch: `main` / root → Save.
-5. استنى 1–2 دقيقة → الصفحة تبقى على `https://hazemkhamis0-ai.github.io/`
+5. استنى 1–2 دقيقة → الصفحة تبقى على `https://hazemkhamis.online/`
 
 ## لو هتستخدم دومين تاني
 
 اللينك مكتوب في **6 مكان** في `index.html` + مرة في `robots.txt` + مرة في `sitemap.xml`.
-اعمل Find & Replace لـ `https://hazemkhamis0-ai.github.io` باللينك الجديد (من غير `/` في الآخر).
+اعمل Find & Replace لـ `https://hazemkhamis.online` باللينك الجديد (من غير `/` في الآخر).
 
 ولو دومين خاص (مثلاً hazemkhamis.com):
 - ضيف ملف اسمه `CNAME` جوه الريبو محتواه سطر واحد: `hazemkhamis.com`
 - عند مزوّد الدومين: A records لـ `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- و CNAME للـ `www` يشاور على `hazemkhamis0-ai.github.io`
+- و CNAME للـ `www` يشاور على `hazemkhamis.online`
 - في Settings → Pages فعّل **Enforce HTTPS**
 
 ## بعد الرفع — خطوات الـ SEO
