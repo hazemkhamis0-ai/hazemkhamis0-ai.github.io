@@ -190,6 +190,7 @@ h = re.sub(r'<title>.*?</title>',
 h = re.sub(r'<meta name="description" content="[^"]*" />',
            '<meta name="description" content="متخصص في تسويق الأداء بخبرة 6 سنوات في شراء الإعلانات في مصر والسعودية والخليج. ميتا وتيك توك وجوجل وسناب شات، مع إدارة كاملة للتتبُّع والقياس." />',
            h, count=1)
+h = re.sub(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*" />', '', h)
 h = h.replace('<link rel="canonical" href="https://hazemkhamis.online/" />',
   '<link rel="canonical" href="https://hazemkhamis.online/ar/" />\n'
   '<link rel="alternate" hreflang="en" href="https://hazemkhamis.online/" />\n'
