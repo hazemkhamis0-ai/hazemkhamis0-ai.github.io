@@ -31,8 +31,8 @@ TR = [
 ("ROAS — Kleen Gaming, built from zero ad infrastructure", "عائد على الإنفاق الإعلاني — Kleen Gaming، من دون أي بنية إعلانية سابقة"),
 ("CPA reduction achieved through structure, creative &amp; tracking fixes",
  "انخفاض في تكلفة الاكتساب نتيجة معالجة الهيكل والمحتوى الإعلاني والتتبُّع"),
-("Results from client work 2019–present. Detail for each headline figure is in the case studies below.",
- "نتائج من أعمال فعلية مع عملاء منذ 2019 حتى اليوم. تفاصيل كل رقم واردة في دراسات الحالة أدناه."),
+("Results from client work since 2019, as recorded in my portfolio. Selected figures are detailed in the case studies below.",
+ "نتائج من أعمال فعلية مع عملاء منذ 2019، كما هي موثّقة في ملف أعمالي. وتفاصيل عدد من هذه الأرقام واردة في دراسات الحالة أدناه."),
 ("Brands I've driven growth for", "علامات تجارية حققت لها نموًا"),
 # case studies
 (">Selected Work<", ">أعمال مختارة<"),
