@@ -1,0 +1,12 @@
+{
+  "_readme": "Add one object per video to the list below, then run: python3 build/build_videos.py",
+  "_fields": {
+    "slug": "url part, english letters and dashes only, e.g. meta-capi-setup",
+    "youtube": "the id only, from https://youtu.be/<ID> or watch?v=<ID>",
+    "date": "YYYY-MM-DD",
+    "duration": "ISO 8601, e.g. PT8M30S for 8 min 30 sec",
+    "tags": "3-5 short labels",
+    "en/ar": "title, description (1-2 sentences), body (plain paragraphs, the text Google indexes)"
+  },
+  "videos": []
+}
