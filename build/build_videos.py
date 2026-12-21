@@ -197,7 +197,7 @@ for lang in ("en", "ar"):
         written.append(write(paths(lang, v["slug"]), video_page(lang, v)))
 
 # sitemap
-urls = [(SITE + "/", TODAY, "1.0")]
+urls = [(SITE + "/", TODAY, "1.0"), (SITE + "/ar/", TODAY, "0.9")]
 if videos:
     for lang in ("en", "ar"):
         urls.append((SITE + paths(lang), TODAY, "0.8"))
