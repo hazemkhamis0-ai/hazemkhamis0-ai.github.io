@@ -7,6 +7,33 @@ h = (ROOT / "index.html").read_text(encoding="utf-8")
 
 # ---------- 1. text ----------
 TR = [
+("Largest CPA reduction, through structure, creative &amp; tracking fixes","أعلى خفض تحقق في تكلفة الاكتساب، بمعالجة الهيكل والمحتوى الإعلاني والتتبُّع"),
+(">About<",">نبذة<"),(">Services<",">الخدمات<"),
+("One person for the ads","شخص واحد للإعلانات"),("and the data behind them.","والبيانات التي وراءها."),
+("I started in 2019 moderating pages and moved into media buying account by account. Today I plan, buy and report for brands in Saudi Arabia, the UAE and Egypt.","بدأت عام 2019 بإدارة الصفحات، ثم انتقلت إلى شراء الإعلانات حسابًا بعد حساب. واليوم أخطط الحملات وأديرها وأعدّ تقاريرها لعلامات تجارية في السعودية والإمارات ومصر."),
+("I also set up the Pixel, Conversions API, GTM and GA4 myself. When a number looks wrong, you ask one person, and it gets fixed at the source.","وأُعِدّ بنفسي البكسل وواجهة التحويلات وGTM وGA4. فإذا بدا رقم غير صحيح، تسأل شخصًا واحدًا ويُعالَج الخطأ من مصدره."),
+("Current role","الدور الحالي"),("Senior Media Buyer, Tafasil Co.","مشترٍ إعلاني أول، وكالة تفاصيل"),
+(">Markets<",">الأسواق<"),("Saudi Arabia, UAE, Egypt","السعودية، الإمارات، مصر"),
+(">Industries<",">القطاعات<"),("E-commerce, healthcare, real estate, food &amp; beverage, travel, gaming","التجارة الإلكترونية، الرعاية الصحية، العقارات، الأغذية والمشروبات، السفر، الألعاب"),
+(">Languages<",">اللغات<"),("Arabic (native), English","العربية (لغة أم)، الإنجليزية"),
+("Based in","المقر"),("Cairo, working remotely","القاهرة، والعمل عن بُعد"),
+("Filter results by industry","تصفية النتائج حسب القطاع"),
+("All results","كل النتائج"),("5 case studies","5 دراسات حالة"),(">E-commerce<",">التجارة الإلكترونية<"),("5.01x ROAS<","عائد 5.01x<"),
+("Food &amp; sweets","الأغذية والحلويات"),("7M+ views on TikTok","أكثر من 7 ملايين مشاهدة"),(">Property<",">العقارات<"),("27 EGP per lead","27 جنيهًا للعميل"),
+(">Clinics<",">العيادات<"),("Second branch opened","افتتاح فرع ثانٍ"),
+("Working together","طريقة العمل"),("From first look","من المراجعة الأولى"),("to scale.","إلى التوسّع."),
+("The same four steps on every account, whatever the budget.","الخطوات الأربع نفسها في كل حساب، أيًّا كانت الميزانية."),
+(">Review<",">المراجعة<"),("I go through the account, the offer and the tracking, then tell you plainly what I would fix first.","أراجع الحساب والعرض والتتبُّع، ثم أخبرك بوضوح بما أبدأ بإصلاحه."),
+(">Plan<",">الخطة<"),("Objectives, budget split, audiences and target numbers, written down before any money is spent.","الأهداف وتوزيع الميزانية والجماهير والأرقام المستهدفة، مكتوبة قبل إنفاق أي مبلغ."),
+("Launch and test","الإطلاق والاختبار"),("Tracking is checked first. Then campaigns go live as structured tests of audience, creative and offer.","يُفحص التتبُّع أولًا، ثم تنطلق الحملات كاختبارات منظمة للجمهور والمحتوى الإعلاني والعرض."),
+("Scale and report","التوسّع والتقارير"),("Budget moves to what holds its return. Every month you see what worked, what didn't and what comes next.","تنتقل الميزانية إلى ما يحافظ على عائده. وكل شهر ترى ما نجح وما لم ينجح وما الخطوة التالية."),
+("Your name","الاسم"),("Business or industry","النشاط التجاري"),("Target market","السوق المستهدف"),
+(">Saudi Arabia</option>",">السعودية</option>"),(">UAE</option>",">الإمارات</option>"),(">Egypt</option>",">مصر</option>"),("Other Gulf market","سوق خليجي آخر"),("Somewhere else","سوق آخر"),
+("Monthly ad budget (USD)","الميزانية الإعلانية الشهرية (بالدولار)"),("Under $1,000","أقل من 1,000 دولار"),("$1,000 to $5,000","من 1,000 إلى 5,000 دولار"),("$5,000 to $10,000","من 5,000 إلى 10,000 دولار"),("Over $10,000","أكثر من 10,000 دولار"),("Not decided yet","لم تُحدَّد بعد"),
+("Platforms you want","المنصات المطلوبة"),("<span>Meta</span>","<span>ميتا</span>"),("<span>TikTok</span>","<span>تيك توك</span>"),("<span>Google</span>","<span>جوجل</span>"),("<span>Snapchat</span>","<span>سناب شات</span>"),
+("What do you need to achieve? (optional)","ما الذي تريد تحقيقه؟ (اختياري)"),("Send on WhatsApp","إرسال عبر واتساب"),
+("Opens WhatsApp with your answers filled in. This site stores nothing.","يفتح واتساب وإجاباتك مكتوبة. لا يحفظ الموقع أي بيانات."),
+("Hazem Khamis, Performance Marketer","حازم خميس، متخصص في تسويق الأداء"),
 # nav + identity
 ("Cairo · Egypt &amp; Gulf", "القاهرة · مصر والخليج"),
 (">Results<", ">النتائج<"), (">Brands<", ">العلامات التجارية<"),
@@ -23,8 +50,7 @@ TR = [
  "ميتا · تيك توك · إعلانات جوجل · سناب شات — مع إدارة كاملة للبكسل وواجهة التحويلات (CAPI) وGoogle Tag Manager وطبقة البيانات وGA4. متاح للأدوار القيادية والتعاقدات المستقلة، عن بُعد."),
 ("Message me on WhatsApp →", "راسلني على واتساب ←"),
 (">Download CV (PDF)<", ">تحميل السيرة الذاتية (PDF)<"),
-("CPA reduction, up to — through structure, creative &amp; tracking fixes",
- "انخفاض في تكلفة الاكتساب يصل إلى هذه النسبة، نتيجة معالجة الهيكل والمحتوى الإعلاني والتتبُّع"),
+
 (">Email me<", ">راسلني بالبريد<"),
 (">WhatsApp<", ">واتساب<"),
 ("Cairo, Egypt (EET) — one tap to chat", "القاهرة، مصر (EET) — بضغطة واحدة"),
@@ -216,7 +242,7 @@ h = h.replace('href="/videos/"', 'href="/ar/videos/"')
 h = h.replace('<a class="lang" href="/ar/" hreflang="ar">العربية</a>',
               '<a class="lang" href="/" hreflang="en">English</a>')
 h = h.replace('text=Hello%20Hazem%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.',
-              'text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84.')
+              'text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84.')
 ARSOC = ("متخصص في تسويق الأداء — إعلانات مدفوعة وتتبُّع في مصر والسعودية والخليج. "
          "عائد 5.01x في دراسة حالة Kleen Gaming. ميتا وتيك توك وجوجل وسناب شات.")
 h = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1)+ARSOC+m.group(2), h, count=1)
@@ -228,9 +254,11 @@ h = h.replace('href="assets/', 'href="/assets/')
 RTL = """
 /* ---- Arabic / RTL ---- */
 body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
-h1,h2,h3,.case h3,.contact h2,h1 em{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important;
+h1,h2,h3,.case h3,.contact h2,h1 em,h2 em{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important;
   font-style:normal!important;letter-spacing:0!important;font-weight:700}
 h1{line-height:1.25}
+h2{line-height:1.3}
+h2 em{font-weight:600!important}
 .top-links{justify-content:flex-start}
 .panel li span,.contact-card span{text-align:left}
 .marquee-track{animation-direction:reverse}
@@ -246,6 +274,10 @@ a.brand::after{right:auto;left:12px;content:"\\2196"}
 .mq-item span,.brands-note,.numbers-note{unicode-bidi:plaintext}
 .hero-ctas .btn-ghost{direction:ltr}
 .metric b{direction:ltr;display:inline-block}
+.marquee{direction:ltr}
+.steps li::before{font-family:inherit}
+.filters small{unicode-bidi:plaintext;text-align:start}
+.marquee-track{animation-direction:normal}
 """
 h = h.replace('</style>', RTL + '\n</style>', 1)
 

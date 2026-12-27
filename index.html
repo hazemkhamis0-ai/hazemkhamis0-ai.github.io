@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://hazemkhamis.online/" />
 <meta property="og:title" content="Hazem Khamis — Performance Marketer | Paid Media, Tracking &amp; Analytics" />
 <meta property="og:description" content="Performance marketer — paid media + tracking across Egypt, Saudi Arabia and the Gulf. 5.01x ROAS on the Kleen Gaming case study. Meta, TikTok, Google Ads, Snapchat." />
-<meta property="og:image" content="https://hazemkhamis.online/assets/og-image-v2.jpg" />
+<meta property="og:image" content="https://hazemkhamis.online/assets/og-image-v3.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Hazem Khamis — Performance Marketer. Paid media and tracking. 6 years, 40+ brands, 5.01x average ROAS." />
@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Hazem Khamis — Performance Marketer | Paid Media, Tracking &amp; Analytics" />
 <meta name="twitter:description" content="Performance marketer — paid media + tracking across Egypt, Saudi Arabia and the Gulf. 5.01x ROAS on the Kleen Gaming case study. Meta, TikTok, Google Ads, Snapchat." />
-<meta name="twitter:image" content="https://hazemkhamis.online/assets/og-image-v2.jpg" />
+<meta name="twitter:image" content="https://hazemkhamis.online/assets/og-image-v3.jpg" />
 
 <!-- Icons -->
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -44,7 +44,7 @@
   "@type": "Person",
   "name": "Hazem Khamis",
   "url": "https://hazemkhamis.online/",
-  "image": "https://hazemkhamis.online/assets/og-image-v2.jpg",
+  "image": "https://hazemkhamis.online/assets/og-image-v3.jpg",
   "jobTitle": "Performance Marketer",
   "email": "mailto:hazem.khamis0@gmail.com",
   "telephone": "+201149049805",
@@ -239,7 +239,7 @@
   .contact{
     margin-top:64px; border:1px solid var(--line); border-radius:24px;
     background:radial-gradient(600px 300px at 90% 0%, rgba(198,161,91,.16), transparent 60%), linear-gradient(180deg,#17161A,#121216);
-    padding:36px 28px 28px; text-align:left;
+    padding:36px 28px 28px; text-align:start;
   }
   .contact h2{font-size:clamp(32px,5vw,52px)}
   .contact p{margin:14px 0 0; color:var(--muted); max-width:560px; font-size:16px}
@@ -253,6 +253,46 @@
   .contact-card span{display:block; margin-top:4px; font-size:13px; color:var(--muted)}
   footer{padding:28px 0 36px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; color:var(--muted); font-size:13px}
   footer a{color:var(--muted); text-decoration:none; padding:8px 4px; display:inline-block}
+
+  /* portrait, about, filters, process, brief */
+  .mark-photo{display:none; width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:36px; align-items:center}
+  .hero-grid h1{font-size:clamp(52px,7.4vw,84px)}
+  .portrait{margin:0; border-radius:24px; overflow:hidden; border:1px solid var(--line); position:relative; background:var(--surface)}
+  .portrait img{display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover}
+  .portrait::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 60%,rgba(11,11,14,.75))}
+  .about{display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:start}
+  .about p:not(.sec-label){margin:16px 0 0; color:#CFC9BC; font-size:16.5px; max-width:56ch}
+  .facts{margin:0; border-top:1px solid var(--line-soft)}
+  .facts div{display:grid; grid-template-columns:120px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft)}
+  .facts dt{color:var(--gold2); font-size:14px; font-weight:700}
+  .facts dd{margin:0; font-size:15px}
+  .filters{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px}
+  .filters button{font:inherit; color:var(--text); text-align:start; cursor:pointer; padding:14px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--line-soft)}
+  .filters b{display:block; font-size:15px}
+  .filters small{display:block; margin-top:2px; font-size:12.5px; color:var(--muted)}
+  .filters button:hover{border-color:var(--line)}
+  .filters button[aria-pressed="true"]{border-color:var(--gold); background:rgba(198,161,91,.1)}
+  .filters button:focus-visible,.brief :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .case[hidden]{display:none}
+  .cases.one .case{grid-column:1/-1}
+  .steps{list-style:none; counter-reset:s; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
+  .steps li{counter-increment:s; border-top:1px solid var(--gold); padding-top:16px}
+  .steps li::before{content:counter(s); font-family:"Playfair Display",serif; font-size:26px; line-height:1; color:var(--gold2)}
+  .steps h3{margin:10px 0 0; font-size:17px; font-weight:800}
+  .steps p{margin:6px 0 0; color:var(--muted); font-size:15px}
+  .brief{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px}
+  .brief .wide,.brief fieldset{grid-column:1/-1}
+  .brief label>span,.brief legend{display:block; font-size:14px; font-weight:700; margin-bottom:6px; padding:0}
+  .brief input:not([type=checkbox]),.brief select,.brief textarea{width:100%; font:inherit; font-size:16px; color:var(--text); background:#0E0E12; border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:12px 14px; min-height:48px}
+  .brief fieldset{border:0; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+  .brief fieldset label{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid rgba(255,255,255,.18); border-radius:999px; cursor:pointer}
+  .brief fieldset label>span{margin:0}
+  .brief fieldset label:has(:checked){border-color:var(--gold); background:rgba(198,161,91,.12)}
+  .brief input[type=checkbox]{accent-color:var(--gold); width:17px; height:17px; margin:0}
+  .send{display:flex; align-items:center; flex-wrap:wrap; gap:14px}
+  .send .btn{font-family:inherit; cursor:pointer}
+  .send small{color:var(--muted); font-size:13px}
 
   /* scroll progress */
   .progress{position:fixed; top:0; left:0; height:2px; width:0; background:linear-gradient(90deg, var(--gold-dim), var(--gold2)); z-index:50}
@@ -351,6 +391,19 @@
     .mark-text strong{font-size:13px}
     .mark-text span{font-size:11px}
     .top-links a:not(.gold):not(.lang){display:none}
+    .mark-photo{display:block}
+    .mark{gap:10px}
+    .hero-grid{grid-template-columns:minmax(0,1fr); gap:24px}
+    .hero-grid h1{font-size:44px}
+    .portrait img{aspect-ratio:1/1; object-position:50% 12%}
+    .about{grid-template-columns:1fr; gap:22px}
+    .about p:not(.sec-label){font-size:15px; margin-top:12px}
+    .facts div{grid-template-columns:104px 1fr; padding:11px 0}
+    .filters{display:flex; overflow-x:auto; margin:0 -16px 14px; padding:2px 16px 6px; scrollbar-width:none}
+    .filters button{flex:0 0 auto; padding:10px 14px}
+    .steps{grid-template-columns:1fr; gap:18px}
+    .steps li{padding-top:12px}
+    .brief{grid-template-columns:1fr; gap:14px}
     .top-links a.gold{font-size:13px; padding:9px 14px; min-height:38px}
 
     /* hero: headline + one paragraph + actions; the platforms line is cut */
@@ -464,21 +517,25 @@
 
   <header class="topbar">
     <a class="mark" href="#top" aria-label="Hazem Khamis">
+      <img class="mark-photo" src="assets/hazem-khamis-avatar.webp" width="160" height="160" alt="" />
       <span class="mark-text"><strong>Hazem Khamis</strong><span>Cairo · Egypt &amp; Gulf</span></span>
     </a>
     <nav class="top-links" aria-label="Quick links">
-      <a href="#results">Results</a>
+      <a href="#about">About</a>
+      <a href="#work">Results</a>
+      <a href="#services">Services</a>
       <a href="#brands">Brands</a>
-      <a href="#work">Case Studies</a>
       <a href="#experience">Experience</a>
       <a class="lang" href="/ar/" hreflang="ar">العربية</a>
-      <a class="gold" href="mailto:hazem.khamis0@gmail.com">Email Me</a>
+      <a class="gold" href="https://wa.me/201149049805?text=Hello%20Hazem%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <div class="hero">
+      <div class="hero-grid">
+      <div class="hero-copy">
       <span class="hero-eyebrow"><i></i> Performance Marketing · Paid Media + Tracking</span>
       <h1>Growth you can<br /><em>measure.</em></h1>
       <p class="hero-sub">I'm <strong>Hazem Khamis</strong> — a Performance Marketer with <strong>6 years</strong> buying media across Egypt, Saudi Arabia and the Gulf. I don't just run ads. I build the tracking underneath them, so every pound and riyal is accounted for.</p>
@@ -490,12 +547,15 @@
         <a class="btn btn-ghost" href="/Hazem-Khamis-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
         <a class="btn btn-ghost" href="tel:+201149049805">+20 114 904 9805</a>
       </div>
+      </div>
+      <figure class="portrait"><img src="assets/hazem-khamis.webp" width="880" height="1100" alt="Hazem Khamis, Performance Marketer" fetchpriority="high" /></figure>
+      </div>
 
       <div class="numbers" role="list" aria-label="Headline results">
         <div class="num-cell" role="listitem"><b data-count="40" data-suffix="+">40<span>+</span></b><p>Brands grown across EG, KSA, UAE &amp; the wider Gulf</p></div>
         <div class="num-cell" role="listitem"><b data-count="30" data-suffix="M+">30M<span>+</span></b><p>Video views generated across paid and organic campaigns</p></div>
         <div class="num-cell" role="listitem"><b data-count="5.01" data-decimals="2" data-suffix="x">5.01<span>x</span></b><p>ROAS — Kleen Gaming, built from zero ad infrastructure</p></div>
-        <div class="num-cell" role="listitem"><b data-count="40" data-prefix="−" data-suffix="%">−40<span>%</span></b><p>CPA reduction, up to — through structure, creative &amp; tracking fixes</p></div>
+        <div class="num-cell" role="listitem"><b data-count="40" data-prefix="−" data-suffix="%">−40<span>%</span></b><p>Largest CPA reduction, through structure, creative &amp; tracking fixes</p></div>
       </div>
       <p class="numbers-note">Results from client work since 2019, as recorded in my portfolio. Selected figures are detailed in the case studies below.</p>
 
@@ -522,6 +582,24 @@
     </div>
 
     <!-- CASE STUDIES -->
+    <section id="about">
+      <div class="about">
+        <div>
+          <p class="sec-label">About</p>
+          <h2>One person for the ads <em>and the data behind them.</em></h2>
+          <p>I started in 2019 moderating pages and moved into media buying account by account. Today I plan, buy and report for brands in Saudi Arabia, the UAE and Egypt.</p>
+          <p>I also set up the Pixel, Conversions API, GTM and GA4 myself. When a number looks wrong, you ask one person, and it gets fixed at the source.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Current role</dt><dd>Senior Media Buyer, Tafasil Co.</dd></div>
+          <div><dt>Markets</dt><dd>Saudi Arabia, UAE, Egypt</dd></div>
+          <div><dt>Industries</dt><dd>E-commerce, healthcare, real estate, food &amp; beverage, travel, gaming</dd></div>
+          <div><dt>Languages</dt><dd>Arabic (native), English</dd></div>
+          <div><dt>Based in</dt><dd>Cairo, working remotely</dd></div>
+        </dl>
+      </div>
+    </section>
+
     <section id="work">
       <div class="sec-head">
         <div>
@@ -531,8 +609,15 @@
         <p>Each engagement started with a different problem — no infrastructure, weak delivery, or spend without proof. Here's what changed.</p>
       </div>
 
+      <div class="filters" role="group" aria-label="Filter results by industry">
+        <button type="button" data-f="all" aria-pressed="true"><b>All results</b><small>5 case studies</small></button>
+        <button type="button" data-f="ecom" aria-pressed="false"><b>E-commerce</b><small>5.01x ROAS</small></button>
+        <button type="button" data-f="fnb" aria-pressed="false"><b>Food &amp; sweets</b><small>7M+ views on TikTok</small></button>
+        <button type="button" data-f="realestate" aria-pressed="false"><b>Property</b><small>27 EGP per lead</small></button>
+        <button type="button" data-f="clinic" aria-pressed="false"><b>Clinics</b><small>Second branch opened</small></button>
+      </div>
       <div class="cases">
-        <article class="case featured rv">
+        <article class="case featured rv" data-i="ecom">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.tiktok.com/@kleengaming1?lang=ar" target="_blank" rel="noopener" aria-label="Kleen Gaming — visit the account"><img width="1030" height="914" src="assets/14-kleen-gaming-tiktok-videos-custom-playstation-co.webp" alt="Kleen Gaming TikTok videos — custom PlayStation controllers, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">From the portfolio · TikTok</span>
@@ -557,7 +642,7 @@
           <div class="case-foot"><strong>Takeaway for decision-makers:</strong> infrastructure first, scale second — that's why the ROAS held as spend grew.</div>
         </article>
 
-        <article class="case rv">
+        <article class="case rv" data-i="ecom">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.instagram.com/shapers.shapewear/" target="_blank" rel="noopener" aria-label="Shapers — visit the account"><img width="1035" height="970" src="assets/15-shapers-instagram-profile-86-7k-followers-from-t.webp" alt="Shapers Instagram profile — 86.7K followers, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">From the portfolio · Instagram</span>
@@ -581,7 +666,7 @@
           </div>
         </article>
 
-        <article class="case rv">
+        <article class="case rv" data-i="fnb">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.tiktok.com/@etoilesaudi" target="_blank" rel="noopener" aria-label="Étoile — visit the account"><img width="550" height="745" src="assets/16-toile-desserts-branded-tiktok-content-from-the-p.webp" alt="Étoile desserts — branded TikTok content, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">From the portfolio · TikTok</span>
@@ -605,7 +690,7 @@
           </div>
         </article>
 
-        <article class="case rv">
+        <article class="case rv" data-i="realestate">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.facebook.com/EldohaDevelopment" target="_blank" rel="noopener" aria-label="El Doha Development — visit the account"><img width="1030" height="534" src="assets/17-el-doha-urban-development-brand-cover-from-the-p.webp" alt="El Doha Urban Development brand cover, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">From the portfolio · Facebook</span>
@@ -628,7 +713,7 @@
           </div>
         </article>
 
-        <article class="case rv">
+        <article class="case rv" data-i="clinic">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.facebook.com/DoctorSamarSamir/" target="_blank" rel="noopener" aria-label="Dr. Samar Samir — visit the account"><img width="1030" height="534" src="assets/19-dr-samar-samir-clinic-brand-cover-from-the-portf.webp" alt="Dr. Samar Samir clinic brand cover, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">From the portfolio · Facebook</span>
@@ -709,7 +794,7 @@
     </section>
 
     <!-- SERVICES -->
-    <section id="results">
+    <section id="services">
       <div class="sec-head">
         <div>
           <p class="sec-label">What I Do</p>
@@ -812,11 +897,42 @@
       </div>
     </section>
 
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">Working together</p>
+          <h2>From first look <em>to scale.</em></h2>
+        </div>
+        <p>The same four steps on every account, whatever the budget.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Review</h3><p>I go through the account, the offer and the tracking, then tell you plainly what I would fix first.</p></li>
+        <li><h3>Plan</h3><p>Objectives, budget split, audiences and target numbers, written down before any money is spent.</p></li>
+        <li><h3>Launch and test</h3><p>Tracking is checked first. Then campaigns go live as structured tests of audience, creative and offer.</p></li>
+        <li><h3>Scale and report</h3><p>Budget moves to what holds its return. Every month you see what worked, what didn't and what comes next.</p></li>
+      </ol>
+    </section>
+
     <!-- CONTACT -->
     <div class="contact" id="contact">
       <p class="sec-label" style="margin-bottom:10px">Next Step</p>
       <h2>Have a budget that needs<br /><em>to perform?</em></h2>
       <p>Send me the account, the product, or just the problem. I'll reply with an honest read on what I'd do first — no pitch deck required.</p>
+      <form class="brief" id="brief">
+        <label><span>Your name</span><input name="name" autocomplete="name" required /></label>
+        <label><span>Business or industry</span><input name="biz" autocomplete="organization" required /></label>
+        <label><span>Target market</span><select name="market"><option>Saudi Arabia</option><option>UAE</option><option>Egypt</option><option>Other Gulf market</option><option>Somewhere else</option></select></label>
+        <label><span>Monthly ad budget (USD)</span><select name="budget"><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $10,000</option><option>Over $10,000</option><option>Not decided yet</option></select></label>
+        <fieldset><legend>Platforms you want</legend>
+          <label><input type="checkbox" name="pf" value="Meta" /><span>Meta</span></label>
+          <label><input type="checkbox" name="pf" value="TikTok" /><span>TikTok</span></label>
+          <label><input type="checkbox" name="pf" value="Google" /><span>Google</span></label>
+          <label><input type="checkbox" name="pf" value="Snapchat" /><span>Snapchat</span></label>
+        </fieldset>
+        <label class="wide"><span>What do you need to achieve? (optional)</span><textarea name="goal" rows="3"></textarea></label>
+        <div class="wide send"><button class="btn btn-primary" type="submit">Send on WhatsApp</button><small>Opens WhatsApp with your answers filled in. This site stores nothing.</small></div>
+      </form>
       <div class="contact-grid">
         <a class="contact-card" href="mailto:hazem.khamis0@gmail.com">
           <small>Email</small>
@@ -852,6 +968,29 @@
     track.innerHTML += track.innerHTML;
     track.setAttribute('aria-hidden','false');
   }
+
+  /* industry filter */
+  var fb = document.querySelectorAll('.filters button'), cs = document.querySelectorAll('.case');
+  fb.forEach(function(b){ b.addEventListener('click', function(){
+    var n = 0;
+    fb.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    cs.forEach(function(c){ c.hidden = b.dataset.f !== 'all' && c.dataset.i !== b.dataset.f; c.classList.add('in'); if (!c.hidden) n++; });
+    document.querySelector('.cases').classList.toggle('one', n < 3);
+  }); });
+
+  /* project brief → WhatsApp, using the labels on the page so it works in both languages */
+  var bf = document.getElementById('brief');
+  bf.addEventListener('submit', function(e){
+    e.preventDefault();
+    var out = [];
+    bf.querySelectorAll('label:not(fieldset label)').forEach(function(l){
+      var v = l.querySelector('input,select,textarea').value.trim();
+      if (v) out.push(l.querySelector('span').textContent + ': ' + v);
+    });
+    var pf = [].map.call(bf.querySelectorAll('fieldset input:checked'), function(i){ return i.nextElementSibling.textContent; });
+    if (pf.length) out.push(bf.querySelector('legend').textContent + ': ' + pf.join(', '));
+    window.open('https://wa.me/201149049805?text=' + encodeURIComponent(out.join('\n')), '_blank', 'noopener');
+  });
 
   /* scroll progress */
   var bar = document.getElementById('progress');

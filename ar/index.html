@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://hazemkhamis.online/ar/" />
 <meta property="og:title" content="Hazem Khamis — Performance Marketer | Paid Media, التتبُّع والتحليلات" />
 <meta property="og:description" content="متخصص في تسويق الأداء — إعلانات مدفوعة وتتبُّع في مصر والسعودية والخليج. عائد 5.01x في دراسة حالة Kleen Gaming. ميتا وتيك توك وجوجل وسناب شات." />
-<meta property="og:image" content="https://hazemkhamis.online/assets/og-image-v2.jpg" />
+<meta property="og:image" content="https://hazemkhamis.online/assets/og-image-v3.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Hazem Khamis — Performance Marketer. Paid media and tracking. 6 سنوات, 40+ brands, 5.01x average ROAS." />
@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Hazem Khamis — Performance Marketer | Paid Media, التتبُّع والتحليلات" />
 <meta name="twitter:description" content="متخصص في تسويق الأداء — إعلانات مدفوعة وتتبُّع في مصر والسعودية والخليج. عائد 5.01x في دراسة حالة Kleen Gaming. ميتا وتيك توك وجوجل وسناب شات." />
-<meta name="twitter:image" content="https://hazemkhamis.online/assets/og-image-v2.jpg" />
+<meta name="twitter:image" content="https://hazemkhamis.online/assets/og-image-v3.jpg" />
 
 <!-- Icons -->
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -44,7 +44,7 @@
   "@type": "Person",
   "name": "Hazem Khamis",
   "url": "https://hazemkhamis.online/",
-  "image": "https://hazemkhamis.online/assets/og-image-v2.jpg",
+  "image": "https://hazemkhamis.online/assets/og-image-v3.jpg",
   "jobTitle": "Performance Marketer",
   "email": "mailto:hazem.khamis0@gmail.com",
   "telephone": "+201149049805",
@@ -239,7 +239,7 @@
   .contact{
     margin-top:64px; border:1px solid var(--line); border-radius:24px;
     background:radial-gradient(600px 300px at 90% 0%, rgba(198,161,91,.16), transparent 60%), linear-gradient(180deg,#17161A,#121216);
-    padding:36px 28px 28px; text-align:left;
+    padding:36px 28px 28px; text-align:start;
   }
   .contact h2{font-size:clamp(32px,5vw,52px)}
   .contact p{margin:14px 0 0; color:var(--muted); max-width:560px; font-size:16px}
@@ -253,6 +253,46 @@
   .contact-card span{display:block; margin-top:4px; font-size:13px; color:var(--muted)}
   footer{padding:28px 0 36px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; color:var(--muted); font-size:13px}
   footer a{color:var(--muted); text-decoration:none; padding:8px 4px; display:inline-block}
+
+  /* portrait, about, filters, process, brief */
+  .mark-photo{display:none; width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:36px; align-items:center}
+  .hero-grid h1{font-size:clamp(52px,7.4vw,84px)}
+  .portrait{margin:0; border-radius:24px; overflow:hidden; border:1px solid var(--line); position:relative; background:var(--surface)}
+  .portrait img{display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover}
+  .portrait::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 60%,rgba(11,11,14,.75))}
+  .about{display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:start}
+  .about p:not(.sec-label){margin:16px 0 0; color:#CFC9BC; font-size:16.5px; max-width:56ch}
+  .facts{margin:0; border-top:1px solid var(--line-soft)}
+  .facts div{display:grid; grid-template-columns:120px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft)}
+  .facts dt{color:var(--gold2); font-size:14px; font-weight:700}
+  .facts dd{margin:0; font-size:15px}
+  .filters{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px}
+  .filters button{font:inherit; color:var(--text); text-align:start; cursor:pointer; padding:14px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--line-soft)}
+  .filters b{display:block; font-size:15px}
+  .filters small{display:block; margin-top:2px; font-size:12.5px; color:var(--muted)}
+  .filters button:hover{border-color:var(--line)}
+  .filters button[aria-pressed="true"]{border-color:var(--gold); background:rgba(198,161,91,.1)}
+  .filters button:focus-visible,.brief :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  .case[hidden]{display:none}
+  .cases.one .case{grid-column:1/-1}
+  .steps{list-style:none; counter-reset:s; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
+  .steps li{counter-increment:s; border-top:1px solid var(--gold); padding-top:16px}
+  .steps li::before{content:counter(s); font-family:"Playfair Display",serif; font-size:26px; line-height:1; color:var(--gold2)}
+  .steps h3{margin:10px 0 0; font-size:17px; font-weight:800}
+  .steps p{margin:6px 0 0; color:var(--muted); font-size:15px}
+  .brief{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px}
+  .brief .wide,.brief fieldset{grid-column:1/-1}
+  .brief label>span,.brief legend{display:block; font-size:14px; font-weight:700; margin-bottom:6px; padding:0}
+  .brief input:not([type=checkbox]),.brief select,.brief textarea{width:100%; font:inherit; font-size:16px; color:var(--text); background:#0E0E12; border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:12px 14px; min-height:48px}
+  .brief fieldset{border:0; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+  .brief fieldset label{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid rgba(255,255,255,.18); border-radius:999px; cursor:pointer}
+  .brief fieldset label>span{margin:0}
+  .brief fieldset label:has(:checked){border-color:var(--gold); background:rgba(198,161,91,.12)}
+  .brief input[type=checkbox]{accent-color:var(--gold); width:17px; height:17px; margin:0}
+  .send{display:flex; align-items:center; flex-wrap:wrap; gap:14px}
+  .send .btn{font-family:inherit; cursor:pointer}
+  .send small{color:var(--muted); font-size:13px}
 
   /* scroll progress */
   .progress{position:fixed; top:0; left:0; height:2px; width:0; background:linear-gradient(90deg, var(--gold-dim), var(--gold2)); z-index:50}
@@ -351,6 +391,19 @@
     .mark-text strong{font-size:13px}
     .mark-text span{font-size:11px}
     .top-links a:not(.gold):not(.lang){display:none}
+    .mark-photo{display:block}
+    .mark{gap:10px}
+    .hero-grid{grid-template-columns:minmax(0,1fr); gap:24px}
+    .hero-grid h1{font-size:44px}
+    .portrait img{aspect-ratio:1/1; object-position:50% 12%}
+    .about{grid-template-columns:1fr; gap:22px}
+    .about p:not(.sec-label){font-size:15px; margin-top:12px}
+    .facts div{grid-template-columns:104px 1fr; padding:11px 0}
+    .filters{display:flex; overflow-x:auto; margin:0 -16px 14px; padding:2px 16px 6px; scrollbar-width:none}
+    .filters button{flex:0 0 auto; padding:10px 14px}
+    .steps{grid-template-columns:1fr; gap:18px}
+    .steps li{padding-top:12px}
+    .brief{grid-template-columns:1fr; gap:14px}
     .top-links a.gold{font-size:13px; padding:9px 14px; min-height:38px}
 
     /* hero: headline + one paragraph + actions; the platforms line is cut */
@@ -458,9 +511,11 @@
 
 /* ---- Arabic / RTL ---- */
 body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
-h1,h2,h3,.case h3,.contact h2,h1 em{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important;
+h1,h2,h3,.case h3,.contact h2,h1 em,h2 em{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important;
   font-style:normal!important;letter-spacing:0!important;font-weight:700}
 h1{line-height:1.25}
+h2{line-height:1.3}
+h2 em{font-weight:600!important}
 .top-links{justify-content:flex-start}
 .panel li span,.contact-card span{text-align:left}
 .marquee-track{animation-direction:reverse}
@@ -476,6 +531,10 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 .mq-item span,.brands-note,.numbers-note{unicode-bidi:plaintext}
 .hero-ctas .btn-ghost{direction:ltr}
 .metric b{direction:ltr;display:inline-block}
+.marquee{direction:ltr}
+.steps li::before{font-family:inherit}
+.filters small{unicode-bidi:plaintext;text-align:start}
+.marquee-track{animation-direction:normal}
 
 </style>
 </head>
@@ -486,39 +545,46 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 
   <header class="topbar">
     <a class="mark" href="#top" aria-label="Hazem Khamis">
+      <img class="mark-photo" src="/assets/hazem-khamis-avatar.webp" width="160" height="160" alt="" />
       <span class="mark-text"><strong>حازم خميس</strong><span>القاهرة · مصر والخليج</span></span>
     </a>
     <nav class="top-links" aria-label="Quick links">
-      <a href="#results">النتائج</a>
+      <a href="#about">نبذة</a>
+      <a href="#work">النتائج</a>
+      <a href="#services">الخدمات</a>
       <a href="#brands">العلامات التجارية</a>
-      <a href="#work">دراسات الحالة</a>
       <a href="#experience">الخبرة</a>
       <a class="lang" href="/" hreflang="en">English</a>
-      <a class="gold" href="mailto:hazem.khamis0@gmail.com">تواصل معي</a>
+      <a class="gold" href="https://wa.me/201149049805?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84." target="_blank" rel="noopener">واتساب</a>
     </nav>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <div class="hero">
+      <div class="hero-grid">
+      <div class="hero-copy">
       <span class="hero-eyebrow"><i></i> تسويق الأداء · إعلانات مدفوعة وتتبُّع</span>
       <h1>نموٌّ قابل<br /><em>للقياس.</em></h1>
       <p class="hero-sub">أنا <strong>حازم خميس</strong> — متخصص في تسويق الأداء، بخبرة <strong>6 سنوات</strong> في شراء الإعلانات في مصر والسعودية ودول الخليج. لا أكتفي بتشغيل الإعلانات، بل أبني نظام التتبُّع الذي يقوم عليه قياسها، ليكون كل جنيه وكل ريال محسوبًا بدقة.</p>
       <p class="lang-switch"><a href="/" hreflang="en">Read in English</a></p>
       <p class="hero-meta">ميتا · تيك توك · إعلانات جوجل · سناب شات — مع إدارة كاملة للبكسل وواجهة التحويلات (CAPI) وGoogle Tag Manager وطبقة البيانات وGA4. متاح للأدوار القيادية والتعاقدات المستقلة، عن بُعد.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://wa.me/201149049805?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84." target="_blank" rel="noopener">راسلني على واتساب ←</a>
+        <a class="btn btn-primary" href="https://wa.me/201149049805?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84." target="_blank" rel="noopener">راسلني على واتساب ←</a>
         <a class="btn btn-ghost" href="mailto:hazem.khamis0@gmail.com">راسلني بالبريد</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/hazem-khamis-0079371a7" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="/Hazem-Khamis-CV.pdf" target="_blank" rel="noopener">تحميل السيرة الذاتية (PDF)</a>
         <a class="btn btn-ghost" href="tel:+201149049805">+20 114 904 9805</a>
+      </div>
+      </div>
+      <figure class="portrait"><img src="/assets/hazem-khamis.webp" width="880" height="1100" alt="حازم خميس، متخصص في تسويق الأداء" fetchpriority="high" /></figure>
       </div>
 
       <div class="numbers" role="list" aria-label="Headline results">
         <div class="num-cell" role="listitem"><b data-count="40" data-suffix="+">40<span>+</span></b><p>علامة تجارية نمَت في مصر والسعودية والإمارات ودول الخليج</p></div>
         <div class="num-cell" role="listitem"><b data-count="30" data-suffix="M+">30M<span>+</span></b><p>مشاهدة فيديو عبر حملات مدفوعة وطبيعية</p></div>
         <div class="num-cell" role="listitem"><b data-count="5.01" data-decimals="2" data-suffix="x">5.01<span>x</span></b><p>عائد على الإنفاق الإعلاني — Kleen Gaming، من دون أي بنية إعلانية سابقة</p></div>
-        <div class="num-cell" role="listitem"><b data-count="40" data-prefix="−" data-suffix="%">−40<span>%</span></b><p>انخفاض في تكلفة الاكتساب يصل إلى هذه النسبة، نتيجة معالجة الهيكل والمحتوى الإعلاني والتتبُّع</p></div>
+        <div class="num-cell" role="listitem"><b data-count="40" data-prefix="−" data-suffix="%">−40<span>%</span></b><p>أعلى خفض تحقق في تكلفة الاكتساب، بمعالجة الهيكل والمحتوى الإعلاني والتتبُّع</p></div>
       </div>
       <p class="numbers-note">نتائج من أعمال فعلية مع عملاء منذ 2019، كما هي موثّقة في ملف أعمالي. وتفاصيل عدد من هذه الأرقام واردة في دراسات الحالة أدناه.</p>
 
@@ -545,6 +611,24 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
     </div>
 
     <!-- CASE STUDIES -->
+    <section id="about">
+      <div class="about">
+        <div>
+          <p class="sec-label">نبذة</p>
+          <h2>شخص واحد للإعلانات <em>والبيانات التي وراءها.</em></h2>
+          <p>بدأت عام 2019 بإدارة الصفحات، ثم انتقلت إلى شراء الإعلانات حسابًا بعد حساب. واليوم أخطط الحملات وأديرها وأعدّ تقاريرها لعلامات تجارية في السعودية والإمارات ومصر.</p>
+          <p>وأُعِدّ بنفسي البكسل وواجهة التحويلات وGTM وGA4. فإذا بدا رقم غير صحيح، تسأل شخصًا واحدًا ويُعالَج الخطأ من مصدره.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>الدور الحالي</dt><dd>مشترٍ إعلاني أول، وكالة تفاصيل</dd></div>
+          <div><dt>الأسواق</dt><dd>السعودية، الإمارات، مصر</dd></div>
+          <div><dt>القطاعات</dt><dd>التجارة الإلكترونية، الرعاية الصحية، العقارات، الأغذية والمشروبات، السفر، الألعاب</dd></div>
+          <div><dt>اللغات</dt><dd>العربية (لغة أم)، الإنجليزية</dd></div>
+          <div><dt>المقر</dt><dd>القاهرة، والعمل عن بُعد</dd></div>
+        </dl>
+      </div>
+    </section>
+
     <section id="work">
       <div class="sec-head">
         <div>
@@ -554,8 +638,15 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         <p>بدأ كل حساب بمشكلة مختلفة: غياب البنية التحتية للقياس، أو ضعف في التسليم، أو إنفاق بلا دليل على جدواه. وهذا ما تغيّر.</p>
       </div>
 
+      <div class="filters" role="group" aria-label="تصفية النتائج حسب القطاع">
+        <button type="button" data-f="all" aria-pressed="true"><b>كل النتائج</b><small>5 دراسات حالة</small></button>
+        <button type="button" data-f="ecom" aria-pressed="false"><b>التجارة الإلكترونية</b><small>عائد 5.01x</small></button>
+        <button type="button" data-f="fnb" aria-pressed="false"><b>الأغذية والحلويات</b><small>أكثر من 7 ملايين مشاهدة</small></button>
+        <button type="button" data-f="realestate" aria-pressed="false"><b>العقارات</b><small>27 جنيهًا للعميل</small></button>
+        <button type="button" data-f="clinic" aria-pressed="false"><b>العيادات</b><small>افتتاح فرع ثانٍ</small></button>
+      </div>
       <div class="cases">
-        <article class="case featured rv">
+        <article class="case featured rv" data-i="ecom">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.tiktok.com/@kleengaming1?lang=ar" target="_blank" rel="noopener" aria-label="Kleen Gaming — visit the account"><img width="1030" height="914" src="/assets/14-kleen-gaming-tiktok-videos-custom-playstation-co.webp" alt="Kleen Gaming TikTok videos — custom PlayStation controllers, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">من الأعمال · TikTok</span>
@@ -580,7 +671,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           <div class="case-foot"><strong>الخلاصة لصنّاع القرار:</strong> البنية أولًا ثم التوسّع — ولهذا ظل العائد ثابتًا مع نمو الإنفاق.</div>
         </article>
 
-        <article class="case rv">
+        <article class="case rv" data-i="ecom">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.instagram.com/shapers.shapewear/" target="_blank" rel="noopener" aria-label="Shapers — visit the account"><img width="1035" height="970" src="/assets/15-shapers-instagram-profile-86-7k-followers-from-t.webp" alt="Shapers Instagram profile — 86.7K followers, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">من الأعمال · Instagram</span>
@@ -604,7 +695,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           </div>
         </article>
 
-        <article class="case rv">
+        <article class="case rv" data-i="fnb">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.tiktok.com/@etoilesaudi" target="_blank" rel="noopener" aria-label="Étoile — visit the account"><img width="550" height="745" src="/assets/16-toile-desserts-branded-tiktok-content-from-the-p.webp" alt="Étoile desserts — branded TikTok content, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">من الأعمال · TikTok</span>
@@ -628,7 +719,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           </div>
         </article>
 
-        <article class="case rv">
+        <article class="case rv" data-i="realestate">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.facebook.com/EldohaDevelopment" target="_blank" rel="noopener" aria-label="El Doha Development — visit the account"><img width="1030" height="534" src="/assets/17-el-doha-urban-development-brand-cover-from-the-p.webp" alt="El Doha Urban Development brand cover, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">من الأعمال · Facebook</span>
@@ -651,7 +742,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           </div>
         </article>
 
-        <article class="case rv">
+        <article class="case rv" data-i="clinic">
           <div class="case-visual">
             <a tabindex="-1" class="vis-link" href="https://www.facebook.com/DoctorSamarSamir/" target="_blank" rel="noopener" aria-label="Dr. Samar Samir — visit the account"><img width="1030" height="534" src="/assets/19-dr-samar-samir-clinic-brand-cover-from-the-portf.webp" alt="Dr. Samar Samir clinic brand cover, from the portfolio" loading="lazy" /></a>
             <span class="v-tag">من الأعمال · Facebook</span>
@@ -732,7 +823,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
     </section>
 
     <!-- SERVICES -->
-    <section id="results">
+    <section id="services">
       <div class="sec-head">
         <div>
           <p class="sec-label">ما أقدّمه</p>
@@ -835,18 +926,49 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
       </div>
     </section>
 
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">طريقة العمل</p>
+          <h2>من المراجعة الأولى <em>إلى التوسّع.</em></h2>
+        </div>
+        <p>الخطوات الأربع نفسها في كل حساب، أيًّا كانت الميزانية.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>المراجعة</h3><p>أراجع الحساب والعرض والتتبُّع، ثم أخبرك بوضوح بما أبدأ بإصلاحه.</p></li>
+        <li><h3>الخطة</h3><p>الأهداف وتوزيع الميزانية والجماهير والأرقام المستهدفة، مكتوبة قبل إنفاق أي مبلغ.</p></li>
+        <li><h3>الإطلاق والاختبار</h3><p>يُفحص التتبُّع أولًا، ثم تنطلق الحملات كاختبارات منظمة للجمهور والمحتوى الإعلاني والعرض.</p></li>
+        <li><h3>التوسّع والتقارير</h3><p>تنتقل الميزانية إلى ما يحافظ على عائده. وكل شهر ترى ما نجح وما لم ينجح وما الخطوة التالية.</p></li>
+      </ol>
+    </section>
+
     <!-- CONTACT -->
     <div class="contact" id="contact">
       <p class="sec-label" style="margin-bottom:10px">الخطوة التالية</p>
       <h2>لديك ميزانية تحتاج<br /><em>إلى نتائج؟</em></h2>
       <p>أرسل لي الحساب أو المنتج أو المشكلة فحسب، وسأرد برأي صريح في أول ما كنت سأفعله — دون الحاجة إلى عرض تقديمي.</p>
+      <form class="brief" id="brief">
+        <label><span>الاسم</span><input name="name" autocomplete="name" required /></label>
+        <label><span>النشاط التجاري</span><input name="biz" autocomplete="organization" required /></label>
+        <label><span>السوق المستهدف</span><select name="market"><option>السعودية</option><option>الإمارات</option><option>مصر</option><option>سوق خليجي آخر</option><option>سوق آخر</option></select></label>
+        <label><span>الميزانية الإعلانية الشهرية (بالدولار)</span><select name="budget"><option>أقل من 1,000 دولار</option><option>من 1,000 إلى 5,000 دولار</option><option>من 5,000 إلى 10,000 دولار</option><option>أكثر من 10,000 دولار</option><option>لم تُحدَّد بعد</option></select></label>
+        <fieldset><legend>المنصات المطلوبة</legend>
+          <label><input type="checkbox" name="pf" value="Meta" /><span>ميتا</span></label>
+          <label><input type="checkbox" name="pf" value="TikTok" /><span>تيك توك</span></label>
+          <label><input type="checkbox" name="pf" value="Google" /><span>جوجل</span></label>
+          <label><input type="checkbox" name="pf" value="Snapchat" /><span>سناب شات</span></label>
+        </fieldset>
+        <label class="wide"><span>ما الذي تريد تحقيقه؟ (اختياري)</span><textarea name="goal" rows="3"></textarea></label>
+        <div class="wide send"><button class="btn btn-primary" type="submit">إرسال عبر واتساب</button><small>يفتح واتساب وإجاباتك مكتوبة. لا يحفظ الموقع أي بيانات.</small></div>
+      </form>
       <div class="contact-grid">
         <a class="contact-card" href="mailto:hazem.khamis0@gmail.com">
           <small>البريد الإلكتروني</small>
           <strong>hazem.khamis0@gmail.com</strong>
           <span>أسرع رد — في اليوم نفسه غالبًا</span>
         </a>
-        <a class="contact-card" href="https://wa.me/201149049805?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84." target="_blank" rel="noopener">
+        <a class="contact-card" href="https://wa.me/201149049805?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84." target="_blank" rel="noopener">
           <small>واتساب</small>
           <strong>+20 114 904 9805</strong>
           <span>القاهرة، مصر (EET) — بضغطة واحدة</span>
@@ -875,6 +997,29 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
     track.innerHTML += track.innerHTML;
     track.setAttribute('aria-hidden','false');
   }
+
+  /* industry filter */
+  var fb = document.querySelectorAll('.filters button'), cs = document.querySelectorAll('.case');
+  fb.forEach(function(b){ b.addEventListener('click', function(){
+    var n = 0;
+    fb.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    cs.forEach(function(c){ c.hidden = b.dataset.f !== 'all' && c.dataset.i !== b.dataset.f; c.classList.add('in'); if (!c.hidden) n++; });
+    document.querySelector('.cases').classList.toggle('one', n < 3);
+  }); });
+
+  /* project brief → WhatsApp, using the labels on the page so it works in both languages */
+  var bf = document.getElementById('brief');
+  bf.addEventListener('submit', function(e){
+    e.preventDefault();
+    var out = [];
+    bf.querySelectorAll('label:not(fieldset label)').forEach(function(l){
+      var v = l.querySelector('input,select,textarea').value.trim();
+      if (v) out.push(l.querySelector('span').textContent + ': ' + v);
+    });
+    var pf = [].map.call(bf.querySelectorAll('fieldset input:checked'), function(i){ return i.nextElementSibling.textContent; });
+    if (pf.length) out.push(bf.querySelector('legend').textContent + ': ' + pf.join(', '));
+    window.open('https://wa.me/201149049805?text=' + encodeURIComponent(out.join('\n')), '_blank', 'noopener');
+  });
 
   /* scroll progress */
   var bar = document.getElementById('progress');
