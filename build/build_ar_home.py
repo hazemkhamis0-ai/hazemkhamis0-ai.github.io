@@ -60,6 +60,15 @@ TR = [
 (">Industries<",">القطاعات<"),("E-commerce, healthcare, real estate, food &amp; beverage, travel, gaming","التجارة الإلكترونية، الرعاية الصحية، العقارات، الأغذية والمشروبات، السفر، الألعاب"),
 (">Languages<",">اللغات<"),("Arabic (native), English","العربية (لغة أم)، الإنجليزية"),
 ("Based in","المقر"),("Cairo, working remotely","القاهرة، والعمل عن بُعد"),
+("Filter results by platform","تصفية النتائج حسب المنصة"),(">Industry<",">القطاع<"),(">Platform<",">المنصة<"),(">All<",">الكل<"),(">Meta<",">ميتا<"),(">TikTok<",">تيك توك<"),(">Google<",">جوجل<"),
+("No published results for this mix yet.","لا توجد نتائج منشورة لهذا الاختيار حتى الآن."),("Show all results","عرض كل النتائج"),
+('aria-label="Message me on WhatsApp"','aria-label="راسلني على واتساب"'),
+(">Online store<",">المتجر الإلكتروني<"),(">Facebook page<",">صفحة فيسبوك<"),
+("Custom white PlayStation controller from the Kleen Gaming online store","يد تحكم بلايستيشن بيضاء مخصصة من متجر كلين قيمنق"),
+("Best-selling shapewear on the Shapers online store","المشدات الأكثر مبيعًا في متجر Shapers"),
+("Étoile sweets: red velvet roll, boxed biscuits, éclairs and chocolate cakes, from its TikTok videos","حلويات إيتوال: رول ريد فيلفت وبسكويت وإكلير وكيك شوكولاتة، من فيديوهات تيك توك"),
+("Makan Mall brand cover by El Doha Urban Development","غلاف مكان مول من الدوحة للتنمية العمرانية"),
+("Dr. Samar Samir physical therapy and nutrition center brand cover","غلاف مركز د. سمر سمير للعلاج الطبيعي والتغذية"),
 ("Filter results by industry","تصفية النتائج حسب القطاع"),
 ("All results","كل النتائج"),("5 case studies","5 دراسات حالة"),(">E-commerce<",">التجارة الإلكترونية<"),("5.01x ROAS<","عائد 5.01x<"),
 ("Food &amp; sweets","الأغذية والحلويات"),("7M+ views on TikTok","أكثر من 7 ملايين مشاهدة"),(">Property<",">العقارات<"),("27 EGP per lead","27 جنيهًا للعميل"),
@@ -304,7 +313,6 @@ h2{line-height:1.3}
 h2 em{font-weight:600!important}
 .top-links{justify-content:flex-start}
 .panel li span,.contact-card span{text-align:left}
-.marquee-track{animation-direction:reverse}
 .case-visual .v-tag{left:auto;right:14px}
 a.brand::after{right:auto;left:12px;content:"\\2196"}
 .num-cell b{direction:ltr;display:inline-block}
@@ -314,13 +322,10 @@ a.brand::after{right:auto;left:12px;content:"\\2196"}
 /* bidi: let each run pick its own direction so numbers, latin names and dates read correctly */
 .job-date,.num-cell p,.job h3 span,.contact-card strong,.contact-card span,
 .hero-ctas .btn-ghost,.panel li span,.brand p,.case .brand-sub,.metric span,.vdate,
-.mq-item span,.brands-note,.numbers-note{unicode-bidi:plaintext}
+.brands-note,.numbers-note{unicode-bidi:plaintext}
 .hero-ctas .btn-ghost{direction:ltr}
 .metric b{direction:ltr;display:inline-block}
-.marquee{direction:ltr}
 .steps li::before{font-family:inherit}
-.filters small{unicode-bidi:plaintext;text-align:start}
-.marquee-track{animation-direction:normal}
 """
 h = h.replace('</style>', RTL + '\n</style>', 1)
 

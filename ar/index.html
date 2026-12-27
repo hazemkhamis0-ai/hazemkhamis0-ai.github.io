@@ -77,7 +77,7 @@
     --radius:20px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; scroll-padding-top:70px}
   body{
     margin:0;
     background:var(--bg);
@@ -96,7 +96,6 @@
   /* language switch — always visible, including on mobile */
   .top-links a.lang{border-color:var(--line);color:var(--gold2)}
   .top-links a.lang:hover{background:rgba(198,161,91,.12);color:var(--gold2)}
-  #top{scroll-margin-top:90px}
   /* subtle backdrop */
   .bg-glow{
     position:fixed; inset:0; pointer-events:none; z-index:0;
@@ -107,10 +106,33 @@
   }
   .wrap{position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:0 20px}
 
+  /* watermark over the whole site; the images carry their own */
+  body::after{content:""; position:fixed; inset:0; z-index:25; pointer-events:none; opacity:.05; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Cg fill='%23fff' font-family='Manrope,Arial,sans-serif' font-weight='800' font-size='13' letter-spacing='4'%3E%3Ctext transform='translate(20 110) rotate(-24)'%3EHAZEM KHAMIS%3C/text%3E%3Ctext transform='translate(200 220) rotate(-24)'%3EHAZEM KHAMIS%3C/text%3E%3C/g%3E%3C/svg%3E")}
+  /* sticky header + result filters */
+  .stick{position:sticky; top:0; z-index:30; padding-bottom:10px}
+  .stick::before{content:""; position:absolute; z-index:-1; top:0; bottom:0; left:calc(50% - 50vw); width:100vw; background:#0B0B0E; border-bottom:1px solid var(--line-soft)}
+  .fbar{display:flex; gap:22px; margin-top:10px; overflow-x:auto; scrollbar-width:none}
+  .fbar::-webkit-scrollbar{display:none}
+  .chip-set{display:flex; align-items:center; gap:6px; flex:none}
+  .chip-set+.chip-set{padding-inline-start:22px; border-inline-start:1px solid var(--line)}
+  .chip-set span{font-size:12px; font-weight:700; color:var(--gold); margin-inline-end:4px}
+  .fbar button{font:inherit; font-size:13px; font-weight:600; min-height:34px; padding:0 13px; white-space:nowrap; cursor:pointer; color:var(--muted); background:transparent; border:1px solid var(--line-soft); border-radius:999px}
+  .fbar button:hover{color:var(--text); border-color:var(--line)}
+  .fbar button[aria-pressed="true"]{background:var(--gold); border-color:var(--gold); color:#0B0B0E}
+  .fbar button:focus-visible{outline:2px solid var(--gold2); outline-offset:-2px}
+  .no-hit{margin:0; padding:26px; border:1px solid var(--line-soft); border-radius:16px; color:#CFC9BC}
+  .no-hit button{font:inherit; font-weight:700; color:var(--gold2); background:none; border:0; cursor:pointer; text-decoration:underline}
+  /* floating WhatsApp button */
+  .wa-float{position:fixed; z-index:40; inset-inline-end:22px; bottom:calc(22px + env(safe-area-inset-bottom,0px)); width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:#25D366; color:#0B0B0E; box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .wa-float:hover{background:#4BE384}
+  .wa-float:focus-visible{outline:3px solid var(--gold2); outline-offset:3px}
+  .wa-float svg{width:30px; height:30px; fill:currentColor}
+  @media print{body::after,.wa-float,.fbar{display:none}}
+
   /* top bar */
   .topbar{
     display:flex; align-items:center; justify-content:space-between; gap:16px;
-    padding:18px 0 0;
+    padding:12px 0 0;
   }
   .mark{display:flex; align-items:center; gap:12px; text-decoration:none}
   .mark-text{line-height:1.15}
@@ -267,14 +289,8 @@
   .facts div{display:grid; grid-template-columns:120px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft)}
   .facts dt{color:var(--gold2); font-size:14px; font-weight:700}
   .facts dd{margin:0; font-size:15px}
-  .filters{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:16px}
-  .filters button{font:inherit; color:var(--text); text-align:start; cursor:pointer; padding:14px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--line-soft)}
-  .filters b{display:block; font-size:15px}
-  .filters small{display:block; margin-top:2px; font-size:12.5px; color:var(--muted)}
-  .filters button:hover{border-color:var(--line)}
-  .filters button[aria-pressed="true"]{border-color:var(--gold); background:rgba(198,161,91,.1)}
-  .filters button:focus-visible,.brief :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
   .case[hidden],.cases[hidden]{display:none}
+  .brief :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
   .cases.one .case{grid-column:1/-1}
   .proof[hidden]{display:none}
   .proof-head{margin:44px 0 0; font-size:21px; font-weight:800}
@@ -326,26 +342,6 @@
     transition:filter .45s ease, transform .45s ease;
   }
 
-  /* logo marquee */
-  .marquee-zone{margin-top:34px}
-  .marquee-label{display:flex; align-items:center; gap:14px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:800; margin:0 2px 14px}
-  .marquee-label::before,.marquee-label::after{content:""; height:1px; flex:1; background:linear-gradient(90deg, transparent, var(--line), transparent)}
-  .marquee{
-    overflow:hidden; position:relative;
-    -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-            mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .marquee-track{display:flex; gap:14px; width:max-content; animation:scrollX 46s linear infinite; padding:4px 0}
-  .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
-  @keyframes scrollX{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-  .mq-item{
-    flex:0 0 auto; display:flex; align-items:center; gap:12px;
-    border:1px solid var(--line-soft); background:var(--surface); border-radius:999px; padding:8px 18px 8px 8px;
-  }
-  .mq-item img{width:46px; height:46px; border-radius:50%; object-fit:cover; border:1px solid var(--line); display:block}
-  .mq-item span{font-size:13.5px; font-weight:700; color:#D8D3C8; white-space:nowrap}
-  .mq-item:hover img{filter:none; transform:scale(1.06)}
-
   /* brands wall */
   .brands{display:grid; grid-template-columns:repeat(5,1fr); gap:12px}
   .brand{
@@ -365,15 +361,15 @@
   .brands-note{margin:14px 2px 0; font-size:12.5px; color:var(--muted2)}
 
   /* case visuals — straight from the portfolio */
-  .case-visual{margin:-26px -24px 20px; height:190px; overflow:hidden; position:relative; border-bottom:1px solid var(--line-soft)}
-  .case-visual img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block; transition:transform 1.2s cubic-bezier(.22,.8,.3,1)}
+  .case-visual{margin:-26px -24px 20px; height:220px; overflow:hidden; position:relative; border-bottom:1px solid var(--line-soft)}
+  .case-visual img{width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform 1.2s cubic-bezier(.22,.8,.3,1)}
   .case:hover .case-visual img{transform:scale(1.05)}
   .case-visual::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(11,11,14,.55)); pointer-events:none}
   .case-visual .v-tag{
     position:absolute; left:14px; bottom:12px; z-index:1; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
     color:var(--gold2); background:rgba(11,11,14,.72); border:1px solid var(--line); border-radius:999px; padding:6px 10px; backdrop-filter:blur(4px);
   }
-  .case.featured .case-visual{margin:-30px -28px 22px; height:250px}
+  .case.featured .case-visual{margin:-30px -28px 22px; height:320px}
   .case-id{display:flex; align-items:center; gap:12px}
   .case-id .c-logo{width:46px; height:46px; border-radius:50%; object-fit:cover; border:1px solid var(--line); flex:0 0 auto; background:#fff}
   .case.featured{position:relative; overflow:hidden}
@@ -389,9 +385,7 @@
   a.brand{display:block; text-decoration:none; color:inherit; position:relative}
   a.brand::after{content:"\2197"; position:absolute; top:10px; right:12px; font-size:13px; font-weight:800; color:var(--gold2); opacity:0; transition:opacity .3s ease}
   a.brand:hover::after{opacity:1}
-  a.mq-item{text-decoration:none}
-  a.mq-item:hover{border-color:var(--line)}
-  a.brand:focus-visible, a.mq-item:focus-visible, .vis-link:focus-visible, .c-logo-link:focus-visible, .case-name-link:focus-visible, .visit-link:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+  a.brand:focus-visible, .vis-link:focus-visible, .c-logo-link:focus-visible, .case-name-link:focus-visible, .visit-link:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
   .case-visual .vis-link{display:block; height:100%}
   .c-logo-link{display:block; flex:0 0 auto; border-radius:50%}
   .case-name-link{text-decoration:none}
@@ -406,7 +400,11 @@
     section{padding-top:36px}
 
     /* top bar: name + Email button only — section links hidden to save the row */
-    .topbar{padding-top:14px; gap:10px}
+    .topbar{padding-top:10px; gap:10px}
+    html{scroll-padding-top:90px}
+    .fbar{margin:8px -16px 0; padding:0 16px; gap:14px}
+    .chip-set+.chip-set{padding-inline-start:14px}
+    .wa-float{width:54px; height:54px; inset-inline-end:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px))}
     .mark-text strong{font-size:13px}
     .mark-text span{font-size:11px}
     .top-links a:not(.gold):not(.lang){display:none}
@@ -418,8 +416,6 @@
     .about{grid-template-columns:1fr; gap:22px}
     .about p:not(.sec-label){font-size:15px; margin-top:12px}
     .facts div{grid-template-columns:104px 1fr; padding:11px 0}
-    .filters{display:flex; overflow-x:auto; margin:0 -16px 14px; padding:2px 16px 6px; scrollbar-width:none}
-    .filters button{flex:0 0 auto; padding:10px 14px}
     .proof-head{margin-top:30px; font-size:19px}
     .proofs{grid-template-columns:1fr; gap:12px}
     .steps{grid-template-columns:1fr; gap:18px}
@@ -446,8 +442,6 @@
     .num-cell p{font-size:12px; margin-top:6px; line-height:1.4}
     .numbers-note{display:none}
 
-    /* the logo ticker duplicates the brands wall below — cut on mobile */
-    .marquee-zone{display:none}
 
     /* section heads: title only, the side explainer paragraph is cut */
     .sec-head{flex-direction:column; align-items:flex-start; gap:0; margin-bottom:16px}
@@ -459,8 +453,8 @@
     .cases{grid-template-columns:1fr; gap:12px}
     .case{padding:20px 18px 18px}
     .case.featured{padding:22px 18px 18px}
-    .case-visual{margin:-20px -18px 16px; height:150px}
-    .case.featured .case-visual{margin:-22px -18px 18px; height:170px}
+    .case-visual{margin:-20px -18px 16px; height:170px}
+    .case.featured .case-visual{margin:-22px -18px 18px; height:180px}
     .case-visual .v-tag{left:10px; bottom:9px; font-size:10px; padding:5px 9px}
     .case-id .c-logo{width:40px; height:40px}
     .case h3{font-size:17px}
@@ -526,7 +520,6 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .rv{opacity:1; transform:none; transition:none}
-    .marquee-track{animation:none; flex-wrap:wrap; width:auto}
     .case-visual img,.case.featured::before,.logo-gold{transition:none}
   }
 
@@ -539,7 +532,6 @@ h2{line-height:1.3}
 h2 em{font-weight:600!important}
 .top-links{justify-content:flex-start}
 .panel li span,.contact-card span{text-align:left}
-.marquee-track{animation-direction:reverse}
 .case-visual .v-tag{left:auto;right:14px}
 a.brand::after{right:auto;left:12px;content:"\2196"}
 .num-cell b{direction:ltr;display:inline-block}
@@ -549,13 +541,10 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 /* bidi: let each run pick its own direction so numbers, latin names and dates read correctly */
 .job-date,.num-cell p,.job h3 span,.contact-card strong,.contact-card span,
 .hero-ctas .btn-ghost,.panel li span,.brand p,.case .brand-sub,.metric span,.vdate,
-.mq-item span,.brands-note,.numbers-note{unicode-bidi:plaintext}
+.brands-note,.numbers-note{unicode-bidi:plaintext}
 .hero-ctas .btn-ghost{direction:ltr}
 .metric b{direction:ltr;display:inline-block}
-.marquee{direction:ltr}
 .steps li::before{font-family:inherit}
-.filters small{unicode-bidi:plaintext;text-align:start}
-.marquee-track{animation-direction:normal}
 
 </style>
 </head>
@@ -564,6 +553,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="wrap">
 
+  <div class="stick">
   <header class="topbar">
     <a class="mark" href="#top" aria-label="Hazem Khamis">
       <img class="mark-photo" src="/assets/hazem-khamis-avatar.webp" width="160" height="160" alt="" />
@@ -579,6 +569,25 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
       <a class="gold" href="https://wa.me/201149049805?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84." target="_blank" rel="noopener">واتساب</a>
     </nav>
   </header>
+  <div class="fbar">
+    <div class="chip-set" role="group" aria-label="تصفية النتائج حسب القطاع">
+      <span>القطاع</span>
+      <button type="button" data-f="all" aria-pressed="true">كل النتائج</button>
+      <button type="button" data-f="ecom" aria-pressed="false">التجارة الإلكترونية</button>
+      <button type="button" data-f="fnb" aria-pressed="false">الأغذية والحلويات</button>
+      <button type="button" data-f="realestate" aria-pressed="false">العقارات</button>
+      <button type="button" data-f="clinic" aria-pressed="false">العيادات</button>
+      <button type="button" data-f="travel" aria-pressed="false">السفر والمناسبات</button>
+    </div>
+    <div class="chip-set" role="group" aria-label="تصفية النتائج حسب المنصة">
+      <span>المنصة</span>
+      <button type="button" data-p="all" aria-pressed="true">الكل</button>
+      <button type="button" data-p="meta" aria-pressed="false">ميتا</button>
+      <button type="button" data-p="tiktok" aria-pressed="false">تيك توك</button>
+      <button type="button" data-p="google" aria-pressed="false">جوجل</button>
+    </div>
+  </div>
+  </div>
 
   <main id="top">
     <!-- HERO -->
@@ -598,7 +607,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         <a class="btn btn-ghost" href="tel:+201149049805">+20 114 904 9805</a>
       </div>
       </div>
-      <figure class="portrait"><img src="/assets/hazem-khamis.webp" width="880" height="1100" alt="حازم خميس، متخصص في تسويق الأداء" fetchpriority="high" /></figure>
+      <figure class="portrait"><img src="/assets/hazem-khamis.webp?v=2" width="880" height="1100" alt="حازم خميس، متخصص في تسويق الأداء" fetchpriority="high" /></figure>
       </div>
 
       <div class="numbers" role="list" aria-label="Headline results">
@@ -609,26 +618,6 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
       </div>
       <p class="numbers-note">نتائج من أعمال فعلية مع عملاء منذ 2019، كما هي موثّقة في ملف أعمالي. وتفاصيل عدد من هذه الأرقام واردة في دراسات الحالة أدناه.</p>
 
-      <div class="marquee-zone">
-        <p class="marquee-label">علامات تجارية حققت لها نموًا</p>
-        <div class="marquee" aria-label="Client brands">
-          <div class="marquee-track" id="mqTrack">
-            <a class="mq-item" href="https://camino-sa.com" target="_blank" rel="noopener"><img width="480" height="480" class="logo-gold" src="/assets/01-camino-logo.webp" alt="Camino logo" fetchpriority="high" /><span>Camino</span></a>
-            <a class="mq-item" href="https://www.tiktok.com/@etoilesaudi" target="_blank" rel="noopener"><img width="360" height="360" class="logo-gold" src="/assets/02-toile-patisserie-logo.webp" alt="Étoile Patisserie logo" fetchpriority="high" /><span>Étoile</span></a>
-            <a class="mq-item" href="https://www.facebook.com/HondaPowerProductsEgypt1" target="_blank" rel="noopener"><img width="360" height="360" class="logo-gold" src="/assets/03-honda-power-products-logo.webp" alt="Honda Power Products logo" fetchpriority="high" /><span>Honda Power</span></a>
-            <a class="mq-item" href="https://www.tiktok.com/@kleengaming1?lang=ar" target="_blank" rel="noopener"><img width="500" height="500" class="logo-gold" src="/assets/04-kleen-gaming-logo.webp" alt="Kleen Gaming logo" fetchpriority="high" /><span>Kleen Gaming</span></a>
-            <a class="mq-item" href="https://www.facebook.com/deltadevelopmentco" target="_blank" rel="noopener"><img width="360" height="360" class="logo-gold" src="/assets/05-delta-development-logo.webp" alt="Delta Development logo" fetchpriority="high" /><span>Delta Development</span></a>
-            <a class="mq-item" href="https://www.instagram.com/shapers.shapewear/" target="_blank" rel="noopener"><img width="360" height="360" class="logo-gold" src="/assets/06-shapers-logo.webp" alt="Shapers logo" fetchpriority="high" /><span>Shapers</span></a>
-            <a class="mq-item" href="https://www.facebook.com/dentaltown10th" target="_blank" rel="noopener"><img width="360" height="360" class="logo-gold" src="/assets/07-dental-town-logo.webp" alt="Dental Town logo" loading="lazy" /><span>Dental Town</span></a>
-            <a class="mq-item" href="https://www.facebook.com/amazoncafeandrestaurant/" target="_blank" rel="noopener"><img width="360" height="360" class="logo-gold" src="/assets/08-amazon-caf-logo.webp" alt="Amazon Café logo" loading="lazy" /><span>Amazon Café</span></a>
-            <div class="mq-item"><img width="360" height="360" class="logo-gold" src="/assets/09-straumann-logo.webp" alt="Straumann logo" loading="lazy" /><span>Straumann</span></div>
-            <a class="mq-item" href="https://www.instagram.com/pawsupvetclinic/" target="_blank" rel="noopener"><img width="360" height="335" class="logo-gold" src="/assets/10-paws-up-veterinary-clinic-logo.webp" alt="Paws Up Veterinary Clinic logo" loading="lazy" /><span>Paws Up</span></a>
-            <a class="mq-item" href="https://mkan.me/hekayatalshawaya" target="_blank" rel="noopener"><img width="225" height="225" class="logo-gold" src="/assets/11-hekaya-el-shawaya-logo.webp" alt="Hekaya El Shawaya logo" loading="lazy" /><span>Hekaya El Shawaya</span></a>
-            <a class="mq-item" href="https://www.facebook.com/abcegypt" target="_blank" rel="noopener"><img width="360" height="360" class="logo-gold" src="/assets/12-abc-egypt-logo.webp" alt="ABC Egypt logo" loading="lazy" /><span>ABC Egypt</span></a>
-            <a class="mq-item" href="https://www.instagram.com/hajjo1991/?hl=ar" target="_blank" rel="noopener"><img width="360" height="360" class="logo-gold" src="/assets/13-hajjo-logo.webp" alt="Hajjo logo" loading="lazy" /><span>Hajjo</span></a>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- CASE STUDIES -->
@@ -659,19 +648,12 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         <p>بدأ كل حساب بمشكلة مختلفة: غياب البنية التحتية للقياس، أو ضعف في التسليم، أو إنفاق بلا دليل على جدواه. وهذا ما تغيّر.</p>
       </div>
 
-      <div class="filters" role="group" aria-label="تصفية النتائج حسب القطاع">
-        <button type="button" data-f="all" aria-pressed="true"><b>كل النتائج</b><small>5 دراسات و12 حسابًا</small></button>
-        <button type="button" data-f="ecom" aria-pressed="false"><b>التجارة الإلكترونية</b><small>عائد 5.01x</small></button>
-        <button type="button" data-f="fnb" aria-pressed="false"><b>الأغذية والحلويات</b><small>أكثر من 7 ملايين مشاهدة</small></button>
-        <button type="button" data-f="realestate" aria-pressed="false"><b>العقارات</b><small>27 جنيهًا للعميل</small></button>
-        <button type="button" data-f="clinic" aria-pressed="false"><b>العيادات</b><small>11.7 مليون ظهور</small></button>
-        <button type="button" data-f="travel" aria-pressed="false"><b>السفر والمناسبات</b><small>3.52 جنيه للمحادثة</small></button>
-      </div>
+      <p class="no-hit" id="noHit" hidden>لا توجد نتائج منشورة لهذا الاختيار حتى الآن. <button type="button" id="fReset">عرض كل النتائج</button></p>
       <div class="cases">
-        <article class="case featured rv" data-i="ecom">
+        <article class="case featured rv" data-i="ecom" data-p="tiktok">
           <div class="case-visual">
-            <a tabindex="-1" class="vis-link" href="https://www.tiktok.com/@kleengaming1?lang=ar" target="_blank" rel="noopener" aria-label="Kleen Gaming — visit the account"><img width="1030" height="914" src="/assets/14-kleen-gaming-tiktok-videos-custom-playstation-co.webp" alt="Kleen Gaming TikTok videos — custom PlayStation controllers, from the portfolio" loading="lazy" /></a>
-            <span class="v-tag">من الأعمال · TikTok</span>
+            <a tabindex="-1" class="vis-link" href="https://www.tiktok.com/@kleengaming1?lang=ar" target="_blank" rel="noopener" aria-label="Kleen Gaming — visit the account"><img width="1568" height="468" src="/assets/case-kleen.webp" alt="يد تحكم بلايستيشن بيضاء مخصصة من متجر كلين قيمنق" loading="lazy" /></a>
+            <span class="v-tag">المتجر الإلكتروني</span>
           </div>
           <div class="case-top">
             <div class="case-id">
@@ -693,10 +675,10 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           <div class="case-foot"><strong>الخلاصة لصنّاع القرار:</strong> البنية أولًا ثم التوسّع — ولهذا ظل العائد ثابتًا مع نمو الإنفاق.</div>
         </article>
 
-        <article class="case rv" data-i="ecom">
+        <article class="case rv" data-i="ecom" data-p="meta">
           <div class="case-visual">
-            <a tabindex="-1" class="vis-link" href="https://www.instagram.com/shapers.shapewear/" target="_blank" rel="noopener" aria-label="Shapers — visit the account"><img width="1035" height="970" src="/assets/15-shapers-instagram-profile-86-7k-followers-from-t.webp" alt="Shapers Instagram profile — 86.7K followers, from the portfolio" loading="lazy" /></a>
-            <span class="v-tag">من الأعمال · Instagram</span>
+            <a tabindex="-1" class="vis-link" href="https://www.instagram.com/shapers.shapewear/" target="_blank" rel="noopener" aria-label="Shapers — visit the account"><img width="1565" height="640" src="/assets/case-shapers.webp" alt="المشدات الأكثر مبيعًا في متجر Shapers" loading="lazy" /></a>
+            <span class="v-tag">المتجر الإلكتروني</span>
           </div>
           <div class="case-top">
             <div class="case-id">
@@ -717,10 +699,10 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           </div>
         </article>
 
-        <article class="case rv" data-i="fnb">
+        <article class="case rv" data-i="fnb" data-p="tiktok">
           <div class="case-visual">
-            <a tabindex="-1" class="vis-link" href="https://www.tiktok.com/@etoilesaudi" target="_blank" rel="noopener" aria-label="Étoile — visit the account"><img width="550" height="745" src="/assets/16-toile-desserts-branded-tiktok-content-from-the-p.webp" alt="Étoile desserts — branded TikTok content, from the portfolio" loading="lazy" /></a>
-            <span class="v-tag">من الأعمال · TikTok</span>
+            <a tabindex="-1" class="vis-link" href="https://www.tiktok.com/@etoilesaudi" target="_blank" rel="noopener" aria-label="Étoile — visit the account"><img width="1218" height="452" src="/assets/case-etoile.webp" alt="حلويات إيتوال: رول ريد فيلفت وبسكويت وإكلير وكيك شوكولاتة، من فيديوهات تيك توك" loading="lazy" /></a>
+            <span class="v-tag">تيك توك</span>
           </div>
           <div class="case-top">
             <div class="case-id">
@@ -743,8 +725,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 
         <article class="case rv" data-i="realestate">
           <div class="case-visual">
-            <a tabindex="-1" class="vis-link" href="https://www.facebook.com/EldohaDevelopment" target="_blank" rel="noopener" aria-label="El Doha Development — visit the account"><img width="1030" height="534" src="/assets/17-el-doha-urban-development-brand-cover-from-the-p.webp" alt="El Doha Urban Development brand cover, from the portfolio" loading="lazy" /></a>
-            <span class="v-tag">من الأعمال · Facebook</span>
+            <a tabindex="-1" class="vis-link" href="https://www.facebook.com/EldohaDevelopment" target="_blank" rel="noopener" aria-label="El Doha Development — visit the account"><img width="1169" height="456" src="/assets/case-eldoha.webp" alt="غلاف مكان مول من الدوحة للتنمية العمرانية" loading="lazy" /></a>
+            <span class="v-tag">صفحة فيسبوك</span>
           </div>
           <div class="case-top">
             <div class="case-id">
@@ -766,8 +748,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 
         <article class="case rv" data-i="clinic">
           <div class="case-visual">
-            <a tabindex="-1" class="vis-link" href="https://www.facebook.com/DoctorSamarSamir/" target="_blank" rel="noopener" aria-label="Dr. Samar Samir — visit the account"><img width="1030" height="534" src="/assets/19-dr-samar-samir-clinic-brand-cover-from-the-portf.webp" alt="Dr. Samar Samir clinic brand cover, from the portfolio" loading="lazy" /></a>
-            <span class="v-tag">من الأعمال · Facebook</span>
+            <a tabindex="-1" class="vis-link" href="https://www.facebook.com/DoctorSamarSamir/" target="_blank" rel="noopener" aria-label="Dr. Samar Samir — visit the account"><img width="1169" height="456" src="/assets/case-samar.webp" alt="غلاف مركز د. سمر سمير للعلاج الطبيعي والتغذية" loading="lazy" /></a>
+            <span class="v-tag">صفحة فيسبوك</span>
           </div>
           <div class="case-top">
             <div class="case-id">
@@ -791,18 +773,18 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
       <h3 class="proof-head">من داخل الحسابات الإعلانية</h3>
       <p class="proof-sub">جداول النتائج من منصات الإعلان. اضغط أي صورة لقراءتها. حُذفت أسماء الحسابات وأرقامها.</p>
       <div class="proofs">
-        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: حكاية الشواية"><img src="/assets/proof-hekaya.webp" width="590" height="631" alt="نتائج مدير الإعلانات: حكاية الشواية" loading="lazy" /></button><figcaption><small>مطعم، السعودية</small><b>حكاية الشواية</b><strong>10 ملايين ظهور مدفوع</strong><span>13,911 تسجيلًا بتكلفة 4.72 ريال للتسجيل</span></figcaption></figure>
-        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: عائن للتقييم"><img src="/assets/proof-aain.webp" width="740" height="574" alt="نتائج مدير الإعلانات: عائن للتقييم" loading="lazy" /></button><figcaption><small>إعلانات جوجل، السعودية</small><b>عائن للتقييم</b><strong>39,806 نقرة وتفاعلًا</strong><span>متوسط التكلفة 1.95 ريال من إنفاق 77,662 ريالًا</span></figcaption></figure>
-        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: Straumann"><img src="/assets/proof-straumann.webp" width="654" height="630" alt="نتائج مدير الإعلانات: Straumann" loading="lazy" /></button><figcaption><small>ميتا، السعودية</small><b>Straumann</b><strong>11.7 مليون ظهور</strong><span>53 إعلانًا بإنفاق 42,970 ريالًا</span></figcaption></figure>
-        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: Étoile"><img src="/assets/proof-etoile.webp" width="932" height="294" alt="نتائج مدير الإعلانات: Étoile" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Étoile</b><strong>7.3 ملايين ظهور</strong><span>من مارس إلى يوليو 2024</span></figcaption></figure>
-        <figure class="proof" data-i="ecom"><button type="button" aria-label="تكبير الصورة: Kleen Gaming"><img src="/assets/proof-kleen.webp" width="923" height="562" alt="نتائج مدير الإعلانات: Kleen Gaming" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Kleen Gaming</b><strong>0.05 ريال للنقرة</strong><span>3.6 ملايين ظهور بإنفاق 20,601 ريال</span></figcaption></figure>
-        <figure class="proof" data-i="ecom"><button type="button" aria-label="تكبير الصورة: Shapers"><img src="/assets/proof-shapers.webp" width="586" height="474" alt="نتائج مدير الإعلانات: Shapers" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Shapers</b><strong>3,410 محادثات</strong><span>11.74 جنيهًا للمحادثة</span></figcaption></figure>
-        <figure class="proof" data-i="travel"><button type="button" aria-label="تكبير الصورة: Le Mariage Orabi"><img src="/assets/proof-orabi.webp" width="486" height="438" alt="نتائج مدير الإعلانات: Le Mariage Orabi" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Le Mariage Orabi</b><strong>3.52 جنيه للمحادثة</strong><span>4,343 محادثة من أفضل إعلان</span></figcaption></figure>
-        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: مشاريع عقارية جديدة"><img src="/assets/proof-property-leads.webp" width="565" height="373" alt="نتائج مدير الإعلانات: مشاريع عقارية جديدة" loading="lazy" /></button><figcaption><small>نماذج ميتا، مصر</small><b>مشاريع عقارية جديدة</b><strong>223 عميلًا محتملًا</strong><span>72.53 جنيهًا للعميل في المتوسط</span></figcaption></figure>
-        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: الشيخ"><img src="/assets/proof-sheikh.webp" width="610" height="400" alt="نتائج مدير الإعلانات: الشيخ" loading="lazy" /></button><figcaption><small>ميتا، مطعم</small><b>الشيخ</b><strong>0.18 دولار للمحادثة</strong><span>584 محادثة من ستة إعلانات</span></figcaption></figure>
-        <figure class="proof" data-i="travel"><button type="button" aria-label="تكبير الصورة: Amexco Paradise"><img src="/assets/proof-amexco.webp" width="528" height="464" alt="نتائج مدير الإعلانات: Amexco Paradise" loading="lazy" /></button><figcaption><small>ميتا، العين السخنة</small><b>Amexco Paradise</b><strong>882,347 ظهورًا</strong><span>أفضل إعلان: 382 محادثة بتكلفة 25.53 جنيهًا</span></figcaption></figure>
-        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: د. عمرو الدرس"><img src="/assets/proof-amr-elders.webp" width="543" height="469" alt="نتائج مدير الإعلانات: د. عمرو الدرس" loading="lazy" /></button><figcaption><small>ميتا، عيادة عظام</small><b>د. عمرو الدرس</b><strong>883,149 ظهورًا</strong><span>ابتداءً من 0.01 جنيه للتفاعل</span></figcaption></figure>
-        <figure class="proof" data-i="power"><button type="button" aria-label="تكبير الصورة: Honda Power Products"><img src="/assets/proof-honda.webp" width="647" height="318" alt="نتائج مدير الإعلانات: Honda Power Products" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Honda Power Products</b><strong>0.47 جنيه للمتابع</strong><span>4,156 متابعة أو إعجابًا من إعلان واحد</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: حكاية الشواية"><img src="/assets/proof-hekaya.webp?v=2" width="590" height="631" alt="نتائج مدير الإعلانات: حكاية الشواية" loading="lazy" /></button><figcaption><small>مطعم، السعودية</small><b>حكاية الشواية</b><strong>10 ملايين ظهور مدفوع</strong><span>13,911 تسجيلًا بتكلفة 4.72 ريال للتسجيل</span></figcaption></figure>
+        <figure class="proof" data-p="google" data-i="realestate"><button type="button" aria-label="تكبير الصورة: عائن للتقييم"><img src="/assets/proof-aain.webp?v=2" width="740" height="574" alt="نتائج مدير الإعلانات: عائن للتقييم" loading="lazy" /></button><figcaption><small>إعلانات جوجل، السعودية</small><b>عائن للتقييم</b><strong>39,806 نقرة وتفاعلًا</strong><span>متوسط التكلفة 1.95 ريال من إنفاق 77,662 ريالًا</span></figcaption></figure>
+        <figure class="proof" data-p="meta" data-i="clinic"><button type="button" aria-label="تكبير الصورة: Straumann"><img src="/assets/proof-straumann.webp?v=2" width="654" height="630" alt="نتائج مدير الإعلانات: Straumann" loading="lazy" /></button><figcaption><small>ميتا، السعودية</small><b>Straumann</b><strong>11.7 مليون ظهور</strong><span>53 إعلانًا بإنفاق 42,970 ريالًا</span></figcaption></figure>
+        <figure class="proof" data-p="tiktok" data-i="fnb"><button type="button" aria-label="تكبير الصورة: Étoile"><img src="/assets/proof-etoile.webp?v=2" width="932" height="294" alt="نتائج مدير الإعلانات: Étoile" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Étoile</b><strong>7.3 ملايين ظهور</strong><span>من مارس إلى يوليو 2024</span></figcaption></figure>
+        <figure class="proof" data-p="tiktok" data-i="ecom"><button type="button" aria-label="تكبير الصورة: Kleen Gaming"><img src="/assets/proof-kleen.webp?v=2" width="923" height="562" alt="نتائج مدير الإعلانات: Kleen Gaming" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Kleen Gaming</b><strong>0.05 ريال للنقرة</strong><span>3.6 ملايين ظهور بإنفاق 20,601 ريال</span></figcaption></figure>
+        <figure class="proof" data-p="meta" data-i="ecom"><button type="button" aria-label="تكبير الصورة: Shapers"><img src="/assets/proof-shapers.webp?v=2" width="586" height="474" alt="نتائج مدير الإعلانات: Shapers" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Shapers</b><strong>3,410 محادثات</strong><span>11.74 جنيهًا للمحادثة</span></figcaption></figure>
+        <figure class="proof" data-p="meta" data-i="travel"><button type="button" aria-label="تكبير الصورة: Le Mariage Orabi"><img src="/assets/proof-orabi.webp?v=2" width="486" height="438" alt="نتائج مدير الإعلانات: Le Mariage Orabi" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Le Mariage Orabi</b><strong>3.52 جنيه للمحادثة</strong><span>4,343 محادثة من أفضل إعلان</span></figcaption></figure>
+        <figure class="proof" data-p="meta" data-i="realestate"><button type="button" aria-label="تكبير الصورة: مشاريع عقارية جديدة"><img src="/assets/proof-property-leads.webp?v=2" width="565" height="373" alt="نتائج مدير الإعلانات: مشاريع عقارية جديدة" loading="lazy" /></button><figcaption><small>نماذج ميتا، مصر</small><b>مشاريع عقارية جديدة</b><strong>223 عميلًا محتملًا</strong><span>72.53 جنيهًا للعميل في المتوسط</span></figcaption></figure>
+        <figure class="proof" data-p="meta" data-i="fnb"><button type="button" aria-label="تكبير الصورة: الشيخ"><img src="/assets/proof-sheikh.webp?v=2" width="610" height="400" alt="نتائج مدير الإعلانات: الشيخ" loading="lazy" /></button><figcaption><small>ميتا، مطعم</small><b>الشيخ</b><strong>0.18 دولار للمحادثة</strong><span>584 محادثة من ستة إعلانات</span></figcaption></figure>
+        <figure class="proof" data-p="meta" data-i="travel"><button type="button" aria-label="تكبير الصورة: Amexco Paradise"><img src="/assets/proof-amexco.webp?v=2" width="528" height="464" alt="نتائج مدير الإعلانات: Amexco Paradise" loading="lazy" /></button><figcaption><small>ميتا، العين السخنة</small><b>Amexco Paradise</b><strong>882,347 ظهورًا</strong><span>أفضل إعلان: 382 محادثة بتكلفة 25.53 جنيهًا</span></figcaption></figure>
+        <figure class="proof" data-p="meta" data-i="clinic"><button type="button" aria-label="تكبير الصورة: د. عمرو الدرس"><img src="/assets/proof-amr-elders.webp?v=2" width="543" height="469" alt="نتائج مدير الإعلانات: د. عمرو الدرس" loading="lazy" /></button><figcaption><small>ميتا، عيادة عظام</small><b>د. عمرو الدرس</b><strong>883,149 ظهورًا</strong><span>ابتداءً من 0.01 جنيه للتفاعل</span></figcaption></figure>
+        <figure class="proof" data-p="meta" data-i="power"><button type="button" aria-label="تكبير الصورة: Honda Power Products"><img src="/assets/proof-honda.webp?v=2" width="647" height="318" alt="نتائج مدير الإعلانات: Honda Power Products" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Honda Power Products</b><strong>0.47 جنيه للمتابع</strong><span>4,156 متابعة أو إعجابًا من إعلان واحد</span></figcaption></figure>
       </div>
       <dialog class="lb" id="lb"><img alt="" /><button type="button" class="btn btn-ghost">إغلاق</button></dialog>
     </section>
@@ -1027,27 +1009,36 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
     </footer>
   </main>
 </div>
+<a class="wa-float" href="https://wa.me/201149049805?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AD%D8%A7%D8%B2%D9%85%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84." target="_blank" rel="noopener" aria-label="راسلني على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* duplicate marquee track for a seamless loop */
-  var track = document.getElementById('mqTrack');
-  if (track && !reduce && !window.matchMedia('(max-width: 820px)').matches) {
-    track.innerHTML += track.innerHTML;
-    track.setAttribute('aria-hidden','false');
+  /* industry + platform filters */
+  var chips = document.querySelectorAll('.fbar button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof');
+  var pick = {f:'all', p:'all'}, casesEl = document.querySelector('.cases');
+  function applyFilter(){
+    function show(list){
+      var n = 0;
+      list.forEach(function(c){
+        c.hidden = (pick.f !== 'all' && c.dataset.i !== pick.f) || (pick.p !== 'all' && c.dataset.p !== pick.p);
+        if (!c.hidden) n++;
+      });
+      return n;
+    }
+    var nc = show(cs), np = show(ps);
+    cs.forEach(function(c){ c.classList.add('in'); });
+    casesEl.hidden = !nc; casesEl.classList.toggle('one', nc < 3);
+    document.querySelectorAll('.proof-head,.proof-sub').forEach(function(e){ e.hidden = !np; });
+    document.getElementById('noHit').hidden = nc + np > 0;
+    chips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.f ? x.dataset.f === pick.f : x.dataset.p === pick.p); });
   }
-
-  /* industry filter */
-  var fb = document.querySelectorAll('.filters button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof');
-  fb.forEach(function(b){ b.addEventListener('click', function(){
-    var n = 0;
-    fb.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
-    cs.forEach(function(c){ c.hidden = b.dataset.f !== 'all' && c.dataset.i !== b.dataset.f; c.classList.add('in'); if (!c.hidden) n++; });
-    ps.forEach(function(c){ c.hidden = b.dataset.f !== 'all' && c.dataset.i !== b.dataset.f; });
-    document.querySelector('.cases').hidden = !n;
-    document.querySelector('.cases').classList.toggle('one', n < 3);
+  chips.forEach(function(b){ b.addEventListener('click', function(){
+    if (b.dataset.f) pick.f = b.dataset.f; else pick.p = b.dataset.p;
+    applyFilter();
+    document.getElementById('work').scrollIntoView();
   }); });
+  document.getElementById('fReset').addEventListener('click', function(){ pick.f = pick.p = 'all'; applyFilter(); });
 
   /* screenshot viewer */
   var lb = document.getElementById('lb');
