@@ -267,15 +267,34 @@
   .facts div{display:grid; grid-template-columns:120px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft)}
   .facts dt{color:var(--gold2); font-size:14px; font-weight:700}
   .facts dd{margin:0; font-size:15px}
-  .filters{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px}
+  .filters{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:16px}
   .filters button{font:inherit; color:var(--text); text-align:start; cursor:pointer; padding:14px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--line-soft)}
   .filters b{display:block; font-size:15px}
   .filters small{display:block; margin-top:2px; font-size:12.5px; color:var(--muted)}
   .filters button:hover{border-color:var(--line)}
   .filters button[aria-pressed="true"]{border-color:var(--gold); background:rgba(198,161,91,.1)}
   .filters button:focus-visible,.brief :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
-  .case[hidden]{display:none}
+  .case[hidden],.cases[hidden]{display:none}
   .cases.one .case{grid-column:1/-1}
+  .proof[hidden]{display:none}
+  .proof-head{margin:44px 0 0; font-size:21px; font-weight:800}
+  .proof-sub{margin:4px 0 18px; color:var(--muted); font-size:15px}
+  .proofs{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .proof{margin:0; border:1px solid var(--line-soft); border-radius:16px; overflow:hidden; background:var(--surface)}
+  .proof button{display:block; width:100%; padding:0; border:0; background:#fff; cursor:zoom-in}
+  .proof img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:50% 100%}
+  .proof img[src*="etoile"]{object-position:0 100%}
+  .proof button:focus-visible{outline:2px solid var(--gold2); outline-offset:-2px}
+  .proof figcaption{padding:14px 16px 16px}
+  .proof figcaption>*{display:block}
+  .proof small{font-size:12.5px; color:var(--muted)}
+  .proof b{font-size:15px; margin-top:2px}
+  .proof strong{margin-top:10px; font-size:19px; line-height:1.25; color:var(--gold2)}
+  .proof span{margin-top:2px; font-size:14px; color:#CFC9BC}
+  .lb{border:0; padding:0; background:transparent; max-width:min(1100px,94vw); max-height:92vh; text-align:center}
+  .lb::backdrop{background:rgba(5,5,8,.88)}
+  .lb img{display:block; width:min(1100px,94vw); height:auto; max-height:78vh; object-fit:contain; border-radius:10px}
+  .lb .btn{margin-top:14px; font-family:inherit; cursor:pointer; background:#15151B}
   .steps{list-style:none; counter-reset:s; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
   .steps li{counter-increment:s; border-top:1px solid var(--gold); padding-top:16px}
   .steps li::before{content:counter(s); font-family:"Playfair Display",serif; font-size:26px; line-height:1; color:var(--gold2)}
@@ -401,6 +420,8 @@
     .facts div{grid-template-columns:104px 1fr; padding:11px 0}
     .filters{display:flex; overflow-x:auto; margin:0 -16px 14px; padding:2px 16px 6px; scrollbar-width:none}
     .filters button{flex:0 0 auto; padding:10px 14px}
+    .proof-head{margin-top:30px; font-size:19px}
+    .proofs{grid-template-columns:1fr; gap:12px}
     .steps{grid-template-columns:1fr; gap:18px}
     .steps li{padding-top:12px}
     .brief{grid-template-columns:1fr; gap:14px}
@@ -610,11 +631,12 @@
       </div>
 
       <div class="filters" role="group" aria-label="Filter results by industry">
-        <button type="button" data-f="all" aria-pressed="true"><b>All results</b><small>5 case studies</small></button>
+        <button type="button" data-f="all" aria-pressed="true"><b>All results</b><small>5 cases, 12 accounts</small></button>
         <button type="button" data-f="ecom" aria-pressed="false"><b>E-commerce</b><small>5.01x ROAS</small></button>
         <button type="button" data-f="fnb" aria-pressed="false"><b>Food &amp; sweets</b><small>7M+ views on TikTok</small></button>
         <button type="button" data-f="realestate" aria-pressed="false"><b>Property</b><small>27 EGP per lead</small></button>
-        <button type="button" data-f="clinic" aria-pressed="false"><b>Clinics</b><small>Second branch opened</small></button>
+        <button type="button" data-f="clinic" aria-pressed="false"><b>Clinics</b><small>11.7M impressions</small></button>
+        <button type="button" data-f="travel" aria-pressed="false"><b>Travel and events</b><small>3.52 EGP per conversation</small></button>
       </div>
       <div class="cases">
         <article class="case featured rv" data-i="ecom">
@@ -736,6 +758,24 @@
           </div>
         </article>
       </div>
+
+      <h3 class="proof-head">Straight from the ad accounts</h3>
+      <p class="proof-sub">Result tables from the ad platforms. Tap one to read it. Account names and IDs are cropped out.</p>
+      <div class="proofs">
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: Hekaya El Shawaya"><img src="assets/proof-hekaya.webp" width="590" height="631" alt="Ads manager results: Hekaya El Shawaya" loading="lazy" /></button><figcaption><small>Restaurant, Saudi Arabia</small><b>Hekaya El Shawaya</b><strong>10M paid impressions</strong><span>13,911 sign-ups at 4.72 SAR each</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: Aain Valuation"><img src="assets/proof-aain.webp" width="740" height="574" alt="Ads manager results: Aain Valuation" loading="lazy" /></button><figcaption><small>Google Ads, Saudi Arabia</small><b>Aain Valuation</b><strong>39,806 clicks and engagements</strong><span>1.95 SAR average cost on 77,662 SAR spend</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Straumann"><img src="assets/proof-straumann.webp" width="654" height="630" alt="Ads manager results: Straumann" loading="lazy" /></button><figcaption><small>Meta, Saudi Arabia</small><b>Straumann</b><strong>11.7M impressions</strong><span>53 ads on 42,970 SAR spend</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: Étoile"><img src="assets/proof-etoile.webp" width="932" height="294" alt="Ads manager results: Étoile" loading="lazy" /></button><figcaption><small>TikTok Ads, Saudi Arabia</small><b>Étoile</b><strong>7.3M impressions</strong><span>March to July 2024</span></figcaption></figure>
+        <figure class="proof" data-i="ecom"><button type="button" aria-label="Enlarge screenshot: Kleen Gaming"><img src="assets/proof-kleen.webp" width="923" height="562" alt="Ads manager results: Kleen Gaming" loading="lazy" /></button><figcaption><small>TikTok Ads, Saudi Arabia</small><b>Kleen Gaming</b><strong>0.05 SAR per click</strong><span>3.6M impressions on 20,601 SAR spend</span></figcaption></figure>
+        <figure class="proof" data-i="ecom"><button type="button" aria-label="Enlarge screenshot: Shapers"><img src="assets/proof-shapers.webp" width="586" height="474" alt="Ads manager results: Shapers" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Shapers</b><strong>3,410 conversations</strong><span>11.74 EGP per conversation</span></figcaption></figure>
+        <figure class="proof" data-i="travel"><button type="button" aria-label="Enlarge screenshot: Le Mariage Orabi"><img src="assets/proof-orabi.webp" width="486" height="438" alt="Ads manager results: Le Mariage Orabi" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Le Mariage Orabi</b><strong>3.52 EGP per conversation</strong><span>4,343 conversations from the top ad</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: New property launches"><img src="assets/proof-property-leads.webp" width="565" height="373" alt="Ads manager results: New property launches" loading="lazy" /></button><figcaption><small>Meta lead forms, Egypt</small><b>New property launches</b><strong>223 leads</strong><span>72.53 EGP per lead on average</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: El Sheikh"><img src="assets/proof-sheikh.webp" width="610" height="400" alt="Ads manager results: El Sheikh" loading="lazy" /></button><figcaption><small>Meta, restaurant</small><b>El Sheikh</b><strong>$0.18 per conversation</strong><span>584 conversations from six ads</span></figcaption></figure>
+        <figure class="proof" data-i="travel"><button type="button" aria-label="Enlarge screenshot: Amexco Paradise"><img src="assets/proof-amexco.webp" width="528" height="464" alt="Ads manager results: Amexco Paradise" loading="lazy" /></button><figcaption><small>Meta, Ain Sokhna</small><b>Amexco Paradise</b><strong>882,347 impressions</strong><span>Best ad: 382 conversations at 25.53 EGP</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Dr. Amr Elders"><img src="assets/proof-amr-elders.webp" width="543" height="469" alt="Ads manager results: Dr. Amr Elders" loading="lazy" /></button><figcaption><small>Meta, orthopedic clinic</small><b>Dr. Amr Elders</b><strong>883,149 impressions</strong><span>From 0.01 EGP per engagement</span></figcaption></figure>
+        <figure class="proof" data-i="power"><button type="button" aria-label="Enlarge screenshot: Honda Power Products"><img src="assets/proof-honda.webp" width="647" height="318" alt="Ads manager results: Honda Power Products" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Honda Power Products</b><strong>0.47 EGP per follower</strong><span>4,156 followers or likes from one ad</span></figcaption></figure>
+      </div>
+      <dialog class="lb" id="lb"><img alt="" /><button type="button" class="btn btn-ghost">Close</button></dialog>
     </section>
 
 
@@ -970,13 +1010,22 @@
   }
 
   /* industry filter */
-  var fb = document.querySelectorAll('.filters button'), cs = document.querySelectorAll('.case');
+  var fb = document.querySelectorAll('.filters button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof');
   fb.forEach(function(b){ b.addEventListener('click', function(){
     var n = 0;
     fb.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
     cs.forEach(function(c){ c.hidden = b.dataset.f !== 'all' && c.dataset.i !== b.dataset.f; c.classList.add('in'); if (!c.hidden) n++; });
+    ps.forEach(function(c){ c.hidden = b.dataset.f !== 'all' && c.dataset.i !== b.dataset.f; });
+    document.querySelector('.cases').hidden = !n;
     document.querySelector('.cases').classList.toggle('one', n < 3);
   }); });
+
+  /* screenshot viewer */
+  var lb = document.getElementById('lb');
+  ps.forEach(function(p){ p.querySelector('button').addEventListener('click', function(){
+    var s = p.querySelector('img'), t = lb.querySelector('img'); t.src = s.src; t.alt = s.alt; lb.showModal();
+  }); });
+  lb.addEventListener('click', function(e){ if (e.target.tagName !== 'IMG') lb.close(); });
 
   /* project brief → WhatsApp, using the labels on the page so it works in both languages */
   var bf = document.getElementById('brief');

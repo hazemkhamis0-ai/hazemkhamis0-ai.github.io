@@ -267,15 +267,34 @@
   .facts div{display:grid; grid-template-columns:120px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft)}
   .facts dt{color:var(--gold2); font-size:14px; font-weight:700}
   .facts dd{margin:0; font-size:15px}
-  .filters{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px}
+  .filters{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:16px}
   .filters button{font:inherit; color:var(--text); text-align:start; cursor:pointer; padding:14px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--line-soft)}
   .filters b{display:block; font-size:15px}
   .filters small{display:block; margin-top:2px; font-size:12.5px; color:var(--muted)}
   .filters button:hover{border-color:var(--line)}
   .filters button[aria-pressed="true"]{border-color:var(--gold); background:rgba(198,161,91,.1)}
   .filters button:focus-visible,.brief :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
-  .case[hidden]{display:none}
+  .case[hidden],.cases[hidden]{display:none}
   .cases.one .case{grid-column:1/-1}
+  .proof[hidden]{display:none}
+  .proof-head{margin:44px 0 0; font-size:21px; font-weight:800}
+  .proof-sub{margin:4px 0 18px; color:var(--muted); font-size:15px}
+  .proofs{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .proof{margin:0; border:1px solid var(--line-soft); border-radius:16px; overflow:hidden; background:var(--surface)}
+  .proof button{display:block; width:100%; padding:0; border:0; background:#fff; cursor:zoom-in}
+  .proof img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:50% 100%}
+  .proof img[src*="etoile"]{object-position:0 100%}
+  .proof button:focus-visible{outline:2px solid var(--gold2); outline-offset:-2px}
+  .proof figcaption{padding:14px 16px 16px}
+  .proof figcaption>*{display:block}
+  .proof small{font-size:12.5px; color:var(--muted)}
+  .proof b{font-size:15px; margin-top:2px}
+  .proof strong{margin-top:10px; font-size:19px; line-height:1.25; color:var(--gold2)}
+  .proof span{margin-top:2px; font-size:14px; color:#CFC9BC}
+  .lb{border:0; padding:0; background:transparent; max-width:min(1100px,94vw); max-height:92vh; text-align:center}
+  .lb::backdrop{background:rgba(5,5,8,.88)}
+  .lb img{display:block; width:min(1100px,94vw); height:auto; max-height:78vh; object-fit:contain; border-radius:10px}
+  .lb .btn{margin-top:14px; font-family:inherit; cursor:pointer; background:#15151B}
   .steps{list-style:none; counter-reset:s; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
   .steps li{counter-increment:s; border-top:1px solid var(--gold); padding-top:16px}
   .steps li::before{content:counter(s); font-family:"Playfair Display",serif; font-size:26px; line-height:1; color:var(--gold2)}
@@ -401,6 +420,8 @@
     .facts div{grid-template-columns:104px 1fr; padding:11px 0}
     .filters{display:flex; overflow-x:auto; margin:0 -16px 14px; padding:2px 16px 6px; scrollbar-width:none}
     .filters button{flex:0 0 auto; padding:10px 14px}
+    .proof-head{margin-top:30px; font-size:19px}
+    .proofs{grid-template-columns:1fr; gap:12px}
     .steps{grid-template-columns:1fr; gap:18px}
     .steps li{padding-top:12px}
     .brief{grid-template-columns:1fr; gap:14px}
@@ -639,11 +660,12 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
       </div>
 
       <div class="filters" role="group" aria-label="تصفية النتائج حسب القطاع">
-        <button type="button" data-f="all" aria-pressed="true"><b>كل النتائج</b><small>5 دراسات حالة</small></button>
+        <button type="button" data-f="all" aria-pressed="true"><b>كل النتائج</b><small>5 دراسات و12 حسابًا</small></button>
         <button type="button" data-f="ecom" aria-pressed="false"><b>التجارة الإلكترونية</b><small>عائد 5.01x</small></button>
         <button type="button" data-f="fnb" aria-pressed="false"><b>الأغذية والحلويات</b><small>أكثر من 7 ملايين مشاهدة</small></button>
         <button type="button" data-f="realestate" aria-pressed="false"><b>العقارات</b><small>27 جنيهًا للعميل</small></button>
-        <button type="button" data-f="clinic" aria-pressed="false"><b>العيادات</b><small>افتتاح فرع ثانٍ</small></button>
+        <button type="button" data-f="clinic" aria-pressed="false"><b>العيادات</b><small>11.7 مليون ظهور</small></button>
+        <button type="button" data-f="travel" aria-pressed="false"><b>السفر والمناسبات</b><small>3.52 جنيه للمحادثة</small></button>
       </div>
       <div class="cases">
         <article class="case featured rv" data-i="ecom">
@@ -765,6 +787,24 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           </div>
         </article>
       </div>
+
+      <h3 class="proof-head">من داخل الحسابات الإعلانية</h3>
+      <p class="proof-sub">جداول النتائج من منصات الإعلان. اضغط أي صورة لقراءتها. حُذفت أسماء الحسابات وأرقامها.</p>
+      <div class="proofs">
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: حكاية الشواية"><img src="/assets/proof-hekaya.webp" width="590" height="631" alt="نتائج مدير الإعلانات: حكاية الشواية" loading="lazy" /></button><figcaption><small>مطعم، السعودية</small><b>حكاية الشواية</b><strong>10 ملايين ظهور مدفوع</strong><span>13,911 تسجيلًا بتكلفة 4.72 ريال للتسجيل</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: عائن للتقييم"><img src="/assets/proof-aain.webp" width="740" height="574" alt="نتائج مدير الإعلانات: عائن للتقييم" loading="lazy" /></button><figcaption><small>إعلانات جوجل، السعودية</small><b>عائن للتقييم</b><strong>39,806 نقرة وتفاعلًا</strong><span>متوسط التكلفة 1.95 ريال من إنفاق 77,662 ريالًا</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: Straumann"><img src="/assets/proof-straumann.webp" width="654" height="630" alt="نتائج مدير الإعلانات: Straumann" loading="lazy" /></button><figcaption><small>ميتا، السعودية</small><b>Straumann</b><strong>11.7 مليون ظهور</strong><span>53 إعلانًا بإنفاق 42,970 ريالًا</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: Étoile"><img src="/assets/proof-etoile.webp" width="932" height="294" alt="نتائج مدير الإعلانات: Étoile" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Étoile</b><strong>7.3 ملايين ظهور</strong><span>من مارس إلى يوليو 2024</span></figcaption></figure>
+        <figure class="proof" data-i="ecom"><button type="button" aria-label="تكبير الصورة: Kleen Gaming"><img src="/assets/proof-kleen.webp" width="923" height="562" alt="نتائج مدير الإعلانات: Kleen Gaming" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Kleen Gaming</b><strong>0.05 ريال للنقرة</strong><span>3.6 ملايين ظهور بإنفاق 20,601 ريال</span></figcaption></figure>
+        <figure class="proof" data-i="ecom"><button type="button" aria-label="تكبير الصورة: Shapers"><img src="/assets/proof-shapers.webp" width="586" height="474" alt="نتائج مدير الإعلانات: Shapers" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Shapers</b><strong>3,410 محادثات</strong><span>11.74 جنيهًا للمحادثة</span></figcaption></figure>
+        <figure class="proof" data-i="travel"><button type="button" aria-label="تكبير الصورة: Le Mariage Orabi"><img src="/assets/proof-orabi.webp" width="486" height="438" alt="نتائج مدير الإعلانات: Le Mariage Orabi" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Le Mariage Orabi</b><strong>3.52 جنيه للمحادثة</strong><span>4,343 محادثة من أفضل إعلان</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: مشاريع عقارية جديدة"><img src="/assets/proof-property-leads.webp" width="565" height="373" alt="نتائج مدير الإعلانات: مشاريع عقارية جديدة" loading="lazy" /></button><figcaption><small>نماذج ميتا، مصر</small><b>مشاريع عقارية جديدة</b><strong>223 عميلًا محتملًا</strong><span>72.53 جنيهًا للعميل في المتوسط</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: الشيخ"><img src="/assets/proof-sheikh.webp" width="610" height="400" alt="نتائج مدير الإعلانات: الشيخ" loading="lazy" /></button><figcaption><small>ميتا، مطعم</small><b>الشيخ</b><strong>0.18 دولار للمحادثة</strong><span>584 محادثة من ستة إعلانات</span></figcaption></figure>
+        <figure class="proof" data-i="travel"><button type="button" aria-label="تكبير الصورة: Amexco Paradise"><img src="/assets/proof-amexco.webp" width="528" height="464" alt="نتائج مدير الإعلانات: Amexco Paradise" loading="lazy" /></button><figcaption><small>ميتا، العين السخنة</small><b>Amexco Paradise</b><strong>882,347 ظهورًا</strong><span>أفضل إعلان: 382 محادثة بتكلفة 25.53 جنيهًا</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: د. عمرو الدرس"><img src="/assets/proof-amr-elders.webp" width="543" height="469" alt="نتائج مدير الإعلانات: د. عمرو الدرس" loading="lazy" /></button><figcaption><small>ميتا، عيادة عظام</small><b>د. عمرو الدرس</b><strong>883,149 ظهورًا</strong><span>ابتداءً من 0.01 جنيه للتفاعل</span></figcaption></figure>
+        <figure class="proof" data-i="power"><button type="button" aria-label="تكبير الصورة: Honda Power Products"><img src="/assets/proof-honda.webp" width="647" height="318" alt="نتائج مدير الإعلانات: Honda Power Products" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Honda Power Products</b><strong>0.47 جنيه للمتابع</strong><span>4,156 متابعة أو إعجابًا من إعلان واحد</span></figcaption></figure>
+      </div>
+      <dialog class="lb" id="lb"><img alt="" /><button type="button" class="btn btn-ghost">إغلاق</button></dialog>
     </section>
 
 
@@ -999,13 +1039,22 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
   }
 
   /* industry filter */
-  var fb = document.querySelectorAll('.filters button'), cs = document.querySelectorAll('.case');
+  var fb = document.querySelectorAll('.filters button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof');
   fb.forEach(function(b){ b.addEventListener('click', function(){
     var n = 0;
     fb.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
     cs.forEach(function(c){ c.hidden = b.dataset.f !== 'all' && c.dataset.i !== b.dataset.f; c.classList.add('in'); if (!c.hidden) n++; });
+    ps.forEach(function(c){ c.hidden = b.dataset.f !== 'all' && c.dataset.i !== b.dataset.f; });
+    document.querySelector('.cases').hidden = !n;
     document.querySelector('.cases').classList.toggle('one', n < 3);
   }); });
+
+  /* screenshot viewer */
+  var lb = document.getElementById('lb');
+  ps.forEach(function(p){ p.querySelector('button').addEventListener('click', function(){
+    var s = p.querySelector('img'), t = lb.querySelector('img'); t.src = s.src; t.alt = s.alt; lb.showModal();
+  }); });
+  lb.addEventListener('click', function(e){ if (e.target.tagName !== 'IMG') lb.close(); });
 
   /* project brief → WhatsApp, using the labels on the page so it works in both languages */
   var bf = document.getElementById('brief');
