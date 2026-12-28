@@ -309,8 +309,31 @@
   .proof span{margin-top:2px; font-size:14px; color:#CFC9BC}
   .case.wide{grid-column:1 / -1}
   .case.wide .case-visual{height:270px}
+  /* industry detail band, shown only when one industry is selected */
+  .ind{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:16px; background:linear-gradient(120deg, #1E1B14 0%, var(--surface2) 55%)}
+  .ind[hidden]{display:none}
+  .ind-band{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:18px; min-height:190px; padding:28px; border-bottom:1px solid var(--line-soft); background:radial-gradient(700px 260px at 50% 0%, rgba(198,161,91,.2), transparent 70%), #101014}
+  .ind-band img{width:112px; height:112px; border-radius:50%; object-fit:cover; border:1px solid var(--line)}
+  .ind-body{padding:26px 28px 28px}
+  .ind-body h3{margin:0; font-size:30px; line-height:1.2; font-weight:800}
+  .ind-lead{margin:10px 0 0; max-width:72ch; font-size:16px; color:#CFC9BC}
+  .ind .metric{min-width:200px}
+  .ind .metric b{font-size:26px; line-height:1.1; color:var(--gold2)}
+  .ind-cols{display:grid; grid-template-columns:1.9fr 1fr; gap:36px; margin-top:26px}
+  .ind h4{margin:0 0 6px; font-size:16px; font-weight:800; color:var(--gold2)}
+  .ind-client{display:grid; grid-template-columns:200px 1fr; gap:18px; padding:14px 0; border-top:1px solid var(--line-soft)}
+  .ind-client h5{margin:0; font-size:16px; font-weight:800}
+  .ind-client small{font-size:13px; color:var(--muted)}
+  .ind-client ul{margin:0; padding-inline-start:18px; font-size:15px; color:#D8D3C8}
+  .ind-client li::marker{color:var(--gold)}
+  .ind-more{margin:0; padding-top:14px; border-top:1px solid var(--line-soft); font-size:14px; color:var(--muted)}
+  .ind-more b{color:var(--text)}
+  .ind ol{margin:0; padding-inline-start:20px; font-size:15px; color:#D8D3C8}
+  .ind ol li{padding:12px 0 12px 4px; border-top:1px solid var(--line-soft)}
+  .ind ol li::marker{color:var(--gold2); font-weight:800}
   .plans{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
-  .plans.one{grid-template-columns:1fr; max-width:640px}
+  .plans.one{grid-template-columns:1fr}
+  @media (min-width:821px){.plans.one .plan:not([hidden]){display:grid; grid-template-columns:1.5fr 1fr}.plans.one .plan-body{padding:24px 26px}}
   .plan{display:flex; flex-direction:column; min-width:0; border:1px solid var(--line-soft); border-radius:18px; overflow:hidden; background:var(--surface)}
   .plan[hidden],#plans[hidden]{display:none}
   .pages{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; background:#101014}
@@ -438,6 +461,15 @@
     .facts div{grid-template-columns:104px 1fr; padding:11px 0}
     .proof-head{margin-top:30px; font-size:19px}
     .proofs{grid-template-columns:1fr; gap:12px}
+    .ind-band{min-height:0; padding:18px 14px; gap:10px}
+    .ind-band img{width:62px; height:62px}
+    .ind-body{padding:20px 18px}
+    .ind-body h3{font-size:24px}
+    .ind-lead{font-size:15px}
+    .ind .metric{min-width:0; flex:1 1 42%}
+    .ind .metric b{font-size:20px}
+    .ind-cols{grid-template-columns:1fr; gap:22px}
+    .ind-client{grid-template-columns:1fr; gap:8px}
     .plans{grid-template-columns:1fr; gap:12px}
     .plan-body{padding:14px 16px 16px}
     .plan-body dd{font-size:16px}
@@ -569,6 +601,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 .hero-ctas .btn-ghost{direction:ltr}
 .metric b{direction:ltr;display:inline-block}
 .steps li::before{font-family:inherit}
+.ind .metric b{direction:rtl;unicode-bidi:plaintext}
+.ind li,.ind small,.ind h5{unicode-bidi:plaintext;text-align:right}
 .plan-body dd,.plan-body dt{unicode-bidi:plaintext;text-align:right}
 
 </style>
@@ -667,6 +701,158 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         <p>بدأ كل حساب بمشكلة مختلفة: غياب البنية التحتية للقياس، أو ضعف في التسليم، أو إنفاق بلا دليل على جدواه. وهذا ما تغيّر.</p>
       </div>
 
+      <article class="ind" data-i="ecom" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/04-kleen-gaming-logo.webp" width="500" height="500" alt="" loading="lazy" /><img class="logo-gold" src="/assets/06-shapers-logo.webp" width="360" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>التجارة الإلكترونية</h3>
+          <p class="ind-lead">متاجر إلكترونية في السعودية ومصر على تيك توك وميتا. يشمل العمل التتبّع والكتالوج والحملات والعرض نفسه، لأن ضعف الدفع أو التسليم يهدر الإعلان الجيد.</p>
+          <div class="metrics">
+            <div class="metric"><b>5.01x</b><span>العائد على الإنفاق، Kleen Gaming</span></div>
+            <div class="metric"><b>103,300 ريال</b><span>إيرادات شهرين، Kleen Gaming</span></div>
+            <div class="metric"><b>80 → 300</b><span>الطلبات الشهرية، Shapers</span></div>
+            <div class="metric"><b>60% → 85%</b><span>معدل التسليم، Shapers</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>العملاء والنتائج</h4>
+              <div class="ind-client"><div><h5>Kleen Gaming</h5><small>تيك توك، السعودية</small></div><ul><li>إنفاق 20,600 ريال حقق 103,300 ريال في شهرين</li><li>عائد 5.8x في نوفمبر 2025 من 50 طلبًا</li><li>3.6 مليون ظهور بتكلفة 0.05 ريال للنقرة</li></ul></div>
+              <div class="ind-client"><div><h5>Shapers</h5><small>ميتا، مصر</small></div><ul><li>ارتفعت الطلبات من 80 إلى 300 شهريًا</li><li>إنفاق 60 ألف جنيه، مع ربحية بسعر ثلاثة أضعاف المنافسين</li><li>3,410 محادثات بتكلفة 11.74 جنيهًا للمحادثة</li></ul></div>
+            </div>
+            <div>
+              <h4>كيف أديرها</h4>
+              <ol><li>تجهيز التتبّع والكتالوج قبل صرف الميزانية.</li><li>معالجة العرض وعملية التسليم بالتوازي مع الإعلانات.</li><li>زيادة الإنفاق فقط حيث يثبت العائد.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="fnb" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/02-toile-patisserie-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/11-hekaya-el-shawaya-logo.webp" width="225" height="225" alt="" loading="lazy" /><img class="logo-gold" src="/assets/28-el-sheikh-logo.webp" width="360" height="359" alt="" loading="lazy" /><img class="logo-gold" src="/assets/08-amazon-caf-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/27-ben-moury-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/29-sea-in-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/30-al-harafish-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/40-uncle-khalil-s-logo.webp" width="280" height="280" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>الأغذية والحلويات</h3>
+          <p class="ind-lead">مطاعم ومحلات حلويات تبيع بالصورة أولًا. تيك توك وميتا يعرضان المنتج، وكل حملة تطلب خطوة واحدة: تسجيلًا أو رسالة أو زيارة.</p>
+          <div class="metrics">
+            <div class="metric"><b>10 ملايين</b><span>ظهور مدفوع، حكاية الشواية</span></div>
+            <div class="metric"><b>+7 ملايين</b><span>مشاهدة على تيك توك، Étoile</span></div>
+            <div class="metric"><b>13,911</b><span>تسجيلًا، حكاية الشواية</span></div>
+            <div class="metric"><b>0.18 دولار</b><span>للمحادثة، الشيخ</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>العملاء والنتائج</h4>
+              <div class="ind-client"><div><h5>Étoile</h5><small>تيك توك، السعودية</small></div><ul><li>أكثر من 7 ملايين مشاهدة و227 ألف إعجاب</li><li>زيادة التفاعل 150%</li><li>20 ألف متابع جديد</li></ul></div>
+              <div class="ind-client"><div><h5>حكاية الشواية</h5><small>مطعم، السعودية</small></div><ul><li>10 ملايين ظهور مدفوع</li><li>13,911 تسجيلًا بتكلفة 4.72 ريال للتسجيل</li></ul></div>
+              <div class="ind-client"><div><h5>الشيخ</h5><small>ميتا، مطعم</small></div><ul><li>584 محادثة من ستة إعلانات</li><li>0.18 دولار للمحادثة</li></ul></div>
+              <p class="ind-more"><b>عملت أيضًا مع</b> Amazon Café · Ben Moury · Sea In · Al Harafish · Uncle Khalil's</p>
+            </div>
+            <div>
+              <h4>كيف أديرها</h4>
+              <ol><li>البداية بفيديو طبيعي للمنتج، لا بأفلام دعائية مصقولة.</li><li>كل حملة تطلب خطوة واحدة.</li><li>التقارير تعرض تكلفة هذه الخطوة، لا الوصول وحده.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="realestate" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/18-el-doha-urban-development-logo.webp" width="400" height="415" alt="" loading="lazy" /><img class="logo-gold" src="/assets/26-aain-valuation-logo.webp" width="292" height="274" alt="" loading="lazy" /><img class="logo-gold" src="/assets/05-delta-development-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/23-g-stone-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/24-the-property-stats-logo.webp" width="360" height="358" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>العقارات</h3>
+          <p class="ind-lead">مطورون عقاريون وشركة تقييم في مصر والسعودية. قرار الشراء يأخذ وقتًا، لذلك تُقاس الحملات بالعملاء المؤهلين وسرعة تواصل فريق المبيعات معهم.</p>
+          <div class="metrics">
+            <div class="metric"><b>27 جنيهًا</b><span>للعميل المؤهل، الدوحة</span></div>
+            <div class="metric"><b>223</b><span>عميلًا محتملًا لمشاريع جديدة</span></div>
+            <div class="metric"><b>125</b><span>تحويلًا في شهر، عائن</span></div>
+            <div class="metric"><b>62 ريال</b><span>للتحويل، عائن</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>العملاء والنتائج</h4>
+              <div class="ind-client"><div><h5>El Doha Development</h5><small>وحدات تحت الإنشاء، مصر</small></div><ul><li>27 جنيهًا للعميل المؤهل</li><li>1,000 متابع في أسبوع</li></ul></div>
+              <div class="ind-client"><div><h5>Aain Valuation</h5><small>إعلانات جوجل، السعودية</small></div><ul><li>39,806 نقرة وتفاعلًا بمتوسط 1.95 ريال</li><li>125 تحويلًا في نوفمبر 2025 بإنفاق 7,758 ريالًا</li></ul></div>
+              <div class="ind-client"><div><h5>إطلاقات عقارية جديدة</h5><small>نماذج العملاء على ميتا، مصر</small></div><ul><li>223 عميلًا محتملًا بمتوسط 72.53 جنيهًا</li></ul></div>
+              <p class="ind-more"><b>عملت أيضًا مع</b> Delta Development · G.Stone · The Property Stats</p>
+            </div>
+            <div>
+              <h4>كيف أديرها</h4>
+              <ol><li>استهداف محدد ومتابعة سريعة.</li><li>إعلانات البحث لمن يبحث بالفعل، ونماذج العملاء للمشاريع الجديدة.</li><li>المقياس هو تكلفة العميل المؤهل.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="clinic" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/20-dr-samar-samir-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/09-straumann-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/25-dr-amr-elders-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/07-dental-town-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/10-paws-up-veterinary-clinic-logo.webp" width="360" height="335" alt="" loading="lazy" /><img class="logo-gold" src="/assets/39-marwa-sadek-pharmacy-logo.webp" width="360" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>العيادات</h3>
+          <p class="ind-lead">علاج طبيعي وعظام وزراعة أسنان. يحتاج المريض إلى الثقة قبل الحجز، لذلك يعمل الوعي مع المكالمات، وتُقارن كل فترة بما قبلها.</p>
+          <div class="metrics">
+            <div class="metric"><b>11.7 مليون</b><span>ظهور، Straumann</span></div>
+            <div class="metric"><b>0.64 ريال</b><span>لزيارة الحساب، Straumann</span></div>
+            <div class="metric"><b>883,149</b><span>ظهورًا، د. عمرو الدرس</span></div>
+            <div class="metric"><b>فرع ثانٍ</b><span>افتتحته د. سمر سمير</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>العملاء والنتائج</h4>
+              <div class="ind-client"><div><h5>Dr. Samar Samir</h5><small>علاج طبيعي وتغذية، القاهرة</small></div><ul><li>مكالمات منخفضة التكلفة وهوية جديدة كاملة</li><li>افتتاح فرع ثانٍ في القاهرة</li></ul></div>
+              <div class="ind-client"><div><h5>Straumann</h5><small>ميتا، زراعة أسنان، السعودية</small></div><ul><li>11.7 مليون ظهور من 53 إعلانًا بإنفاق 42,970 ريالًا</li><li>8,204 زيارات للحساب في عشرة أيام</li></ul></div>
+              <div class="ind-client"><div><h5>د. عمرو الدرس</h5><small>ميتا، عيادة عظام</small></div><ul><li>883,149 ظهورًا، ابتداءً من 0.01 جنيه للتفاعل</li></ul></div>
+              <p class="ind-more"><b>عملت أيضًا مع</b> Dental Town · Paws Up · Marwa Sadek Pharmacy</p>
+            </div>
+            <div>
+              <h4>كيف أديرها</h4>
+              <ol><li>حملات المكالمات للعيادات التي تحجز هاتفيًا.</li><li>الوصول أولًا، ثم زيارات الحساب.</li><li>مقارنة كل فترة بسابقتها قبل نقل الميزانية.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="edu" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/41-manhaj-logo.webp" width="360" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>التعليم</h3>
+          <p class="ind-lead">دروس عن بُعد لطلاب المدارس في السعودية. القرار لولي الأمر، لذلك تقود الإعلانات إلى حصة تجريبية مجانية، ويُربط كل حجز بالمصدر الذي جاء منه.</p>
+          <div class="metrics">
+            <div class="metric"><b>144</b><span>تواصلًا واردًا</span></div>
+            <div class="metric"><b>58</b><span>عميلًا مؤهلًا</span></div>
+            <div class="metric"><b>30</b><span>حصة تجريبية محجوزة</span></div>
+            <div class="metric"><b>17</b><span>حصة تم حضورها</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>العملاء والنتائج</h4>
+              <div class="ind-client"><div><h5>منهج</h5><small>ميتا وسناب شات، السعودية</small></div><ul><li>نموذج ميتا: 28 عميلًا، 21 مؤهلًا، 11 حجزًا</li><li>واتساب: 84 رسالة، 20 مؤهلًا، 14 حجزًا</li><li>الموقع: 28 تسجيلًا، 15 مؤهلًا، 5 حجوزات</li></ul></div>
+            </div>
+            <div>
+              <h4>كيف أديرها</h4>
+              <ol><li>عرض واحد في كل الإعلانات: حصة تجريبية مجانية.</li><li>ربط كل حجز بمصدره.</li><li>اقتراح الميزانية للمصادر التي تملأ الحصص.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="travel" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/35-le-mariage-orabi-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/33-amexco-paradise-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/01-camino-logo.webp" width="480" height="480" alt="" loading="lazy" /><img class="logo-gold" src="/assets/36-next-travel-logo.webp" width="360" height="255" alt="" loading="lazy" /><img class="logo-gold" src="/assets/37-bravo-travel-logo.webp" width="359" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>السفر والمناسبات</h3>
+          <p class="ind-lead">منتجعات ورحلات وأفراح وترفيه مناسبات. أغلب العملاء يسألون قبل الحجز، لذلك تستهدف الحملات المحادثات وتوقف التجارب الضعيفة مبكرًا.</p>
+          <div class="metrics">
+            <div class="metric"><b>3.52 جنيه</b><span>للمحادثة، Le Mariage Orabi</span></div>
+            <div class="metric"><b>4,343</b><span>محادثة من إعلان واحد، Le Mariage Orabi</span></div>
+            <div class="metric"><b>1,997+</b><span>محادثة، DJ Sam</span></div>
+            <div class="metric"><b>882,347</b><span>ظهورًا، Amexco Paradise</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>العملاء والنتائج</h4>
+              <div class="ind-client"><div><h5>Le Mariage Orabi</h5><small>ميتا، مصر</small></div><ul><li>4,343 محادثة من أفضل إعلان</li><li>3.52 جنيه للمحادثة</li></ul></div>
+              <div class="ind-client"><div><h5>DJ Sam</h5><small>ميتا، أفراح ومناسبات، مصر</small></div><ul><li>16 حملة و1.25 مليون ظهور</li><li>69% من جهات الاتصال الجديدة من الإعلانات</li></ul></div>
+              <div class="ind-client"><div><h5>Amexco Paradise</h5><small>ميتا، العين السخنة</small></div><ul><li>أفضل إعلان: 382 محادثة بتكلفة 25.53 جنيهًا</li></ul></div>
+              <div class="ind-client"><div><h5>Camino</h5><small>خطة تيك توك وإنستجرام، السعودية</small></div><ul><li>أربع مجموعات إعلانية خلال 15 يومًا بميزانية 4,000 ريال</li></ul></div>
+              <p class="ind-more"><b>عملت أيضًا مع</b> Next Travel · Bravo Travel</p>
+            </div>
+            <div>
+              <h4>كيف أديرها</h4>
+              <ol><li>الهدف هو المحادثة، لأن الحجز يبدأ منها.</li><li>إيقاف التجارب الضعيفة مبكرًا وتحويل الميزانية إلى الأفضل.</li><li>الترويج فقط للرحلات والمواعيد التي ما زال بيعها ممكنًا.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
       <div class="cases">
         <article class="case featured rv" data-i="ecom">
           <div class="case-visual">
@@ -1162,6 +1348,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
     cs.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; c.classList.add('in'); if (!c.hidden) n++; });
     ps.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; });
+    document.querySelectorAll('.ind').forEach(function(c){ c.hidden = c.dataset.i !== f; });
     n2 = 0; pl.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; if (!c.hidden) n2++; });
     document.getElementById('plans').hidden = !n2;
     document.querySelector('.plans').classList.toggle('one', n2 < 2);

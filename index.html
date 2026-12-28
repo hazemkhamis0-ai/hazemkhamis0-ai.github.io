@@ -309,8 +309,31 @@
   .proof span{margin-top:2px; font-size:14px; color:#CFC9BC}
   .case.wide{grid-column:1 / -1}
   .case.wide .case-visual{height:270px}
+  /* industry detail band, shown only when one industry is selected */
+  .ind{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:16px; background:linear-gradient(120deg, #1E1B14 0%, var(--surface2) 55%)}
+  .ind[hidden]{display:none}
+  .ind-band{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:18px; min-height:190px; padding:28px; border-bottom:1px solid var(--line-soft); background:radial-gradient(700px 260px at 50% 0%, rgba(198,161,91,.2), transparent 70%), #101014}
+  .ind-band img{width:112px; height:112px; border-radius:50%; object-fit:cover; border:1px solid var(--line)}
+  .ind-body{padding:26px 28px 28px}
+  .ind-body h3{margin:0; font-size:30px; line-height:1.2; font-weight:800}
+  .ind-lead{margin:10px 0 0; max-width:72ch; font-size:16px; color:#CFC9BC}
+  .ind .metric{min-width:200px}
+  .ind .metric b{font-size:26px; line-height:1.1; color:var(--gold2)}
+  .ind-cols{display:grid; grid-template-columns:1.9fr 1fr; gap:36px; margin-top:26px}
+  .ind h4{margin:0 0 6px; font-size:16px; font-weight:800; color:var(--gold2)}
+  .ind-client{display:grid; grid-template-columns:200px 1fr; gap:18px; padding:14px 0; border-top:1px solid var(--line-soft)}
+  .ind-client h5{margin:0; font-size:16px; font-weight:800}
+  .ind-client small{font-size:13px; color:var(--muted)}
+  .ind-client ul{margin:0; padding-inline-start:18px; font-size:15px; color:#D8D3C8}
+  .ind-client li::marker{color:var(--gold)}
+  .ind-more{margin:0; padding-top:14px; border-top:1px solid var(--line-soft); font-size:14px; color:var(--muted)}
+  .ind-more b{color:var(--text)}
+  .ind ol{margin:0; padding-inline-start:20px; font-size:15px; color:#D8D3C8}
+  .ind ol li{padding:12px 0 12px 4px; border-top:1px solid var(--line-soft)}
+  .ind ol li::marker{color:var(--gold2); font-weight:800}
   .plans{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
-  .plans.one{grid-template-columns:1fr; max-width:640px}
+  .plans.one{grid-template-columns:1fr}
+  @media (min-width:821px){.plans.one .plan:not([hidden]){display:grid; grid-template-columns:1.5fr 1fr}.plans.one .plan-body{padding:24px 26px}}
   .plan{display:flex; flex-direction:column; min-width:0; border:1px solid var(--line-soft); border-radius:18px; overflow:hidden; background:var(--surface)}
   .plan[hidden],#plans[hidden]{display:none}
   .pages{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; background:#101014}
@@ -438,6 +461,15 @@
     .facts div{grid-template-columns:104px 1fr; padding:11px 0}
     .proof-head{margin-top:30px; font-size:19px}
     .proofs{grid-template-columns:1fr; gap:12px}
+    .ind-band{min-height:0; padding:18px 14px; gap:10px}
+    .ind-band img{width:62px; height:62px}
+    .ind-body{padding:20px 18px}
+    .ind-body h3{font-size:24px}
+    .ind-lead{font-size:15px}
+    .ind .metric{min-width:0; flex:1 1 42%}
+    .ind .metric b{font-size:20px}
+    .ind-cols{grid-template-columns:1fr; gap:22px}
+    .ind-client{grid-template-columns:1fr; gap:8px}
     .plans{grid-template-columns:1fr; gap:12px}
     .plan-body{padding:14px 16px 16px}
     .plan-body dd{font-size:16px}
@@ -641,6 +673,158 @@
         <p>Each engagement started with a different problem — no infrastructure, weak delivery, or spend without proof. Here's what changed.</p>
       </div>
 
+      <article class="ind" data-i="ecom" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/04-kleen-gaming-logo.webp" width="500" height="500" alt="" loading="lazy" /><img class="logo-gold" src="assets/06-shapers-logo.webp" width="360" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>E-commerce</h3>
+          <p class="ind-lead">Online stores in Saudi Arabia and Egypt, run on TikTok and Meta. The work covers tracking, catalog, campaigns and the offer itself, because a weak checkout or delivery rate wastes good media.</p>
+          <div class="metrics">
+            <div class="metric"><b>5.01x</b><span>Return on ad spend, Kleen Gaming</span></div>
+            <div class="metric"><b>103,300 SAR</b><span>Revenue in two months, Kleen Gaming</span></div>
+            <div class="metric"><b>80 → 300</b><span>Monthly orders, Shapers</span></div>
+            <div class="metric"><b>60% → 85%</b><span>Delivery rate, Shapers</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>Clients and results</h4>
+              <div class="ind-client"><div><h5>Kleen Gaming</h5><small>TikTok, Saudi Arabia</small></div><ul><li>20,600 SAR spend returned 103,300 SAR in two months</li><li>5.8x return in November 2025 from 50 orders</li><li>3.6M impressions at 0.05 SAR per click</li></ul></div>
+              <div class="ind-client"><div><h5>Shapers</h5><small>Meta, Egypt</small></div><ul><li>Orders rose from 80 to 300 a month</li><li>60k EGP spend, profitable at three times the competitors’ price</li><li>3,410 conversations at 11.74 EGP each</li></ul></div>
+            </div>
+            <div>
+              <h4>How I run it</h4>
+              <ol><li>Tracking and catalog go live before the budget does.</li><li>The offer and the delivery process get fixed alongside the ads.</li><li>Spend grows only where the return holds.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="fnb" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/02-toile-patisserie-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/11-hekaya-el-shawaya-logo.webp" width="225" height="225" alt="" loading="lazy" /><img class="logo-gold" src="assets/28-el-sheikh-logo.webp" width="360" height="359" alt="" loading="lazy" /><img class="logo-gold" src="assets/08-amazon-caf-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/27-ben-moury-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/29-sea-in-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/30-al-harafish-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/40-uncle-khalil-s-logo.webp" width="280" height="280" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>Food &amp; sweets</h3>
+          <p class="ind-lead">Restaurants and patisseries that sell with the eye first. TikTok and Meta carry the product, and each campaign asks for one action: a sign-up, a message or a visit.</p>
+          <div class="metrics">
+            <div class="metric"><b>10M</b><span>Paid impressions, Hekaya El Shawaya</span></div>
+            <div class="metric"><b>7M+</b><span>TikTok views, Étoile</span></div>
+            <div class="metric"><b>13,911</b><span>Sign-ups, Hekaya El Shawaya</span></div>
+            <div class="metric"><b>$0.18</b><span>Per conversation, El Sheikh</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>Clients and results</h4>
+              <div class="ind-client"><div><h5>Étoile</h5><small>TikTok, Saudi Arabia</small></div><ul><li>7M+ views and 227k likes</li><li>Engagement up 150%</li><li>20k new followers</li></ul></div>
+              <div class="ind-client"><div><h5>Hekaya El Shawaya</h5><small>Restaurant, Saudi Arabia</small></div><ul><li>10M paid impressions</li><li>13,911 sign-ups at 4.72 SAR each</li></ul></div>
+              <div class="ind-client"><div><h5>El Sheikh</h5><small>Meta, restaurant</small></div><ul><li>584 conversations from six ads</li><li>$0.18 per conversation</li></ul></div>
+              <p class="ind-more"><b>Also worked with</b> Amazon Café · Ben Moury · Sea In · Al Harafish · Uncle Khalil's</p>
+            </div>
+            <div>
+              <h4>How I run it</h4>
+              <ol><li>Native product video leads, not polished brand films.</li><li>Each campaign asks for one action.</li><li>Reports show the cost of that action, not reach alone.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="realestate" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/18-el-doha-urban-development-logo.webp" width="400" height="415" alt="" loading="lazy" /><img class="logo-gold" src="assets/26-aain-valuation-logo.webp" width="292" height="274" alt="" loading="lazy" /><img class="logo-gold" src="assets/05-delta-development-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/23-g-stone-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/24-the-property-stats-logo.webp" width="360" height="358" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>Property</h3>
+          <p class="ind-lead">Developers and a valuation firm in Egypt and Saudi Arabia. Buyers take time, so the campaigns are judged on qualified leads and how fast the sales team calls them back.</p>
+          <div class="metrics">
+            <div class="metric"><b>27 EGP</b><span>Per qualified lead, El Doha</span></div>
+            <div class="metric"><b>223</b><span>Leads for new launches</span></div>
+            <div class="metric"><b>125</b><span>Conversions in one month, Aain</span></div>
+            <div class="metric"><b>62 SAR</b><span>Per conversion, Aain</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>Clients and results</h4>
+              <div class="ind-client"><div><h5>El Doha Development</h5><small>Pre-construction units, Egypt</small></div><ul><li>27 EGP per qualified lead</li><li>1,000 followers in one week</li></ul></div>
+              <div class="ind-client"><div><h5>Aain Valuation</h5><small>Google Ads, Saudi Arabia</small></div><ul><li>39,806 clicks and engagements at 1.95 SAR on average</li><li>125 conversions in November 2025 on 7,758 SAR</li></ul></div>
+              <div class="ind-client"><div><h5>New property launches</h5><small>Meta lead forms, Egypt</small></div><ul><li>223 leads at 72.53 EGP each on average</li></ul></div>
+              <p class="ind-more"><b>Also worked with</b> Delta Development · G.Stone · The Property Stats</p>
+            </div>
+            <div>
+              <h4>How I run it</h4>
+              <ol><li>Targeting stays tight, and follow-up starts quickly.</li><li>Search ads reach people already looking; lead forms introduce new launches.</li><li>The measure is cost per qualified lead.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="clinic" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/20-dr-samar-samir-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/09-straumann-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/25-dr-amr-elders-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/07-dental-town-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/10-paws-up-veterinary-clinic-logo.webp" width="360" height="335" alt="" loading="lazy" /><img class="logo-gold" src="assets/39-marwa-sadek-pharmacy-logo.webp" width="360" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>Clinics</h3>
+          <p class="ind-lead">Physical therapy, orthopedics and dental implants. Patients need trust before they book, so awareness and calls work together, and every period is compared with the one before.</p>
+          <div class="metrics">
+            <div class="metric"><b>11.7M</b><span>Impressions, Straumann</span></div>
+            <div class="metric"><b>0.64 SAR</b><span>Per profile visit, Straumann</span></div>
+            <div class="metric"><b>883,149</b><span>Impressions, Dr. Amr Elders</span></div>
+            <div class="metric"><b>2nd branch</b><span>Opened by Dr. Samar Samir</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>Clients and results</h4>
+              <div class="ind-client"><div><h5>Dr. Samar Samir</h5><small>Physical therapy and nutrition, Cairo</small></div><ul><li>Low-cost call leads and a full rebrand</li><li>Second branch opened in Cairo</li></ul></div>
+              <div class="ind-client"><div><h5>Straumann</h5><small>Meta, dental implants, Saudi Arabia</small></div><ul><li>11.7M impressions from 53 ads on 42,970 SAR</li><li>8,204 profile visits in ten days</li></ul></div>
+              <div class="ind-client"><div><h5>Dr. Amr Elders</h5><small>Meta, orthopedic clinic</small></div><ul><li>883,149 impressions, from 0.01 EGP per engagement</li></ul></div>
+              <p class="ind-more"><b>Also worked with</b> Dental Town · Paws Up · Marwa Sadek Pharmacy</p>
+            </div>
+            <div>
+              <h4>How I run it</h4>
+              <ol><li>Call campaigns suit clinics that book by phone.</li><li>Reach comes first, then visits to the profile.</li><li>Each period is compared with the last before the budget moves.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="edu" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/41-manhaj-logo.webp" width="360" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>Education</h3>
+          <p class="ind-lead">Online tutoring for school students in Saudi Arabia. Parents decide, so the ads lead to a free trial lesson, and each booking is matched to the source that brought it.</p>
+          <div class="metrics">
+            <div class="metric"><b>144</b><span>Enquiries</span></div>
+            <div class="metric"><b>58</b><span>Qualified leads</span></div>
+            <div class="metric"><b>30</b><span>Trial lessons booked</span></div>
+            <div class="metric"><b>17</b><span>Lessons attended</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>Clients and results</h4>
+              <div class="ind-client"><div><h5>Manhaj</h5><small>Meta and Snapchat, Saudi Arabia</small></div><ul><li>Meta lead form: 28 leads, 21 qualified, 11 bookings</li><li>WhatsApp: 84 messages, 20 qualified, 14 bookings</li><li>Website: 28 sign-ups, 15 qualified, 5 bookings</li></ul></div>
+            </div>
+            <div>
+              <h4>How I run it</h4>
+              <ol><li>One offer runs across every ad: a free trial lesson.</li><li>Each booking is matched to its source.</li><li>Budget is proposed for the sources that fill lessons.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="ind" data-i="travel" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/35-le-mariage-orabi-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/33-amexco-paradise-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/01-camino-logo.webp" width="480" height="480" alt="" loading="lazy" /><img class="logo-gold" src="assets/36-next-travel-logo.webp" width="360" height="255" alt="" loading="lazy" /><img class="logo-gold" src="assets/37-bravo-travel-logo.webp" width="359" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>Travel and events</h3>
+          <p class="ind-lead">Resorts, trips, weddings and event entertainment. Most customers ask before they book, so the campaigns aim for conversations and cut weak tests early.</p>
+          <div class="metrics">
+            <div class="metric"><b>3.52 EGP</b><span>Per conversation, Le Mariage Orabi</span></div>
+            <div class="metric"><b>4,343</b><span>Conversations from one ad, Le Mariage Orabi</span></div>
+            <div class="metric"><b>1,997+</b><span>Conversations, DJ Sam</span></div>
+            <div class="metric"><b>882,347</b><span>Impressions, Amexco Paradise</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>Clients and results</h4>
+              <div class="ind-client"><div><h5>Le Mariage Orabi</h5><small>Meta, Egypt</small></div><ul><li>4,343 conversations from the top ad</li><li>3.52 EGP per conversation</li></ul></div>
+              <div class="ind-client"><div><h5>DJ Sam</h5><small>Meta, weddings and events, Egypt</small></div><ul><li>16 campaigns, 1.25M impressions</li><li>69% of new contacts came from ads</li></ul></div>
+              <div class="ind-client"><div><h5>Amexco Paradise</h5><small>Meta, Ain Sokhna</small></div><ul><li>Best ad: 382 conversations at 25.53 EGP</li></ul></div>
+              <div class="ind-client"><div><h5>Camino</h5><small>TikTok and Instagram plan, Saudi Arabia</small></div><ul><li>Four ad groups over 15 days on 4,000 SAR</li></ul></div>
+              <p class="ind-more"><b>Also worked with</b> Next Travel · Bravo Travel</p>
+            </div>
+            <div>
+              <h4>How I run it</h4>
+              <ol><li>The goal is a conversation, because that is where bookings start.</li><li>Weak tests stop early and the budget goes to the winners.</li><li>Only trips and dates that can still be sold get promoted.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
       <div class="cases">
         <article class="case featured rv" data-i="ecom">
           <div class="case-visual">
@@ -1136,6 +1320,7 @@
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
     cs.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; c.classList.add('in'); if (!c.hidden) n++; });
     ps.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; });
+    document.querySelectorAll('.ind').forEach(function(c){ c.hidden = c.dataset.i !== f; });
     n2 = 0; pl.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; if (!c.hidden) n2++; });
     document.getElementById('plans').hidden = !n2;
     document.querySelector('.plans').classList.toggle('one', n2 < 2);
