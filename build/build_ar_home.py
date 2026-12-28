@@ -594,6 +594,7 @@ TR = [
 ('<small>Meta and Google plan, Cairo<', '<small>خطة ميتا وجوجل، القاهرة<'),
 ('30,000 EGP a month, 80% Meta and 20% Google Search', '30,000 جنيه شهريًا، 80% لميتا و20% لبحث جوجل'),
 ('Lead form asks for area, unit type and budget', 'نموذج يسأل عن المنطقة ونوع الوحدة والميزانية'),
+('>Wedding DJ · Egypt<','>دي جي أفراح · مصر<'),
 (">Industry<",">القطاع<"),('v-tag">TikTok<','v-tag">تيك توك<'),
 ('aria-label="Message me on WhatsApp"','aria-label="راسلني على واتساب"'),
 (">Online store<",">المتجر الإلكتروني<"),(">Facebook page<",">صفحة فيسبوك<"),
