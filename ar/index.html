@@ -296,6 +296,7 @@
   .proofs.short .proof:nth-child(n+10){display:none}
   .proofs-more{margin-top:18px; font-family:inherit; cursor:pointer; background:var(--surface)}
   .proofs-more[hidden]{display:none}
+  .proof-head[hidden],.proof-sub[hidden],.proofs[hidden]{display:none}
   .proof-head{margin:44px 0 0; font-size:21px; font-weight:800}
   .proof-sub{margin:4px 0 18px; color:var(--muted); font-size:15px}
   .proofs{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
@@ -313,6 +314,38 @@
   .proof span{margin-top:2px; font-size:14px; color:#CFC9BC}
   .case.wide{grid-column:1 / -1}
   .case.wide .case-visual{height:270px}
+  /* one large card per client inside an industry */
+  .cases.ind-view{grid-template-columns:1fr}
+  .cases.ind-view .case{grid-column:1/-1}
+  .cases.ind-view .case-visual{height:320px}
+  .client.case{opacity:1; transform:none}
+  .stage{display:flex; align-items:center; justify-content:center; gap:44px; padding:0 40px; background:radial-gradient(560px 340px at 18% 50%, color-mix(in srgb, var(--c) 42%, transparent), transparent 72%), #101014}
+  .stage::after{display:none}
+  .stage.solo,[dir=rtl] .stage.solo{background:radial-gradient(460px 300px at 50% 50%, color-mix(in srgb, var(--c) 42%, transparent), transparent 75%), #101014}
+  .ind-view .client:has(.solo){order:2}
+  .case-visual .stage-logo,.case:hover .case-visual .stage-logo{width:170px; height:170px; flex:none; border-radius:50%; object-fit:cover; border:1px solid var(--line); transform:none}
+  .stage .shot{flex:0 1 640px; min-width:0; padding:0; border:1px solid var(--line-soft); border-radius:12px; overflow:hidden; background:#fff; cursor:zoom-in; font-size:0}
+  .case-visual .shot img{width:100%; height:auto; max-height:262px; object-fit:cover; object-position:50% 100%}
+  .case-visual .shot[data-plan] img{object-position:50% 0}
+  .stage .shot:focus-visible,.act:focus-visible{outline:2px solid var(--gold2); outline-offset:3px}
+  .client .metric b{font-size:26px}
+  .client .metric b i{font-size:.62em}
+  .case-acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .act{font:inherit; font-size:14px; font-weight:700; min-height:42px; padding:0 18px; color:var(--gold2); background:transparent; border:1px solid var(--line); border-radius:999px; cursor:pointer}
+  .act:hover{background:rgba(198,161,91,.12)}
+  .ind .ind-body h4{margin-top:26px}
+  [dir=rtl] .stage{background:radial-gradient(560px 340px at 82% 50%, color-mix(in srgb, var(--c) 42%, transparent), transparent 72%), #101014}
+  .ind ol{display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px}
+  .ind-more{margin-top:14px}
+  @media (max-width:760px){
+    .cases.ind-view .case-visual{height:auto}
+    .cases.ind-view .case:not(.client) .case-visual{height:190px}
+    .stage,[dir=rtl] .stage{flex-direction:column; gap:16px; padding:20px 16px 46px; background:radial-gradient(320px 220px at 50% 0%, color-mix(in srgb, var(--c) 42%, transparent), transparent 75%), #101014}
+    .case-visual .stage-logo,.case:hover .case-visual .stage-logo{width:92px; height:92px}
+    .stage .shot{flex:none; width:100%}
+    .client .metric b{font-size:20px}
+    .ind ol{grid-template-columns:1fr}
+  }
   @media (min-width:900px){ .fbar .chip-set{gap:4px} .fbar button{padding-inline:9px; font-size:12.5px} .fbar .chip-set>span{display:none} }
   /* industry detail band, shown only when one industry is selected */
   .ind{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:16px; background:linear-gradient(120deg, #1E1B14 0%, var(--surface2) 55%)}
@@ -606,7 +639,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 .hero-ctas .btn-ghost{direction:ltr}
 .metric b{direction:ltr;display:inline-block}
 .steps li::before{font-family:inherit}
-.ind .metric b{direction:rtl;unicode-bidi:plaintext}
+.ind .metric b,.client .metric b{direction:rtl;unicode-bidi:plaintext}
 .ind li,.ind small,.ind h5{unicode-bidi:plaintext;text-align:right}
 .plan-body dd,.plan-body dt{unicode-bidi:plaintext;text-align:right}
 
@@ -722,23 +755,9 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>80 → 300</b><span>الطلبات الشهرية، Shapers</span></div>
             <div class="metric"><b>60% → 85%</b><span>معدل التسليم، Shapers</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>Kleen Gaming</h5><small>تيك توك، السعودية</small></div><ul><li>إنفاق 20,600 ريال حقق 103,300 ريال في شهرين</li><li>عائد 5.8x في نوفمبر 2025 من 50 طلبًا</li><li>3.6 مليون ظهور بتكلفة 0.05 ريال للنقرة</li></ul></div>
-              <div class="ind-client"><div><h5>Shapers</h5><small>ميتا، مصر</small></div><ul><li>ارتفعت الطلبات من 80 إلى 300 شهريًا</li><li>إنفاق 60 ألف جنيه، مع ربحية بسعر ثلاثة أضعاف المنافسين</li><li>3,410 محادثات بتكلفة 11.74 جنيهًا للمحادثة</li></ul></div>
-              <div class="ind-client"><div><h5>Hajjo</h5><small>ميتا، ملابس رجالية</small></div><ul><li>15.10 جنيهًا للمحادثة</li><li>257 محادثة من أفضل إعلان</li></ul></div>
-              <div class="ind-client"><div><h5>ZEE Fashion</h5><small>ميتا وجوجل، السعودية</small></div><ul><li>10,892 مشاهدة مكتملة للفيديو بتكلفة 0.08 ريال</li><li>1,062 زيارة للحساب بتكلفة 0.87 ريال</li></ul></div>
-              <div class="ind-client"><div><h5>حشمة</h5><small>ميتا، أزياء محتشمة، مصر</small></div><ul><li>1,001 محادثة بتكلفة 18.71 جنيهًا للمحادثة</li><li>الوصول إلى 39,946 شخصًا بإنفاق 18,731 جنيهًا</li><li>خطة شهر بميزانية 30,000 جنيه مع قواعد للإيقاف والتوسيع</li></ul></div>
-              <div class="ind-client"><div><h5>A&amp;B Sportswear</h5><small>إنستجرام وتيك توك وسناب شات، السعودية</small></div><ul><li>خطة بميزانية 30,000 ريال على ثلاثة أشهر وأربع مراحل</li><li>1,328 زيارة للحساب بتكلفة 0.30 ريال من مجموعة إعلانية واحدة</li></ul></div>
-              <div class="ind-client"><div><h5>EgyLED</h5><small>خطة جوجل وميتا ولينكدإن، مصر ودبي</small></div><ul><li>ميزانيتان: 75,000 جنيه لمصر و20,000 درهم لدبي</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> El Rahma · Little Turtle · Deshret · Eclat</p>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>تجهيز التتبّع والكتالوج قبل صرف الميزانية.</li><li>معالجة العرض وعملية التسليم بالتوازي مع الإعلانات.</li><li>زيادة الإنفاق فقط حيث يثبت العائد.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>تجهيز التتبّع والكتالوج قبل صرف الميزانية.</li><li>معالجة العرض وعملية التسليم بالتوازي مع الإعلانات.</li><li>زيادة الإنفاق فقط حيث يثبت العائد.</li></ol>
+          <p class="ind-more"><b>عملت أيضًا مع</b> El Rahma · Little Turtle · Deshret · Eclat</p>
         </div>
       </article>
       <article class="ind" data-i="fnb" hidden>
@@ -752,23 +771,9 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>13,911</b><span>تسجيلًا، حكاية الشواية</span></div>
             <div class="metric"><b>0.18 دولار</b><span>للمحادثة، الشيخ</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>Étoile</h5><small>تيك توك، السعودية</small></div><ul><li>أكثر من 7 ملايين مشاهدة و227 ألف إعجاب</li><li>زيادة التفاعل 150%</li><li>20 ألف متابع جديد</li></ul></div>
-              <div class="ind-client"><div><h5>حكاية الشواية</h5><small>مطعم، السعودية</small></div><ul><li>10 ملايين ظهور مدفوع</li><li>13,911 تسجيلًا بتكلفة 4.72 ريال للتسجيل</li></ul></div>
-              <div class="ind-client"><div><h5>الشيخ</h5><small>ميتا، مطعم</small></div><ul><li>584 محادثة من ستة إعلانات</li><li>0.18 دولار للمحادثة</li></ul></div>
-              <div class="ind-client"><div><h5>Ben Moury</h5><small>ميتا، مطعم برجر</small></div><ul><li>422 محادثة</li><li>ابتداءً من 7.67 جنيهات، من أربعة إعلانات</li></ul></div>
-              <div class="ind-client"><div><h5>Amazon Café</h5><small>ميتا، مقهى ومطعم</small></div><ul><li>863,199 ظهورًا</li><li>الوصول إلى 634,884 شخصًا بإنفاق 4,347 جنيهًا</li></ul></div>
-              <div class="ind-client"><div><h5>Al Harafish</h5><small>ميتا، السعودية</small></div><ul><li>80,914 تفاعلًا</li><li>0.01 ريال للتفاعل، و160,982 ظهورًا</li></ul></div>
-              <div class="ind-client"><div><h5>مظبيكم</h5><small>ميتا، سلسلة مطاعم، السعودية</small></div><ul><li>731 محادثة خلال 29 يومًا في حائل بتكلفة 8.31 ريالات للمحادثة</li><li>1,023,103 ظهورات بإنفاق 6,074 ريالًا</li><li>خطة شهر بميزانية 100,000 ريال لخمسة فروع</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> Sea In · Uncle Khalil's</p>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>البداية بفيديو طبيعي للمنتج، لا بأفلام دعائية مصقولة.</li><li>كل حملة تطلب خطوة واحدة.</li><li>التقارير تعرض تكلفة هذه الخطوة، لا الوصول وحده.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>البداية بفيديو طبيعي للمنتج، لا بأفلام دعائية مصقولة.</li><li>كل حملة تطلب خطوة واحدة.</li><li>التقارير تعرض تكلفة هذه الخطوة، لا الوصول وحده.</li></ol>
+          <p class="ind-more"><b>عملت أيضًا مع</b> Sea In · Uncle Khalil's</p>
         </div>
       </article>
       <article class="ind" data-i="realestate" hidden>
@@ -782,22 +787,9 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>125</b><span>تحويلًا في شهر، عائن</span></div>
             <div class="metric"><b>62 ريال</b><span>للتحويل، عائن</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>El Doha Development</h5><small>وحدات تحت الإنشاء، مصر</small></div><ul><li>27 جنيهًا للعميل المؤهل</li><li>1,000 متابع في أسبوع</li><li>328,636 ظهورًا بإنفاق 5,665 جنيهًا</li></ul></div>
-              <div class="ind-client"><div><h5>Aain Valuation</h5><small>إعلانات جوجل، السعودية</small></div><ul><li>39,806 نقرة وتفاعلًا بمتوسط 1.95 ريال</li><li>125 تحويلًا في نوفمبر 2025 بإنفاق 7,758 ريالًا</li></ul></div>
-              <div class="ind-client"><div><h5>إطلاقات عقارية جديدة</h5><small>نماذج العملاء على ميتا، مصر</small></div><ul><li>223 عميلًا محتملًا بمتوسط 72.53 جنيهًا</li></ul></div>
-              <div class="ind-client"><div><h5>Delta Development</h5><small>ميتا، مصر</small></div><ul><li>85 عميلًا محتملًا بتكلفة 50.63 جنيهًا</li><li>إعلان واحد وصل إلى 319,857 شخصًا</li></ul></div>
-              <div class="ind-client"><div><h5>Amexco Paradise</h5><small>ميتا، العين السخنة</small></div><ul><li>أفضل إعلان: 382 محادثة بتكلفة 25.53 جنيهًا</li></ul></div>
-              <div class="ind-client"><div><h5>G.Stone</h5><small>ميتا، العاصمة الإدارية</small></div><ul><li>215,228 ظهورًا</li><li>ابتداءً من 0.02 جنيه للتفاعل</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> The Property Stats</p>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>استهداف محدد ومتابعة سريعة.</li><li>إعلانات البحث لمن يبحث بالفعل، ونماذج العملاء للمشاريع الجديدة.</li><li>المقياس هو تكلفة العميل المؤهل.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>استهداف محدد ومتابعة سريعة.</li><li>إعلانات البحث لمن يبحث بالفعل، ونماذج العملاء للمشاريع الجديدة.</li><li>المقياس هو تكلفة العميل المؤهل.</li></ol>
+          <p class="ind-more"><b>عملت أيضًا مع</b> The Property Stats</p>
         </div>
       </article>
       <article class="ind" data-i="clinic" hidden>
@@ -811,21 +803,9 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>883,149</b><span>ظهورًا، د. عمرو الدرس</span></div>
             <div class="metric"><b>فرع ثانٍ</b><span>افتتحته د. سمر سمير</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>Dr. Samar Samir</h5><small>علاج طبيعي وتغذية، القاهرة</small></div><ul><li>مكالمات منخفضة التكلفة وهوية جديدة كاملة</li><li>افتتاح فرع ثانٍ في القاهرة</li><li>550,383 ظهورًا بإنفاق 3,667 جنيهًا</li></ul></div>
-              <div class="ind-client"><div><h5>Straumann</h5><small>ميتا، زراعة أسنان، السعودية</small></div><ul><li>11.7 مليون ظهور من 53 إعلانًا بإنفاق 42,970 ريالًا</li><li>8,204 زيارات للحساب في عشرة أيام</li></ul></div>
-              <div class="ind-client"><div><h5>د. عمرو الدرس</h5><small>ميتا، عيادة عظام</small></div><ul><li>883,149 ظهورًا، ابتداءً من 0.01 جنيه للتفاعل</li></ul></div>
-              <div class="ind-client"><div><h5>Dental Town</h5><small>ميتا، عيادة أسنان</small></div><ul><li>11.09 جنيهًا للمحادثة</li><li>126 محادثة من إعلان واحد</li></ul></div>
-              <div class="ind-client"><div><h5>Paws Up</h5><small>ميتا، عيادة بيطرية</small></div><ul><li>267 محادثة</li><li>ابتداءً من 13.92 جنيهًا للمحادثة</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> Marwa Sadek Pharmacy · Onyx</p>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>حملات المكالمات للعيادات التي تحجز هاتفيًا.</li><li>الوصول أولًا، ثم زيارات الحساب.</li><li>مقارنة كل فترة بسابقتها قبل نقل الميزانية.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>حملات المكالمات للعيادات التي تحجز هاتفيًا.</li><li>الوصول أولًا، ثم زيارات الحساب.</li><li>مقارنة كل فترة بسابقتها قبل نقل الميزانية.</li></ol>
+          <p class="ind-more"><b>عملت أيضًا مع</b> Marwa Sadek Pharmacy · Onyx</p>
         </div>
       </article>
       <article class="ind" data-i="edu" hidden>
@@ -839,16 +819,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>30</b><span>حصة تجريبية محجوزة</span></div>
             <div class="metric"><b>17</b><span>حصة تم حضورها</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>منهج</h5><small>ميتا وسناب شات، السعودية</small></div><ul><li>نموذج ميتا: 28 عميلًا، 21 مؤهلًا، 11 حجزًا</li><li>واتساب: 84 رسالة، 20 مؤهلًا، 14 حجزًا</li><li>الموقع: 28 تسجيلًا، 15 مؤهلًا، 5 حجوزات</li><li>الوصول إلى 217,911 شخصًا على ميتا من 30 إعلانًا</li></ul></div>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>عرض واحد في كل الإعلانات: حصة تجريبية مجانية.</li><li>ربط كل حجز بمصدره.</li><li>اقتراح الميزانية للمصادر التي تملأ الحصص.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>عرض واحد في كل الإعلانات: حصة تجريبية مجانية.</li><li>ربط كل حجز بمصدره.</li><li>اقتراح الميزانية للمصادر التي تملأ الحصص.</li></ol>
         </div>
       </article>
       <article class="ind" data-i="equip" hidden>
@@ -862,18 +834,9 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>0.47 جنيه</b><span>للمتابع، Honda Power Products</span></div>
             <div class="metric"><b>4,156</b><span>متابعة أو إعجابًا، Honda Power Products</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>BRAVA Power</h5><small>ميتا، منتجات طاقة</small></div><ul><li>278 محادثة بتكلفة 6 جنيهات</li><li>158,687 ظهورًا من سبعة إعلانات</li></ul></div>
-              <div class="ind-client"><div><h5>Honda Power Products</h5><small>ميتا، معدات طاقة</small></div><ul><li>4,156 متابعة أو إعجابًا بتكلفة 0.47 جنيه</li><li>216,911 ظهورًا بإنفاق 4,304 جنيهات</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> Pro Fit</p>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>تشغيل عدة إعلانات معًا، والأقل تكلفة يأخذ الميزانية.</li><li>إعلانات التفاعل تبني الجمهور، وإعلانات الرسائل تجلب الاستفسارات.</li><li>تكلفة المحادثة تحدد ما يستمر.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>تشغيل عدة إعلانات معًا، والأقل تكلفة يأخذ الميزانية.</li><li>إعلانات التفاعل تبني الجمهور، وإعلانات الرسائل تجلب الاستفسارات.</li><li>تكلفة المحادثة تحدد ما يستمر.</li></ol>
+          <p class="ind-more"><b>عملت أيضًا مع</b> Pro Fit</p>
         </div>
       </article>
       <article class="ind" data-i="interior" hidden>
@@ -887,18 +850,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>21</b><span>عميلًا محتملًا، Maqam</span></div>
             <div class="metric"><b>37.06 جنيهًا</b><span>للعميل المحتمل، Maqam</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>كيتشن لاين</h5><small>ميتا، مطابخ وأجهزة، السعودية</small></div><ul><li>91 عميلًا محتملًا، وأفضل إعلان بتكلفة 40.69 ريالًا</li><li>77 مكالمة، وأفضل إعلان بتكلفة 29.11 ريالًا</li><li>468,994 ظهورًا بإنفاق 9,097 ريالًا</li></ul></div>
-              <div class="ind-client"><div><h5>Maqam</h5><small>ميتا، مصر</small></div><ul><li>21 عميلًا محتملًا بتكلفة 37.06 جنيهًا</li><li>146,247 ظهورًا من ست مجموعات إعلانية</li></ul></div>
-              <div class="ind-client"><div><h5>Arc in Space</h5><small>خطة ميتا وجوجل، القاهرة</small></div><ul><li>30,000 جنيه شهريًا، 80% لميتا و20% لبحث جوجل</li><li>نموذج يسأل عن المنطقة ونوع الوحدة والميزانية</li></ul></div>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>نموذج البيانات يسأل عن المنطقة والوحدة، وليس رقم الهاتف فقط.</li><li>المشاريع المنفذة تتصدر الإعلانات.</li><li>المقياس هو تكلفة العميل الذي يستطيع الفريق التواصل معه.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>نموذج البيانات يسأل عن المنطقة والوحدة، وليس رقم الهاتف فقط.</li><li>المشاريع المنفذة تتصدر الإعلانات.</li><li>المقياس هو تكلفة العميل الذي يستطيع الفريق التواصل معه.</li></ol>
         </div>
       </article>
       <article class="ind" data-i="events" hidden>
@@ -912,19 +865,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>1,997+</b><span>محادثة، DJ Sam</span></div>
             <div class="metric"><b>365</b><span>محادثة في شهر، Accordionella</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>Le Mariage Orabi</h5><small>ميتا، مصر</small></div><ul><li>4,343 محادثة من أفضل إعلان</li><li>3.52 جنيه للمحادثة</li></ul></div>
-              <div class="ind-client"><div><h5>Top Notch Events</h5><small>ميتا، تنظيم أفراح ومناسبات، مصر</small></div><ul><li>495 محادثة بمتوسط 70.89 جنيهًا</li><li>219,698 ظهورًا من 11 إعلانًا بإنفاق 35,092 جنيهًا</li></ul></div>
-              <div class="ind-client"><div><h5>DJ Sam</h5><small>ميتا، أفراح ومناسبات، مصر</small></div><ul><li>16 حملة و1.25 مليون ظهور</li><li>69% من جهات الاتصال الجديدة من الإعلانات</li></ul></div>
-              <div class="ind-client"><div><h5>Accordionella</h5><small>ميتا، موسيقى حية، مصر</small></div><ul><li>365 محادثة في أغسطس 2026 بتكلفة 81 جنيهًا للمحادثة</li></ul></div>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>الهدف هو المحادثة، لأن الحجز يبدأ منها.</li><li>إيقاف التجارب الضعيفة مبكرًا وتحويل الميزانية إلى الأفضل.</li><li>الإنفاق يتبع موسم الأفراح والمواعيد المتاحة.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>الهدف هو المحادثة، لأن الحجز يبدأ منها.</li><li>إيقاف التجارب الضعيفة مبكرًا وتحويل الميزانية إلى الأفضل.</li><li>الإنفاق يتبع موسم الأفراح والمواعيد المتاحة.</li></ol>
         </div>
       </article>
       <article class="ind" data-i="travel" hidden>
@@ -937,17 +879,9 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>267 ريالًا</b><span>الميزانية اليومية المخططة، كامينو</span></div>
             <div class="metric"><b>70%</b><span>من الخطة على تيك توك، كامينو</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>Camino</h5><small>خطة تيك توك وإنستجرام، السعودية</small></div><ul><li>أربع مجموعات إعلانية خلال 15 يومًا بميزانية 4,000 ريال</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> Next Travel · Bravo Travel</p>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>الهدف هو المحادثة، لأن الحجز يبدأ منها.</li><li>إيقاف التجارب الضعيفة مبكرًا وتحويل الميزانية إلى الأفضل.</li><li>الترويج فقط للرحلات والمواعيد التي ما زال بيعها ممكنًا.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>الهدف هو المحادثة، لأن الحجز يبدأ منها.</li><li>إيقاف التجارب الضعيفة مبكرًا وتحويل الميزانية إلى الأفضل.</li><li>الترويج فقط للرحلات والمواعيد التي ما زال بيعها ممكنًا.</li></ol>
+          <p class="ind-more"><b>عملت أيضًا مع</b> Next Travel · Bravo Travel</p>
         </div>
       </article>
       <article class="ind" data-i="b2b" hidden>
@@ -960,17 +894,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>1.21 دولار</b><span>أقل تكلفة للعميل المحتمل، ABC Egypt</span></div>
             <div class="metric"><b>1,016,631</b><span>ظهورًا، ABC Egypt</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>ABC Egypt</h5><small>ميتا، مصر</small></div><ul><li>158 عميلًا محتملًا، ابتداءً من 1.21 دولار</li><li>1,016,631 ظهورًا</li></ul></div>
-              <div class="ind-client"><div><h5>Wasla Talent</h5><small>خطة إنستجرام وجوجل وتشات جي بي تي، السعودية</small></div><ul><li>خطة ثمانية أسابيع بميزانية 35,000 جنيه، تُقاس بالاجتماعات المحجوزة</li></ul></div>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>إعلانات الوعي والتفاعل تبني الجمهور أولًا.</li><li>ثم تطلب نماذج البيانات من هذا الجمهور معلوماته.</li><li>تكلفة العميل المحتمل تحدد ما يستمر.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>إعلانات الوعي والتفاعل تبني الجمهور أولًا.</li><li>ثم تطلب نماذج البيانات من هذا الجمهور معلوماته.</li><li>تكلفة العميل المحتمل تحدد ما يستمر.</li></ol>
         </div>
       </article>
       <article class="ind" data-i="agency" hidden>
@@ -983,17 +908,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>50.28 ريالًا</b><span>للمحادثة، تفاصيل</span></div>
             <div class="metric"><b>145,723</b><span>ظهورًا، تفاصيل</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>تفاصيل</h5><small>ميتا، السعودية، جلب عملاء للوكالة</small></div><ul><li>134 محادثة من 10 إعلانات بإنفاق 6,738 ريالًا</li><li>ريل عن الشراء الإعلاني: 29 محادثة بتكلفة 44.47 ريالًا</li></ul></div>
-              <div class="ind-client"><div><h5>Primez Media</h5><small>خطة ميتا وجوجل ولينكدإن، الإمارات والسعودية</small></div><ul><li>خطة ثلاثة أشهر لجلب العملاء بثلاثة سيناريوهات للميزانية</li></ul></div>
-            </div>
-            <div>
-              <h4>كيف أديرها</h4>
-              <ol><li>تشغيل زوايا مختلفة معًا: شخص أمام الكاميرا، وأعمال العملاء، وريلز عن الخدمات.</li><li>اختبار نسختين قبل تثبيت الميزانية على إحداهما.</li><li>المقياس هو تكلفة المحادثة مع صاحب نشاط.</li></ol>
-            </div>
-          </div>
+          <h4>كيف أديرها</h4>
+          <ol><li>تشغيل زوايا مختلفة معًا: شخص أمام الكاميرا، وأعمال العملاء، وريلز عن الخدمات.</li><li>اختبار نسختين قبل تثبيت الميزانية على إحداهما.</li><li>المقياس هو تكلفة المحادثة مع صاحب نشاط.</li></ol>
         </div>
       </article>
       <div class="cases">
@@ -1020,6 +936,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>20,600 <i>SAR</i></b><span>إنفاق إعلاني مُدار</span></div>
           </div>
           <div class="case-foot"><strong>الخلاصة لصنّاع القرار:</strong> البنية أولًا ثم التوسّع — ولهذا ظل العائد ثابتًا مع نمو الإنفاق.</div>
+          <div class="case-acts"><button type="button" class="act" data-proof="kleen">عرض جدول النتائج</button><button type="button" class="act" data-plan="kleen">قراءة صفحات الخطة والتقرير</button></div>
         </article>
 
         <article class="case rv" data-i="ecom">
@@ -1044,6 +961,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>60% → 85%</b><span>معدل التسليم</span></div>
             <div class="metric"><b>60k <i>EGP</i></b><span>إنفاق، مع ربحية عند ثلاثة أضعاف السعر</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="shapers">عرض جدول النتائج</button></div>
         </article>
 
         <article class="case rv" data-i="fnb">
@@ -1068,6 +986,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>227k</b><span>إعجاب</span></div>
             <div class="metric"><b>+150%</b><span>تفاعل · 20 ألف متابع جديد</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="etoile">عرض جدول النتائج</button></div>
         </article>
 
         <article class="case rv" data-i="realestate">
@@ -1091,6 +1010,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>27 <i>EGP</i></b><span>لكل عميل مؤهل</span></div>
             <div class="metric"><b>1,000</b><span>متابع خلال أسبوع</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="eldoha">عرض جدول النتائج</button></div>
         </article>
 
         <article class="case rv" data-i="clinic">
@@ -1114,6 +1034,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>2nd</b><span>فرع افتُتح نتيجة النمو</span></div>
             <div class="metric"><b>مكالمات</b><span>صيغة عملاء منخفضة التكلفة وعالية النية الشرائية</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="samar">عرض جدول النتائج</button></div>
         </article>
 
         <article class="case wide rv" data-i="edu">
@@ -1138,6 +1059,604 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>75<i>%</i></b><span>من عملاء نموذج ميتا كانوا مؤهلين</span></div>
             <div class="metric"><b>193 <i>SAR</i></b><span>للعميل المؤهل من نموذج ميتا، قبل الضريبة</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="manhaj">عرض جدول النتائج</button><button type="button" class="act" data-plan="manhaj">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage" style="--c:#c1aa91">
+            <img class="stage-logo" src="/assets/48-heshma-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="heshma" aria-label="فتح جدول النتائج: حشمة"><img src="/assets/proof-heshma.webp" width="1000" height="563" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>حشمة</h3>
+                <p class="brand-sub">أزياء محتشمة · مصر · ميتا</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">متجر أزياء محتشمة يبيع عبر المحادثات. وضعت خطة شهر بقواعد مكتوبة لإيقاف الإعلان أو توسيعه، وتجاوزت الحملة ألف محادثة وهي ما زالت تعمل.</p>
+          <div class="metrics"><div class="metric"><b>1,001</b><span>محادثة</span></div><div class="metric"><b>18.71 <i>جنيه</i></b><span>للمحادثة</span></div><div class="metric"><b>18,731 <i>جنيه</i></b><span>الإنفاق الإعلاني</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="heshma">عرض جدول النتائج</button><button type="button" class="act" data-plan="heshma">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage solo" style="--c:#451518">
+            <img class="stage-logo" src="/assets/49-ab-sportswear-logo.webp" width="400" height="400" alt="" loading="lazy" />
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>A&amp;B Sportswear</h3>
+                <p class="brand-sub">ملابس رياضية محتشمة · السعودية · إنستجرام وتيك توك وسناب شات</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">علامة ملابس رياضية جديدة من جدة. تنتقل الخطة من التشويق إلى الوعي ثم التفاعل ثم البيع، ليكون الجمهور موجودًا قبل أن يطلب المتجر الشراء.</p>
+          <div class="metrics"><div class="metric"><b>30,000 <i>ريال</i></b><span>ميزانية ثلاثة أشهر</span></div><div class="metric"><b>4</b><span>مراحل للحملة</span></div><div class="metric"><b>0.30 <i>ريال</i></b><span>لزيارة الحساب، أفضل مجموعة</span></div></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage solo" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/46-zee-fashion-logo.webp" width="400" height="400" alt="" loading="lazy" />
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>ZEE Fashion</h3>
+                <p class="brand-sub">متجر أزياء · السعودية · ميتا وجوجل</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">متجر ملابس احتاج إلى لفت الانتباه أولًا. جلب الفيديو المشاهدات بتكلفة منخفضة، ثم نقلت إعلانات الزيارات هذا الجمهور إلى الحساب.</p>
+          <div class="metrics"><div class="metric"><b>10,892</b><span>مشاهدة مكتملة</span></div><div class="metric"><b>0.08 <i>ريال</i></b><span>للمشاهدة المكتملة</span></div><div class="metric"><b>1,062</b><span>زيارة للحساب</span></div></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage" style="--c:#0d4b98">
+            <img class="stage-logo" src="/assets/51-egyled-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="egyled" aria-label="فتح صفحات الخطة: إيجي ليد"><img src="/assets/plan-egyled-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">خطة أو تقرير</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>إيجي ليد</h3>
+                <p class="brand-sub">شاشات LED · مصر ودبي · جوجل وميتا ولينكدإن</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">فرعان ومشتريان مختلفان. لكل فرع حسابه وميزانيته وكلماته المفتاحية، ولكل قناة عدد طلبات متوقع.</p>
+          <div class="metrics"><div class="metric"><b>75,000 <i>جنيه</i></b><span>الخطة الشهرية، مصر</span></div><div class="metric"><b>20,000 <i>درهم</i></b><span>الخطة الشهرية، دبي</span></div><div class="metric"><b>116–280</b><span>طلبًا متوقعًا في مصر</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="egyled">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/13-hajjo-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="hajjo" aria-label="فتح جدول النتائج: Hajjo"><img src="/assets/proof-hajjo.webp" width="1443" height="413" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/hajjo1991/?hl=ar" target="_blank" rel="noopener">Hajjo</a></h3>
+                <p class="brand-sub">ملابس رجالية · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.instagram.com/hajjo1991/?hl=ar" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">اسم في الملابس الرجالية منذ 1991. حافظت إعلانات التفاعل على اهتمام الجمهور بتكلفة قروش، وحولته إعلانات الرسائل إلى محادثات.</p>
+          <div class="metrics"><div class="metric"><b>257</b><span>محادثة من أفضل إعلان</span></div><div class="metric"><b>15.10 <i>جنيه</i></b><span>للمحادثة، أفضل إعلان</span></div><div class="metric"><b>159,728</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="hajjo">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#f1d1ae">
+            <img class="stage-logo" src="/assets/11-hekaya-el-shawaya-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="hekaya" aria-label="فتح جدول النتائج: حكاية الشواية"><img src="/assets/proof-hekaya.webp?v=2" width="590" height="631" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://mkan.me/hekayatalshawaya" target="_blank" rel="noopener">حكاية الشواية</a></h3>
+                <p class="brand-sub">مطعم مشويات · السعودية</p>
+                <a class="visit-link" href="https://mkan.me/hekayatalshawaya" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">حملة وصول واسعة تنتهي بخطوة واحدة واضحة: التسجيل. وقِيس الوصول بعدد التسجيلات التي حققها.</p>
+          <div class="metrics"><div class="metric"><b>10 ملايين</b><span>ظهور مدفوع</span></div><div class="metric"><b>13,911</b><span>تسجيلًا</span></div><div class="metric"><b>4.72 <i>ريال</i></b><span>للتسجيل</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="hekaya">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/50-madpicom-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="madpicom" aria-label="فتح جدول النتائج: مظبيكم"><img src="/assets/proof-madpicom.webp" width="1000" height="564" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>مظبيكم</h3>
+                <p class="brand-sub">سلسلة مطاعم · السعودية · ميتا</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">مدينة واحدة وشهر واحد. عملت ثلاثة جماهير معًا في حائل، وحقق الجمهور المحلي الواسع أقل تكلفة للمحادثة.</p>
+          <div class="metrics"><div class="metric"><b>731</b><span>محادثة في 29 يومًا</span></div><div class="metric"><b>8.31 <i>ريالات</i></b><span>للمحادثة</span></div><div class="metric"><b>1,023,103</b><span>ظهورات</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="madpicom">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#704b2f">
+            <img class="stage-logo" src="/assets/28-el-sheikh-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="sheikh" aria-label="فتح جدول النتائج: الشيخ"><img src="/assets/proof-sheikh.webp?v=2" width="610" height="400" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/profile.php?id=61558762539435" target="_blank" rel="noopener">الشيخ</a></h3>
+                <p class="brand-sub">مطعم · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/profile.php?id=61558762539435" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">ستة إعلانات بهدف واحد: فتح محادثة. وبلغ متوسط التكلفة ثمانية عشر سنتًا للمحادثة.</p>
+          <div class="metrics"><div class="metric"><b>584</b><span>محادثة</span></div><div class="metric"><b>0.18 <i>دولار</i></b><span>للمحادثة</span></div><div class="metric"><b>75,367</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="sheikh">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#f5b810">
+            <img class="stage-logo" src="/assets/27-ben-moury-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="benmoury" aria-label="فتح جدول النتائج: Ben Moury"><img src="/assets/proof-benmoury.webp" width="1500" height="494" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/Benmoury22" target="_blank" rel="noopener">Ben Moury</a></h3>
+                <p class="brand-sub">مطعم برجر · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/Benmoury22" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">جلبت إعلانات الرسائل الاستفسارات، وحافظت إعلانات التفاعل على نشاط الصفحة، وكلاهما بميزانية صغيرة.</p>
+          <div class="metrics"><div class="metric"><b>422</b><span>محادثة من أربعة إعلانات</span></div><div class="metric"><b>7.67 <i>جنيهات</i></b><span>أقل تكلفة للمحادثة</span></div><div class="metric"><b>5,655 <i>جنيه</i></b><span>الإنفاق الإعلاني</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="benmoury">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#5a272e">
+            <img class="stage-logo" src="/assets/08-amazon-caf-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="amazon" aria-label="فتح جدول النتائج: Amazon Café"><img src="/assets/proof-amazon.webp" width="1444" height="641" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/amazoncafeandrestaurant/" target="_blank" rel="noopener">Amazon Café</a></h3>
+                <p class="brand-sub">مقهى ومطعم · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/amazoncafeandrestaurant/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">ذهبت الميزانية إلى الوصول والتفاعل، وغطت جمهورًا كبيرًا جدًا مقارنة بحجمها.</p>
+          <div class="metrics"><div class="metric"><b>634,884</b><span>شخصًا تم الوصول إليه</span></div><div class="metric"><b>863,199</b><span>ظهورًا</span></div><div class="metric"><b>4,347 <i>جنيه</i></b><span>الإنفاق الإعلاني</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="amazon">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#0e4736">
+            <img class="stage-logo" src="/assets/30-al-harafish-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="alharafish" aria-label="فتح جدول النتائج: الحرافيش"><img src="/assets/proof-alharafish.webp" width="1500" height="415" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/alharafish.ksa/" target="_blank" rel="noopener">الحرافيش</a></h3>
+                <p class="brand-sub">مطعم · السعودية · ميتا</p>
+                <a class="visit-link" href="https://www.instagram.com/alharafish.ksa/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">خمسة إعلانات للوعي، قيست بعدد من تفاعلوا معها لا بالوصول وحده.</p>
+          <div class="metrics"><div class="metric"><b>80,914</b><span>تفاعلًا</span></div><div class="metric"><b>0.01 <i>ريال</i></b><span>للتفاعل</span></div><div class="metric"><b>160,982</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="alharafish">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#0a5587">
+            <img class="stage-logo" src="/assets/26-aain-valuation-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="aain" aria-label="فتح جدول النتائج: عائن للتقييم"><img src="/assets/proof-aain.webp?v=2" width="740" height="574" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://aain.sa/" target="_blank" rel="noopener">عائن للتقييم</a></h3>
+                <p class="brand-sub">تقييم عقاري · السعودية · إعلانات جوجل</p>
+                <a class="visit-link" href="https://aain.sa/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">لا يبحث الناس عن التقييم إلا عند الحاجة، لذلك تتولى إعلانات البحث معظم العمل، ويحسب التقرير التحويلات لا النقرات.</p>
+          <div class="metrics"><div class="metric"><b>39,806</b><span>نقرة وتفاعلًا</span></div><div class="metric"><b>125</b><span>تحويلًا في نوفمبر 2025</span></div><div class="metric"><b>62 <i>ريال</i></b><span>للتحويل</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="aain">عرض جدول النتائج</button><button type="button" class="act" data-plan="aain">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <button type="button" class="shot" data-proof="property-leads" aria-label="فتح جدول النتائج: إطلاقات عقارية جديدة"><img src="/assets/proof-property-leads.webp?v=3" width="802" height="530" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>إطلاقات عقارية جديدة</h3>
+                <p class="brand-sub">نماذج عملاء محتملين · مصر · ميتا</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">إطلاقات جديدة عبر نماذج العملاء، مع تشغيل عدة إعلانات معًا لمعرفة أرخص مصدر للعملاء مبكرًا.</p>
+          <div class="metrics"><div class="metric"><b>223</b><span>عميلًا محتملًا</span></div><div class="metric"><b>72.53 <i>جنيه</i></b><span>للعميل المحتمل في المتوسط</span></div><div class="metric"><b>419,310</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="property-leads">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/05-delta-development-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="delta" aria-label="فتح جدول النتائج: Delta Development"><img src="/assets/proof-delta.webp" width="1017" height="603" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/deltadevelopmentco" target="_blank" rel="noopener">Delta Development</a></h3>
+                <p class="brand-sub">مطور عقاري · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/deltadevelopmentco" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">عملت إعلانات الوعي والعملاء معًا: إعلان يعرّف جمهورًا واسعًا بالاسم، وآخر يجمع بيانات العملاء.</p>
+          <div class="metrics"><div class="metric"><b>85</b><span>عميلًا محتملًا</span></div><div class="metric"><b>50.63 <i>جنيه</i></b><span>للعميل المحتمل</span></div><div class="metric"><b>319,857</b><span>شخصًا وصل إليهم إعلان واحد</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="delta">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#f4af04">
+            <img class="stage-logo" src="/assets/33-amexco-paradise-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="amexco" aria-label="فتح جدول النتائج: Amexco Paradise"><img src="/assets/proof-amexco.webp?v=2" width="528" height="464" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/AmexcoResort" target="_blank" rel="noopener">Amexco Paradise</a></h3>
+                <p class="brand-sub">منتجع ساحلي · العين السخنة · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/AmexcoResort" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">لدى مشتري المنتجعات أسئلة كثيرة، لذلك فتحت الإعلانات محادثات، وتبعت الميزانية الإعلان الأفضل.</p>
+          <div class="metrics"><div class="metric"><b>382</b><span>محادثة من أفضل إعلان</span></div><div class="metric"><b>25.53 <i>جنيه</i></b><span>للمحادثة، أفضل إعلان</span></div><div class="metric"><b>882,347</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="amexco">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/23-g-stone-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="gstone" aria-label="فتح جدول النتائج: G.Stone"><img src="/assets/proof-gstone.webp" width="1018" height="482" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/G.StoneTower/" target="_blank" rel="noopener">G.Stone</a></h3>
+                <p class="brand-sub">عقارات · العاصمة الإدارية، مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/G.StoneTower/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">بنت معظم الإعلانات التفاعل على الصفحة، وذهب الباقي إلى الإعجابات ومشاهدات الفيديو.</p>
+          <div class="metrics"><div class="metric"><b>215,228</b><span>ظهورًا</span></div><div class="metric"><b>0.02 <i>جنيه</i></b><span>أقل تكلفة للتفاعل</span></div><div class="metric"><b>4,269 <i>جنيه</i></b><span>الإنفاق الإعلاني</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="gstone">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="clinic" hidden>
+          <div class="case-visual stage" style="--c:#45b88e">
+            <img class="stage-logo" src="/assets/09-straumann-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="straumann" aria-label="فتح جدول النتائج: Straumann"><img src="/assets/proof-straumann.webp?v=2" width="654" height="630" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Straumann</h3>
+                <p class="brand-sub">زراعة أسنان · السعودية · ميتا</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">علامة عالمية في زراعة الأسنان تخاطب السوق السعودي. عملت حملات الوعي وزيارات الحساب منفصلة، وقورنت كل فترة بما قبلها.</p>
+          <div class="metrics"><div class="metric"><b>11.7 مليون</b><span>ظهور</span></div><div class="metric"><b>8,204</b><span>زيارات للحساب في عشرة أيام</span></div><div class="metric"><b>0.64 <i>ريال</i></b><span>لزيارة الحساب</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="straumann">عرض جدول النتائج</button><button type="button" class="act" data-plan="straumann">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="clinic" hidden>
+          <div class="case-visual stage" style="--c:#2ba965">
+            <img class="stage-logo" src="/assets/25-dr-amr-elders-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="amr-elders" aria-label="فتح جدول النتائج: د. عمرو الدرس"><img src="/assets/proof-amr-elders.webp?v=3" width="673" height="582" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/Dr.AmrElders/" target="_blank" rel="noopener">د. عمرو الدرس</a></h3>
+                <p class="brand-sub">عيادة عظام · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/Dr.AmrElders/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">تنمو صفحة الطبيب بالثقة، لذلك ذهبت الميزانية إلى محتوى يتفاعل معه الناس، ثم إلى متابعي الصفحة.</p>
+          <div class="metrics"><div class="metric"><b>883,149</b><span>ظهورًا</span></div><div class="metric"><b>497,154</b><span>شخصًا تم الوصول إليه</span></div><div class="metric"><b>0.01 <i>جنيه</i></b><span>أقل تكلفة للتفاعل</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="amr-elders">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="clinic" hidden>
+          <div class="case-visual stage" style="--c:#1b2465">
+            <img class="stage-logo" src="/assets/07-dental-town-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="dental-town" aria-label="فتح جدول النتائج: Dental Town"><img src="/assets/proof-dental-town.webp" width="1500" height="308" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/dentaltown10th" target="_blank" rel="noopener">Dental Town</a></h3>
+                <p class="brand-sub">عيادة أسنان · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/dentaltown10th" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">طلبت الحملة خطوة واحدة: بدء محادثة مع العيادة.</p>
+          <div class="metrics"><div class="metric"><b>126</b><span>محادثة من إعلان واحد</span></div><div class="metric"><b>11.09 <i>جنيه</i></b><span>للمحادثة</span></div><div class="metric"><b>129,370</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="dental-town">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="clinic" hidden>
+          <div class="case-visual stage" style="--c:#ed6d4b">
+            <img class="stage-logo" src="/assets/10-paws-up-veterinary-clinic-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="pawsup" aria-label="فتح جدول النتائج: Paws Up"><img src="/assets/proof-pawsup.webp" width="1500" height="475" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/pawsupvetclinic/" target="_blank" rel="noopener">Paws Up</a></h3>
+                <p class="brand-sub">عيادة بيطرية · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.instagram.com/pawsupvetclinic/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">اختُبرت عدة إعلانات رسائل معًا، وبلغت تكلفة المحادثة في أفضلها أقل من نصف تكلفة الإعلانين الأكبر.</p>
+          <div class="metrics"><div class="metric"><b>267</b><span>محادثة</span></div><div class="metric"><b>13.92 <i>جنيه</i></b><span>أقل تكلفة للمحادثة</span></div><div class="metric"><b>91,948</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="pawsup">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="equip" hidden>
+          <div class="case-visual stage" style="--c:#cb0616">
+            <img class="stage-logo" src="/assets/22-brava-power-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="brava" aria-label="فتح جدول النتائج: BRAVA Power"><img src="/assets/proof-brava.webp" width="1442" height="544" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/bravaegypt" target="_blank" rel="noopener">BRAVA Power</a></h3>
+                <p class="brand-sub">منتجات طاقة · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/bravaegypt" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">سبعة إعلانات بين التفاعل والرسائل. وصل إعلان رسائل واحد إلى المشتري المناسب وحقق معظم النتائج.</p>
+          <div class="metrics"><div class="metric"><b>278</b><span>محادثة من أفضل إعلان</span></div><div class="metric"><b>6 <i>جنيهات</i></b><span>للمحادثة، أفضل إعلان</span></div><div class="metric"><b>158,687</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="brava">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="equip" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/03-honda-power-products-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="honda" aria-label="فتح جدول النتائج: Honda Power Products"><img src="/assets/proof-honda.webp?v=3" width="906" height="445" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/HondaPowerProductsEgypt1" target="_blank" rel="noopener">Honda Power Products</a></h3>
+                <p class="brand-sub">معدات طاقة · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/HondaPowerProductsEgypt1" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">احتاجت الصفحة إلى متابعين يشترون المعدات. بنى إعلان واحد الجمهور بأقل من نصف جنيه للمتابع، وعملت معه إعلانات الرسائل.</p>
+          <div class="metrics"><div class="metric"><b>4,156</b><span>متابعة أو إعجابًا</span></div><div class="metric"><b>0.47 <i>جنيه</i></b><span>للمتابعة أو الإعجاب</span></div><div class="metric"><b>216,911</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="honda">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="interior" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/56-kitchen-line-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="kitchen-line" aria-label="فتح جدول النتائج: كيتشن لاين"><img src="/assets/proof-kitchen-line.webp" width="1500" height="809" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/sklsaudi/" target="_blank" rel="noopener">كيتشن لاين</a></h3>
+                <p class="brand-sub">مطابخ وأجهزة · السعودية · ميتا</p>
+                <a class="visit-link" href="https://www.instagram.com/sklsaudi/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">شراء المطبخ قرار يحتاج إلى تفكير، لذلك قدمت الحملة طريقين: ترك البيانات أو الاتصال الآن. وقيس كل منهما بتكلفته.</p>
+          <div class="metrics"><div class="metric"><b>91</b><span>عميلًا محتملًا</span></div><div class="metric"><b>77</b><span>مكالمة</span></div><div class="metric"><b>9,097 <i>ريالًا</i></b><span>الإنفاق الإعلاني</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="kitchen-line">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="interior" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/34-maqam-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="maqam" aria-label="فتح جدول النتائج: Maqam"><img src="/assets/proof-maqam.webp" width="1492" height="465" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/maqam.egypt/?hl=ar" target="_blank" rel="noopener">Maqam</a></h3>
+                <p class="brand-sub">تصميم داخلي · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.instagram.com/maqam.egypt/?hl=ar" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">اختُبرت نماذج العملاء مع إعلانات الفيديو والرسائل، وحققت النماذج أقل تكلفة للطلب.</p>
+          <div class="metrics"><div class="metric"><b>21</b><span>عميلًا محتملًا</span></div><div class="metric"><b>37.06 <i>جنيه</i></b><span>للعميل المحتمل</span></div><div class="metric"><b>146,247</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="maqam">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="interior" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/53-arc-in-space-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="arc" aria-label="فتح صفحات الخطة: Arc in Space"><img src="/assets/plan-arc-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">خطة أو تقرير</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Arc in Space</h3>
+                <p class="brand-sub">تصميم داخلي وتنفيذ · القاهرة · ميتا وجوجل</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">خطة شهرية لأصحاب الفلل في مناطق محددة، بنموذج يسأل عن الوحدة والميزانية قبل أي اتصال.</p>
+          <div class="metrics"><div class="metric"><b>30,000 <i>جنيه</i></b><span>الميزانية الشهرية المخططة</span></div><div class="metric"><b>45–60</b><span>عميلًا محتملًا متوقعًا</span></div><div class="metric"><b>15–25</b><span>عميلًا مؤهلًا متوقعًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="arc">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="events" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/35-le-mariage-orabi-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="orabi" aria-label="فتح جدول النتائج: Le Mariage Orabi"><img src="/assets/proof-orabi.webp?v=3" width="729" height="657" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/le.mariage.orabi/" target="_blank" rel="noopener">Le Mariage Orabi</a></h3>
+                <p class="brand-sub">أفراح ومناسبات · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.instagram.com/le.mariage.orabi/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">تفوق إعلان واحد على البقية بفارق كبير، فانتقل إليه معظم الميزانية وبقيت الإعلانات الأخرى اختبارات صغيرة.</p>
+          <div class="metrics"><div class="metric"><b>4,343</b><span>محادثة من أفضل إعلان</span></div><div class="metric"><b>3.52 <i>جنيه</i></b><span>للمحادثة، أفضل إعلان</span></div><div class="metric"><b>20,402 <i>جنيه</i></b><span>الإنفاق الإعلاني</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="orabi">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="events" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/57-top-notch-events-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="top-notch" aria-label="فتح جدول النتائج: Top Notch Events"><img src="/assets/proof-top-notch.webp" width="1500" height="902" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/eventsbytopnotch/" target="_blank" rel="noopener">Top Notch Events</a></h3>
+                <p class="brand-sub">تنظيم أفراح ومناسبات · مصر · ميتا</p>
+                <a class="visit-link" href="https://www.instagram.com/eventsbytopnotch/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">منظمو مناسبات فاخرة بسوق صغير ومنتقى. اختبر أحد عشر إعلانًا لوحات الأفكار والجداول الزمنية وظهور أشخاص أمام الكاميرا.</p>
+          <div class="metrics"><div class="metric"><b>495</b><span>محادثة</span></div><div class="metric"><b>70.89 <i>جنيه</i></b><span>للمحادثة في المتوسط</span></div><div class="metric"><b>35,092 <i>جنيه</i></b><span>الإنفاق الإعلاني</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="top-notch">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="events" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="/assets/55-dj-sam-name.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="djsam" aria-label="فتح صفحات الخطة: DJ Sam"><img src="/assets/plan-djsam-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">خطة أو تقرير</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/djsam___official/" target="_blank" rel="noopener">DJ Sam</a></h3>
+                <p class="brand-sub">دي جي أفراح · مصر · إنستجرام</p>
+                <a class="visit-link" href="https://www.instagram.com/djsam___official/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">مراجعة 16 حملة في تقرير واحد، ثم ثلاثة سيناريوهات لميزانية المرحلة التالية.</p>
+          <div class="metrics"><div class="metric"><b>1,997+</b><span>محادثة</span></div><div class="metric"><b>31.88 <i>جنيه</i></b><span>أقل تكلفة للمحادثة</span></div><div class="metric"><b>69%</b><span>من جهات الاتصال الجديدة من الإعلانات</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="djsam">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="events" hidden>
+          <div class="case-visual stage" style="--c:#174a72">
+            <img class="stage-logo" src="/assets/47-accordionella-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="accordionella" aria-label="فتح صفحات الخطة: أكوردنيلا"><img src="/assets/plan-accordionella-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">خطة أو تقرير</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>أكوردنيلا</h3>
+                <p class="brand-sub">فرقة موسيقية حية · مصر · إنستجرام</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">عندما ارتفعت التكلفة في سبتمبر، فصل التقرير بين أثر السوق وأثر الإعلانات، ثم وضع خطة استعادتها.</p>
+          <div class="metrics"><div class="metric"><b>365</b><span>محادثة في أغسطس 2026</span></div><div class="metric"><b>81 <i>جنيه</i></b><span>للمحادثة في أغسطس</span></div><div class="metric"><b>3</b><span>أسباب مقيسة</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="accordionella">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="travel" hidden>
+          <div class="case-visual stage" style="--c:#0e2e55">
+            <img class="stage-logo" src="/assets/01-camino-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="camino" aria-label="فتح صفحات الخطة: كامينو"><img src="/assets/plan-camino-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">خطة أو تقرير</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://camino-sa.com" target="_blank" rel="noopener">كامينو</a></h3>
+                <p class="brand-sub">رحلات ومغامرات · السعودية · تيك توك وإنستجرام</p>
+                <a class="visit-link" href="https://camino-sa.com" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">خطة خمسة عشر يومًا بميزانية محدودة: أي الرحلات نروّج لها، وأيها نستبعد، مع ذكر المخاطرة الأساسية من البداية.</p>
+          <div class="metrics"><div class="metric"><b>4,000 <i>ريال</i></b><span>ميزانية الخطة</span></div><div class="metric"><b>4</b><span>مجموعات إعلانية</span></div><div class="metric"><b>70%</b><span>من الميزانية على تيك توك</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="camino">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="b2b" hidden>
+          <div class="case-visual stage" style="--c:#054382">
+            <img class="stage-logo" src="/assets/12-abc-egypt-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="abc" aria-label="فتح جدول النتائج: ABC Egypt"><img src="/assets/proof-abc.webp" width="1500" height="486" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/abcegypt" target="_blank" rel="noopener">ABC Egypt</a></h3>
+                <p class="brand-sub">مصر · ميتا</p>
+                <a class="visit-link" href="https://www.facebook.com/abcegypt" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">بنى التفاعل منخفض التكلفة جمهورًا واسعًا أولًا، ثم جمعت نماذج العملاء الطلبات.</p>
+          <div class="metrics"><div class="metric"><b>158</b><span>عميلًا محتملًا</span></div><div class="metric"><b>1.21 <i>دولار</i></b><span>أقل تكلفة للعميل المحتمل</span></div><div class="metric"><b>1,016,631</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="abc">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="b2b" hidden>
+          <div class="case-visual stage" style="--c:#013366">
+            <img class="stage-logo" src="/assets/52-wasla-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="wasla" aria-label="فتح صفحات الخطة: وصلة"><img src="/assets/plan-wasla-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">خطة أو تقرير</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>وصلة</h3>
+                <p class="brand-sub">توظيف لشركات الخليج · إنستجرام وجوجل وتشات جي بي تي</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">خطة ثمانية أسابيع تُقاس بالاجتماعات المحجوزة: أسبوعان للاختبار، ثم ستة أسابيع لما أثبت نجاحه.</p>
+          <div class="metrics"><div class="metric"><b>35,000 <i>جنيه</i></b><span>الميزانية الإعلانية</span></div><div class="metric"><b>8</b><span>أسابيع</span></div><div class="metric"><b>6–14</b><span>اجتماعًا متوقعًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="wasla">قراءة صفحات الخطة والتقرير</button></div>
+        </article>
+        <article class="case client" data-i="agency" hidden>
+          <div class="case-visual stage" style="--c:#e12429">
+            <img class="stage-logo" src="/assets/21-tafasil-logo-v2.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="tafasil" aria-label="فتح جدول النتائج: تفاصيل"><img src="/assets/proof-tafasil.webp" width="1400" height="1062" alt="" loading="lazy" /></button>
+            <span class="v-tag">نتائج الحساب الإعلاني</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://tafasil.sa/" target="_blank" rel="noopener">تفاصيل</a></h3>
+                <p class="brand-sub">وكالة تسويق · السعودية · ميتا</p>
+                <a class="visit-link" href="https://tafasil.sa/" target="_blank" rel="noopener">زيارة الحساب ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">إعلانات تجلب العملاء للوكالة نفسها. عمل ظهور الفريق أمام الكاميرا وأعمال العملاء وريلز الخدمات معًا، وحقق ريل الشراء الإعلاني إحدى أقل التكاليف.</p>
+          <div class="metrics"><div class="metric"><b>134</b><span>محادثة</span></div><div class="metric"><b>50.28 <i>ريالًا</i></b><span>للمحادثة في المتوسط</span></div><div class="metric"><b>145,723</b><span>ظهورًا</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="tafasil">عرض جدول النتائج</button></div>
+        </article>
+        <article class="case client" data-i="agency" hidden>
+          <div class="case-visual stage" style="--c:#5170ad">
+            <img class="stage-logo" src="/assets/54-primez-media-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="primez" aria-label="فتح صفحات الخطة: Primez Media"><img src="/assets/plan-primez-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">خطة أو تقرير</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Primez Media</h3>
+                <p class="brand-sub">وكالة تسويق · الإمارات والسعودية · ميتا وجوجل ولينكدإن</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">خطة ثلاثة أشهر لجلب العملاء لخدمات الوكالة نفسها، بثلاثة سيناريوهات للميزانية والعملاء المتوقعين من كل منها.</p>
+          <div class="metrics"><div class="metric"><b>15,000 <i>درهم</i></b><span>الميزانية الشهرية الموصى بها</span></div><div class="metric"><b>210–270</b><span>عميلًا محتملًا متوقعًا شهريًا</span></div><div class="metric"><b>3</b><span>منصات</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="primez">قراءة صفحات الخطة والتقرير</button></div>
         </article>
       </div>
 
@@ -1613,14 +2132,15 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
   chips.forEach(function(b){ b.addEventListener('click', function(){
     var f = b.dataset.f, n = 0, n2, casesEl = document.querySelector('.cases');
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
-    cs.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; c.classList.add('in'); if (!c.hidden) n++; });
+    cs.forEach(function(c){ c.hidden = f === 'all' ? c.classList.contains('client') : c.dataset.i !== f; c.classList.add('in'); if (!c.hidden) n++; });
     ps.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; });
     document.querySelectorAll('.ind').forEach(function(c){ c.hidden = c.dataset.i !== f; });
     n2 = 0; pl.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; if (!c.hidden) n2++; });
-    document.getElementById('plans').hidden = !n2;
+    document.getElementById('plans').hidden = f !== 'all';
+    document.querySelectorAll('.proof-head,.proof-sub,.proofs').forEach(function(x){ x.hidden = f !== 'all'; });
     document.querySelector('.plans').classList.toggle('one', n2 < 2);
     pfWrap.classList.toggle('short', f === 'all' && !pfAll); pfMore.hidden = f !== 'all' || pfAll;
-    casesEl.hidden = !n; casesEl.classList.toggle('one', n < 3);
+    casesEl.hidden = !n; casesEl.classList.toggle('ind-view', f !== 'all');
     document.getElementById('work').scrollIntoView();
   }); });
 
@@ -1634,6 +2154,12 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
     lbPrev.hidden = lbNext.hidden = lbSet.length < 2;
   }
   function lbOpen(set, i){ lbSet = set; lbShow(i); lb.showModal(); }
+  document.querySelectorAll('[data-proof],[data-plan]').forEach(function(x){ x.addEventListener('click', function(){
+    var k = x.dataset.proof, set = k
+      ? [document.querySelector('.proof img[src*="proof-' + k + '.webp"]').closest('button')]
+      : [].slice.call(document.querySelectorAll('.plan button[data-full*="plan-' + x.dataset.plan + '-"]'));
+    lbOpen(set, 0);
+  }); });
   ps.forEach(function(p){ var b = p.querySelector('button'); b.addEventListener('click', function(){ lbOpen([b], 0); }); });
   pl.forEach(function(p){ var set = [].slice.call(p.querySelectorAll('.pages button')); set.forEach(function(b, i){ b.addEventListener('click', function(){ lbOpen(set, i); }); }); });
   lbPrev.addEventListener('click', function(){ lbShow(lbAt - 1); });

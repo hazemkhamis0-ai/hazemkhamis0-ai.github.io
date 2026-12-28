@@ -296,6 +296,7 @@
   .proofs.short .proof:nth-child(n+10){display:none}
   .proofs-more{margin-top:18px; font-family:inherit; cursor:pointer; background:var(--surface)}
   .proofs-more[hidden]{display:none}
+  .proof-head[hidden],.proof-sub[hidden],.proofs[hidden]{display:none}
   .proof-head{margin:44px 0 0; font-size:21px; font-weight:800}
   .proof-sub{margin:4px 0 18px; color:var(--muted); font-size:15px}
   .proofs{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
@@ -313,6 +314,38 @@
   .proof span{margin-top:2px; font-size:14px; color:#CFC9BC}
   .case.wide{grid-column:1 / -1}
   .case.wide .case-visual{height:270px}
+  /* one large card per client inside an industry */
+  .cases.ind-view{grid-template-columns:1fr}
+  .cases.ind-view .case{grid-column:1/-1}
+  .cases.ind-view .case-visual{height:320px}
+  .client.case{opacity:1; transform:none}
+  .stage{display:flex; align-items:center; justify-content:center; gap:44px; padding:0 40px; background:radial-gradient(560px 340px at 18% 50%, color-mix(in srgb, var(--c) 42%, transparent), transparent 72%), #101014}
+  .stage::after{display:none}
+  .stage.solo,[dir=rtl] .stage.solo{background:radial-gradient(460px 300px at 50% 50%, color-mix(in srgb, var(--c) 42%, transparent), transparent 75%), #101014}
+  .ind-view .client:has(.solo){order:2}
+  .case-visual .stage-logo,.case:hover .case-visual .stage-logo{width:170px; height:170px; flex:none; border-radius:50%; object-fit:cover; border:1px solid var(--line); transform:none}
+  .stage .shot{flex:0 1 640px; min-width:0; padding:0; border:1px solid var(--line-soft); border-radius:12px; overflow:hidden; background:#fff; cursor:zoom-in; font-size:0}
+  .case-visual .shot img{width:100%; height:auto; max-height:262px; object-fit:cover; object-position:50% 100%}
+  .case-visual .shot[data-plan] img{object-position:50% 0}
+  .stage .shot:focus-visible,.act:focus-visible{outline:2px solid var(--gold2); outline-offset:3px}
+  .client .metric b{font-size:26px}
+  .client .metric b i{font-size:.62em}
+  .case-acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .act{font:inherit; font-size:14px; font-weight:700; min-height:42px; padding:0 18px; color:var(--gold2); background:transparent; border:1px solid var(--line); border-radius:999px; cursor:pointer}
+  .act:hover{background:rgba(198,161,91,.12)}
+  .ind .ind-body h4{margin-top:26px}
+  [dir=rtl] .stage{background:radial-gradient(560px 340px at 82% 50%, color-mix(in srgb, var(--c) 42%, transparent), transparent 72%), #101014}
+  .ind ol{display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px}
+  .ind-more{margin-top:14px}
+  @media (max-width:760px){
+    .cases.ind-view .case-visual{height:auto}
+    .cases.ind-view .case:not(.client) .case-visual{height:190px}
+    .stage,[dir=rtl] .stage{flex-direction:column; gap:16px; padding:20px 16px 46px; background:radial-gradient(320px 220px at 50% 0%, color-mix(in srgb, var(--c) 42%, transparent), transparent 75%), #101014}
+    .case-visual .stage-logo,.case:hover .case-visual .stage-logo{width:92px; height:92px}
+    .stage .shot{flex:none; width:100%}
+    .client .metric b{font-size:20px}
+    .ind ol{grid-template-columns:1fr}
+  }
   @media (min-width:900px){ .fbar .chip-set{gap:4px} .fbar button{padding-inline:9px; font-size:12.5px} .fbar .chip-set>span{display:none} }
   /* industry detail band, shown only when one industry is selected */
   .ind{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:16px; background:linear-gradient(120deg, #1E1B14 0%, var(--surface2) 55%)}
@@ -694,23 +727,9 @@
             <div class="metric"><b>80 → 300</b><span>Monthly orders, Shapers</span></div>
             <div class="metric"><b>60% → 85%</b><span>Delivery rate, Shapers</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Kleen Gaming</h5><small>TikTok, Saudi Arabia</small></div><ul><li>20,600 SAR spend returned 103,300 SAR in two months</li><li>5.8x return in November 2025 from 50 orders</li><li>3.6M impressions at 0.05 SAR per click</li></ul></div>
-              <div class="ind-client"><div><h5>Shapers</h5><small>Meta, Egypt</small></div><ul><li>Orders rose from 80 to 300 a month</li><li>60k EGP spend, profitable at three times the competitors’ price</li><li>3,410 conversations at 11.74 EGP each</li></ul></div>
-              <div class="ind-client"><div><h5>Hajjo</h5><small>Meta, menswear</small></div><ul><li>15.10 EGP per conversation</li><li>257 conversations from the best ad</li></ul></div>
-              <div class="ind-client"><div><h5>ZEE Fashion</h5><small>Meta and Google, Saudi Arabia</small></div><ul><li>10,892 completed video views at 0.08 SAR each</li><li>1,062 profile visits at 0.87 SAR each</li></ul></div>
-              <div class="ind-client"><div><h5>Heshma</h5><small>Meta, modest fashion, Egypt</small></div><ul><li>1,001 conversations at 18.71 EGP each</li><li>39,946 people reached on 18,731 EGP</li><li>One-month plan on 30,000 EGP with stop and scale rules</li></ul></div>
-              <div class="ind-client"><div><h5>A&amp;B Sportswear</h5><small>Instagram, TikTok and Snapchat, Saudi Arabia</small></div><ul><li>30,000 SAR plan over three months in four phases</li><li>1,328 profile visits at 0.30 SAR each from one ad set</li></ul></div>
-              <div class="ind-client"><div><h5>EgyLED</h5><small>Google, Meta and LinkedIn plan, Egypt and Dubai</small></div><ul><li>Two budgets: 75,000 EGP for Egypt and 20,000 AED for Dubai</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> El Rahma · Little Turtle · Deshret · Eclat</p>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>Tracking and catalog go live before the budget does.</li><li>The offer and the delivery process get fixed alongside the ads.</li><li>Spend grows only where the return holds.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>Tracking and catalog go live before the budget does.</li><li>The offer and the delivery process get fixed alongside the ads.</li><li>Spend grows only where the return holds.</li></ol>
+          <p class="ind-more"><b>Also worked with</b> El Rahma · Little Turtle · Deshret · Eclat</p>
         </div>
       </article>
       <article class="ind" data-i="fnb" hidden>
@@ -724,23 +743,9 @@
             <div class="metric"><b>13,911</b><span>Sign-ups, Hekaya El Shawaya</span></div>
             <div class="metric"><b>$0.18</b><span>Per conversation, El Sheikh</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Étoile</h5><small>TikTok, Saudi Arabia</small></div><ul><li>7M+ views and 227k likes</li><li>Engagement up 150%</li><li>20k new followers</li></ul></div>
-              <div class="ind-client"><div><h5>Hekaya El Shawaya</h5><small>Restaurant, Saudi Arabia</small></div><ul><li>10M paid impressions</li><li>13,911 sign-ups at 4.72 SAR each</li></ul></div>
-              <div class="ind-client"><div><h5>El Sheikh</h5><small>Meta, restaurant</small></div><ul><li>584 conversations from six ads</li><li>$0.18 per conversation</li></ul></div>
-              <div class="ind-client"><div><h5>Ben Moury</h5><small>Meta, burger restaurant</small></div><ul><li>422 conversations</li><li>From 7.67 EGP each, across four ads</li></ul></div>
-              <div class="ind-client"><div><h5>Amazon Café</h5><small>Meta, café and restaurant</small></div><ul><li>863,199 impressions</li><li>634,884 people reached on 4,347 EGP</li></ul></div>
-              <div class="ind-client"><div><h5>Al Harafish</h5><small>Meta, Saudi Arabia</small></div><ul><li>80,914 engagements</li><li>0.01 SAR each, 160,982 impressions</li></ul></div>
-              <div class="ind-client"><div><h5>Madpicom</h5><small>Meta, restaurant chain, Saudi Arabia</small></div><ul><li>731 conversations in 29 days at 8.31 SAR each, Hail</li><li>1,023,103 impressions on 6,074 SAR</li><li>One-month plan on 100,000 SAR for five branches</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> Sea In · Uncle Khalil's</p>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>Native product video leads, not polished brand films.</li><li>Each campaign asks for one action.</li><li>Reports show the cost of that action, not reach alone.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>Native product video leads, not polished brand films.</li><li>Each campaign asks for one action.</li><li>Reports show the cost of that action, not reach alone.</li></ol>
+          <p class="ind-more"><b>Also worked with</b> Sea In · Uncle Khalil's</p>
         </div>
       </article>
       <article class="ind" data-i="realestate" hidden>
@@ -754,22 +759,9 @@
             <div class="metric"><b>125</b><span>Conversions in one month, Aain</span></div>
             <div class="metric"><b>62 SAR</b><span>Per conversion, Aain</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>El Doha Development</h5><small>Pre-construction units, Egypt</small></div><ul><li>27 EGP per qualified lead</li><li>1,000 followers in one week</li><li>328,636 impressions on 5,665 EGP</li></ul></div>
-              <div class="ind-client"><div><h5>Aain Valuation</h5><small>Google Ads, Saudi Arabia</small></div><ul><li>39,806 clicks and engagements at 1.95 SAR on average</li><li>125 conversions in November 2025 on 7,758 SAR</li></ul></div>
-              <div class="ind-client"><div><h5>New property launches</h5><small>Meta lead forms, Egypt</small></div><ul><li>223 leads at 72.53 EGP each on average</li></ul></div>
-              <div class="ind-client"><div><h5>Delta Development</h5><small>Meta, Egypt</small></div><ul><li>85 leads at 50.63 EGP</li><li>One reach ad got to 319,857 people</li></ul></div>
-              <div class="ind-client"><div><h5>Amexco Paradise</h5><small>Meta, Ain Sokhna</small></div><ul><li>Best ad: 382 conversations at 25.53 EGP</li></ul></div>
-              <div class="ind-client"><div><h5>G.Stone</h5><small>Meta, New Capital</small></div><ul><li>215,228 impressions</li><li>From 0.02 EGP per engagement</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> The Property Stats</p>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>Targeting stays tight, and follow-up starts quickly.</li><li>Search ads reach people already looking; lead forms introduce new launches.</li><li>The measure is cost per qualified lead.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>Targeting stays tight, and follow-up starts quickly.</li><li>Search ads reach people already looking; lead forms introduce new launches.</li><li>The measure is cost per qualified lead.</li></ol>
+          <p class="ind-more"><b>Also worked with</b> The Property Stats</p>
         </div>
       </article>
       <article class="ind" data-i="clinic" hidden>
@@ -783,21 +775,9 @@
             <div class="metric"><b>883,149</b><span>Impressions, Dr. Amr Elders</span></div>
             <div class="metric"><b>2nd branch</b><span>Opened by Dr. Samar Samir</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Dr. Samar Samir</h5><small>Physical therapy and nutrition, Cairo</small></div><ul><li>Low-cost call leads and a full rebrand</li><li>Second branch opened in Cairo</li><li>550,383 impressions on 3,667 EGP</li></ul></div>
-              <div class="ind-client"><div><h5>Straumann</h5><small>Meta, dental implants, Saudi Arabia</small></div><ul><li>11.7M impressions from 53 ads on 42,970 SAR</li><li>8,204 profile visits in ten days</li></ul></div>
-              <div class="ind-client"><div><h5>Dr. Amr Elders</h5><small>Meta, orthopedic clinic</small></div><ul><li>883,149 impressions, from 0.01 EGP per engagement</li></ul></div>
-              <div class="ind-client"><div><h5>Dental Town</h5><small>Meta, dental clinic</small></div><ul><li>11.09 EGP per conversation</li><li>126 conversations from one ad</li></ul></div>
-              <div class="ind-client"><div><h5>Paws Up</h5><small>Meta, veterinary clinic</small></div><ul><li>267 conversations</li><li>From 13.92 EGP each</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> Marwa Sadek Pharmacy · Onyx</p>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>Call campaigns suit clinics that book by phone.</li><li>Reach comes first, then visits to the profile.</li><li>Each period is compared with the last before the budget moves.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>Call campaigns suit clinics that book by phone.</li><li>Reach comes first, then visits to the profile.</li><li>Each period is compared with the last before the budget moves.</li></ol>
+          <p class="ind-more"><b>Also worked with</b> Marwa Sadek Pharmacy · Onyx</p>
         </div>
       </article>
       <article class="ind" data-i="edu" hidden>
@@ -811,16 +791,8 @@
             <div class="metric"><b>30</b><span>Trial lessons booked</span></div>
             <div class="metric"><b>17</b><span>Lessons attended</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Manhaj</h5><small>Meta and Snapchat, Saudi Arabia</small></div><ul><li>Meta lead form: 28 leads, 21 qualified, 11 bookings</li><li>WhatsApp: 84 messages, 20 qualified, 14 bookings</li><li>Website: 28 sign-ups, 15 qualified, 5 bookings</li><li>217,911 people reached on Meta across 30 ads</li></ul></div>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>One offer runs across every ad: a free trial lesson.</li><li>Each booking is matched to its source.</li><li>Budget is proposed for the sources that fill lessons.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>One offer runs across every ad: a free trial lesson.</li><li>Each booking is matched to its source.</li><li>Budget is proposed for the sources that fill lessons.</li></ol>
         </div>
       </article>
       <article class="ind" data-i="equip" hidden>
@@ -834,18 +806,9 @@
             <div class="metric"><b>0.47 EGP</b><span>Per follower, Honda Power Products</span></div>
             <div class="metric"><b>4,156</b><span>Followers or likes, Honda Power Products</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>BRAVA Power</h5><small>Meta, power products</small></div><ul><li>278 conversations at 6 EGP</li><li>158,687 impressions from seven ads</li></ul></div>
-              <div class="ind-client"><div><h5>Honda Power Products</h5><small>Meta, power equipment</small></div><ul><li>4,156 followers or likes at 0.47 EGP</li><li>216,911 impressions on 4,304 EGP</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> Pro Fit</p>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>Several creatives run at once, and the cheapest result wins the budget.</li><li>Engagement ads build the audience; message ads bring the enquiries.</li><li>Cost per conversation decides what continues.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>Several creatives run at once, and the cheapest result wins the budget.</li><li>Engagement ads build the audience; message ads bring the enquiries.</li><li>Cost per conversation decides what continues.</li></ol>
+          <p class="ind-more"><b>Also worked with</b> Pro Fit</p>
         </div>
       </article>
       <article class="ind" data-i="interior" hidden>
@@ -859,18 +822,8 @@
             <div class="metric"><b>21</b><span>Leads, Maqam</span></div>
             <div class="metric"><b>37.06 EGP</b><span>Per lead, Maqam</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Kitchen Line</h5><small>Meta, kitchens and appliances, Saudi Arabia</small></div><ul><li>91 leads, the best ad at 40.69 SAR each</li><li>77 calls, the best ad at 29.11 SAR each</li><li>468,994 impressions on 9,097 SAR</li></ul></div>
-              <div class="ind-client"><div><h5>Maqam</h5><small>Meta, Egypt</small></div><ul><li>21 leads at 37.06 EGP</li><li>146,247 impressions from six ad sets</li></ul></div>
-              <div class="ind-client"><div><h5>Arc in Space</h5><small>Meta and Google plan, Cairo</small></div><ul><li>30,000 EGP a month, 80% Meta and 20% Google Search</li><li>Lead form asks for area, unit type and budget</li></ul></div>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>Lead forms ask for the area and the unit, not only a phone number.</li><li>Finished projects lead the creative.</li><li>The measure is cost per lead the team can use.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>Lead forms ask for the area and the unit, not only a phone number.</li><li>Finished projects lead the creative.</li><li>The measure is cost per lead the team can use.</li></ol>
         </div>
       </article>
       <article class="ind" data-i="events" hidden>
@@ -884,19 +837,8 @@
             <div class="metric"><b>1,997+</b><span>Conversations, DJ Sam</span></div>
             <div class="metric"><b>365</b><span>Conversations in one month, Accordionella</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Le Mariage Orabi</h5><small>Meta, Egypt</small></div><ul><li>4,343 conversations from the top ad</li><li>3.52 EGP per conversation</li></ul></div>
-              <div class="ind-client"><div><h5>Top Notch Events</h5><small>Meta, wedding and event planning, Egypt</small></div><ul><li>495 conversations at 70.89 EGP on average</li><li>219,698 impressions from 11 ads on 35,092 EGP</li></ul></div>
-              <div class="ind-client"><div><h5>DJ Sam</h5><small>Meta, weddings and events, Egypt</small></div><ul><li>16 campaigns, 1.25M impressions</li><li>69% of new contacts came from ads</li></ul></div>
-              <div class="ind-client"><div><h5>Accordionella</h5><small>Meta, live music, Egypt</small></div><ul><li>365 conversations in August 2026 at 81 EGP each</li></ul></div>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>The goal is a conversation, because that is where bookings start.</li><li>Weak tests stop early and the budget goes to the winners.</li><li>Spend follows the wedding season and the dates still open.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>The goal is a conversation, because that is where bookings start.</li><li>Weak tests stop early and the budget goes to the winners.</li><li>Spend follows the wedding season and the dates still open.</li></ol>
         </div>
       </article>
       <article class="ind" data-i="travel" hidden>
@@ -909,17 +851,9 @@
             <div class="metric"><b>267 SAR</b><span>Planned daily budget, Camino</span></div>
             <div class="metric"><b>70%</b><span>Of the plan on TikTok, Camino</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Camino</h5><small>TikTok and Instagram plan, Saudi Arabia</small></div><ul><li>Four ad groups over 15 days on 4,000 SAR</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> Next Travel · Bravo Travel</p>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>The goal is a conversation, because that is where bookings start.</li><li>Weak tests stop early and the budget goes to the winners.</li><li>Only trips and dates that can still be sold get promoted.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>The goal is a conversation, because that is where bookings start.</li><li>Weak tests stop early and the budget goes to the winners.</li><li>Only trips and dates that can still be sold get promoted.</li></ol>
+          <p class="ind-more"><b>Also worked with</b> Next Travel · Bravo Travel</p>
         </div>
       </article>
       <article class="ind" data-i="b2b" hidden>
@@ -932,17 +866,8 @@
             <div class="metric"><b>$1.21</b><span>Lowest cost per lead, ABC Egypt</span></div>
             <div class="metric"><b>1,016,631</b><span>Impressions, ABC Egypt</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>ABC Egypt</h5><small>Meta, Egypt</small></div><ul><li>158 leads, from $1.21</li><li>1,016,631 impressions</li></ul></div>
-              <div class="ind-client"><div><h5>Wasla Talent</h5><small>Instagram, Google and ChatGPT plan, Saudi Arabia</small></div><ul><li>Eight-week plan on 35,000 EGP, measured by booked meetings</li></ul></div>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>Awareness and engagement ads build the audience first.</li><li>Lead forms then ask that audience for its details.</li><li>Cost per lead decides what continues.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>Awareness and engagement ads build the audience first.</li><li>Lead forms then ask that audience for its details.</li><li>Cost per lead decides what continues.</li></ol>
         </div>
       </article>
       <article class="ind" data-i="agency" hidden>
@@ -955,17 +880,8 @@
             <div class="metric"><b>50.28 SAR</b><span>Per conversation, Tafasil</span></div>
             <div class="metric"><b>145,723</b><span>Impressions, Tafasil</span></div>
           </div>
-          <div class="ind-cols">
-            <div>
-              <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Tafasil</h5><small>Meta, Saudi Arabia, own client acquisition</small></div><ul><li>134 conversations from 10 ads on 6,738 SAR</li><li>Media buying reel: 29 conversations at 44.47 SAR</li></ul></div>
-              <div class="ind-client"><div><h5>Primez Media</h5><small>Meta, Google and LinkedIn plan, UAE and Saudi Arabia</small></div><ul><li>Three-month lead plan with three budget scenarios</li></ul></div>
-            </div>
-            <div>
-              <h4>How I run it</h4>
-              <ol><li>Different angles run side by side: a person on camera, client work and service reels.</li><li>Two versions are tested before the budget settles on one.</li><li>The measure is cost per conversation with a business owner.</li></ol>
-            </div>
-          </div>
+          <h4>How I run it</h4>
+          <ol><li>Different angles run side by side: a person on camera, client work and service reels.</li><li>Two versions are tested before the budget settles on one.</li><li>The measure is cost per conversation with a business owner.</li></ol>
         </div>
       </article>
       <div class="cases">
@@ -992,6 +908,7 @@
             <div class="metric"><b>20,600 <i>SAR</i></b><span>Ad spend managed</span></div>
           </div>
           <div class="case-foot"><strong>Takeaway for decision-makers:</strong> infrastructure first, scale second — that's why the ROAS held as spend grew.</div>
+          <div class="case-acts"><button type="button" class="act" data-proof="kleen">See the results table</button><button type="button" class="act" data-plan="kleen">Read the plan and report pages</button></div>
         </article>
 
         <article class="case rv" data-i="ecom">
@@ -1016,6 +933,7 @@
             <div class="metric"><b>60% → 85%</b><span>Delivery rate</span></div>
             <div class="metric"><b>60k <i>EGP</i></b><span>Spend, profitable at 3× price</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="shapers">See the results table</button></div>
         </article>
 
         <article class="case rv" data-i="fnb">
@@ -1040,6 +958,7 @@
             <div class="metric"><b>227k</b><span>Likes</span></div>
             <div class="metric"><b>+150%</b><span>Engagement · 20k new followers</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="etoile">See the results table</button></div>
         </article>
 
         <article class="case rv" data-i="realestate">
@@ -1063,6 +982,7 @@
             <div class="metric"><b>27 <i>EGP</i></b><span>Per qualified lead</span></div>
             <div class="metric"><b>1,000</b><span>Followers in 1 week</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="eldoha">See the results table</button></div>
         </article>
 
         <article class="case rv" data-i="clinic">
@@ -1086,6 +1006,7 @@
             <div class="metric"><b>2nd</b><span>Branch opened on the back of growth</span></div>
             <div class="metric"><b>Calls</b><span>Low-cost, high-intent lead format</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="samar">See the results table</button></div>
         </article>
 
         <article class="case wide rv" data-i="edu">
@@ -1110,6 +1031,604 @@
             <div class="metric"><b>75<i>%</i></b><span>Of Meta form leads were qualified</span></div>
             <div class="metric"><b>193 <i>SAR</i></b><span>Per qualified lead on the Meta form, before VAT</span></div>
           </div>
+          <div class="case-acts"><button type="button" class="act" data-proof="manhaj">See the results table</button><button type="button" class="act" data-plan="manhaj">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage" style="--c:#c1aa91">
+            <img class="stage-logo" src="assets/48-heshma-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="heshma" aria-label="Open the results table: Heshma"><img src="assets/proof-heshma.webp" width="1000" height="563" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Heshma</h3>
+                <p class="brand-sub">Modest fashion · Egypt · Meta</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A modest fashion store that sells through conversations. I set a one-month plan with written rules for stopping or scaling an ad, and the campaign opened its thousandth conversation while still running.</p>
+          <div class="metrics"><div class="metric"><b>1,001</b><span>Conversations</span></div><div class="metric"><b>18.71 <i>EGP</i></b><span>Per conversation</span></div><div class="metric"><b>18,731 <i>EGP</i></b><span>Ad spend</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="heshma">See the results table</button><button type="button" class="act" data-plan="heshma">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage solo" style="--c:#451518">
+            <img class="stage-logo" src="assets/49-ab-sportswear-logo.webp" width="400" height="400" alt="" loading="lazy" />
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>A&amp;B Sportswear</h3>
+                <p class="brand-sub">Modest activewear · Saudi Arabia · Instagram, TikTok, Snapchat</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A new activewear label designed in Jeddah. The plan moves from teasing to awareness, engagement and then sales, so the audience exists before the store asks for an order.</p>
+          <div class="metrics"><div class="metric"><b>30,000 <i>SAR</i></b><span>Three-month budget</span></div><div class="metric"><b>4</b><span>Campaign phases</span></div><div class="metric"><b>0.30 <i>SAR</i></b><span>Per profile visit, best ad set</span></div></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage solo" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/46-zee-fashion-logo.webp" width="400" height="400" alt="" loading="lazy" />
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>ZEE Fashion</h3>
+                <p class="brand-sub">Fashion store · Saudi Arabia · Meta and Google</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A clothing store that needed attention first. Video brought the views at a low cost, and traffic ads moved that audience on to the profile.</p>
+          <div class="metrics"><div class="metric"><b>10,892</b><span>Completed video views</span></div><div class="metric"><b>0.08 <i>SAR</i></b><span>Per completed view</span></div><div class="metric"><b>1,062</b><span>Profile visits</span></div></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage" style="--c:#0d4b98">
+            <img class="stage-logo" src="assets/51-egyled-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="egyled" aria-label="Open the plan pages: EgyLED"><img src="assets/plan-egyled-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">Plan or report</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>EgyLED</h3>
+                <p class="brand-sub">LED screens · Egypt and Dubai · Google, Meta, LinkedIn</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Two branches with two different buyers. Each gets its own account, budget and keywords, and every channel carries an expected number of enquiries.</p>
+          <div class="metrics"><div class="metric"><b>75,000 <i>EGP</i></b><span>Monthly plan, Egypt</span></div><div class="metric"><b>20,000 <i>AED</i></b><span>Monthly plan, Dubai</span></div><div class="metric"><b>116–280</b><span>Enquiries expected in Egypt</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="egyled">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="ecom" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/13-hajjo-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="hajjo" aria-label="Open the results table: Hajjo"><img src="assets/proof-hajjo.webp" width="1443" height="413" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/hajjo1991/?hl=ar" target="_blank" rel="noopener">Hajjo</a></h3>
+                <p class="brand-sub">Menswear · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.instagram.com/hajjo1991/?hl=ar" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A menswear name since 1991. Engagement ads kept the audience warm at a few piasters each, and message ads turned it into conversations.</p>
+          <div class="metrics"><div class="metric"><b>257</b><span>Conversations, best ad</span></div><div class="metric"><b>15.10 <i>EGP</i></b><span>Per conversation, best ad</span></div><div class="metric"><b>159,728</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="hajjo">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#f1d1ae">
+            <img class="stage-logo" src="assets/11-hekaya-el-shawaya-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="hekaya" aria-label="Open the results table: Hekaya El Shawaya"><img src="assets/proof-hekaya.webp?v=2" width="590" height="631" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://mkan.me/hekayatalshawaya" target="_blank" rel="noopener">Hekaya El Shawaya</a></h3>
+                <p class="brand-sub">Grill restaurant · Saudi Arabia</p>
+                <a class="visit-link" href="https://mkan.me/hekayatalshawaya" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A large-reach campaign with one clear step at the end: sign up. Reach was judged by the sign-ups it produced.</p>
+          <div class="metrics"><div class="metric"><b>10M</b><span>Paid impressions</span></div><div class="metric"><b>13,911</b><span>Sign-ups</span></div><div class="metric"><b>4.72 <i>SAR</i></b><span>Per sign-up</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="hekaya">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/50-madpicom-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="madpicom" aria-label="Open the results table: Madpicom"><img src="assets/proof-madpicom.webp" width="1000" height="564" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Madpicom</h3>
+                <p class="brand-sub">Restaurant chain · Saudi Arabia · Meta</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">One city, one month. Three audiences ran side by side in Hail, and the broad local audience brought the cheapest conversations.</p>
+          <div class="metrics"><div class="metric"><b>731</b><span>Conversations in 29 days</span></div><div class="metric"><b>8.31 <i>SAR</i></b><span>Per conversation</span></div><div class="metric"><b>1,023,103</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="madpicom">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#704b2f">
+            <img class="stage-logo" src="assets/28-el-sheikh-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="sheikh" aria-label="Open the results table: El Sheikh"><img src="assets/proof-sheikh.webp?v=2" width="610" height="400" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/profile.php?id=61558762539435" target="_blank" rel="noopener">El Sheikh</a></h3>
+                <p class="brand-sub">Restaurant · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/profile.php?id=61558762539435" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Six ads with one goal: open a chat. The whole set averaged eighteen cents a conversation.</p>
+          <div class="metrics"><div class="metric"><b>584</b><span>Conversations</span></div><div class="metric"><b>$0.18</b><span>Per conversation</span></div><div class="metric"><b>75,367</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="sheikh">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#f5b810">
+            <img class="stage-logo" src="assets/27-ben-moury-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="benmoury" aria-label="Open the results table: Ben Moury"><img src="assets/proof-benmoury.webp" width="1500" height="494" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/Benmoury22" target="_blank" rel="noopener">Ben Moury</a></h3>
+                <p class="brand-sub">Burger restaurant · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/Benmoury22" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Message ads brought the enquiries while engagement ads kept the page active, both on a small budget.</p>
+          <div class="metrics"><div class="metric"><b>422</b><span>Conversations from four ads</span></div><div class="metric"><b>7.67 <i>EGP</i></b><span>Lowest cost per conversation</span></div><div class="metric"><b>5,655 <i>EGP</i></b><span>Ad spend</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="benmoury">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#5a272e">
+            <img class="stage-logo" src="assets/08-amazon-caf-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="amazon" aria-label="Open the results table: Amazon Café"><img src="assets/proof-amazon.webp" width="1444" height="641" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/amazoncafeandrestaurant/" target="_blank" rel="noopener">Amazon Café</a></h3>
+                <p class="brand-sub">Café and restaurant · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/amazoncafeandrestaurant/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">The budget went to reach and engagement, and it covered a very large audience for its size.</p>
+          <div class="metrics"><div class="metric"><b>634,884</b><span>People reached</span></div><div class="metric"><b>863,199</b><span>Impressions</span></div><div class="metric"><b>4,347 <i>EGP</i></b><span>Ad spend</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="amazon">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="fnb" hidden>
+          <div class="case-visual stage" style="--c:#0e4736">
+            <img class="stage-logo" src="assets/30-al-harafish-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="alharafish" aria-label="Open the results table: Al Harafish"><img src="assets/proof-alharafish.webp" width="1500" height="415" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/alharafish.ksa/" target="_blank" rel="noopener">Al Harafish</a></h3>
+                <p class="brand-sub">Restaurant · Saudi Arabia · Meta</p>
+                <a class="visit-link" href="https://www.instagram.com/alharafish.ksa/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Five awareness ads, measured by how many people reacted to them and not by reach alone.</p>
+          <div class="metrics"><div class="metric"><b>80,914</b><span>Engagements</span></div><div class="metric"><b>0.01 <i>SAR</i></b><span>Per engagement</span></div><div class="metric"><b>160,982</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="alharafish">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#0a5587">
+            <img class="stage-logo" src="assets/26-aain-valuation-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="aain" aria-label="Open the results table: Aain Valuation"><img src="assets/proof-aain.webp?v=2" width="740" height="574" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://aain.sa/" target="_blank" rel="noopener">Aain Valuation</a></h3>
+                <p class="brand-sub">Property valuation · Saudi Arabia · Google Ads</p>
+                <a class="visit-link" href="https://aain.sa/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">People search for a valuation only when they need one, so search ads carry most of the work and the report counts conversions, not clicks.</p>
+          <div class="metrics"><div class="metric"><b>39,806</b><span>Clicks and engagements</span></div><div class="metric"><b>125</b><span>Conversions in November 2025</span></div><div class="metric"><b>62 <i>SAR</i></b><span>Per conversion</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="aain">See the results table</button><button type="button" class="act" data-plan="aain">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <button type="button" class="shot" data-proof="property-leads" aria-label="Open the results table: New property launches"><img src="assets/proof-property-leads.webp?v=3" width="802" height="530" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>New property launches</h3>
+                <p class="brand-sub">Lead forms · Egypt · Meta</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">New launches advertised with lead forms, with several ads running together so the cheapest lead source could be found early.</p>
+          <div class="metrics"><div class="metric"><b>223</b><span>Leads</span></div><div class="metric"><b>72.53 <i>EGP</i></b><span>Per lead on average</span></div><div class="metric"><b>419,310</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="property-leads">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/05-delta-development-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="delta" aria-label="Open the results table: Delta Development"><img src="assets/proof-delta.webp" width="1017" height="603" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/deltadevelopmentco" target="_blank" rel="noopener">Delta Development</a></h3>
+                <p class="brand-sub">Real estate developer · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/deltadevelopmentco" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Awareness and lead ads ran together: one ad put the name in front of a wide audience while another collected the leads.</p>
+          <div class="metrics"><div class="metric"><b>85</b><span>Leads</span></div><div class="metric"><b>50.63 <i>EGP</i></b><span>Per lead</span></div><div class="metric"><b>319,857</b><span>People reached by one ad</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="delta">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#f4af04">
+            <img class="stage-logo" src="assets/33-amexco-paradise-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="amexco" aria-label="Open the results table: Amexco Paradise"><img src="assets/proof-amexco.webp?v=2" width="528" height="464" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/AmexcoResort" target="_blank" rel="noopener">Amexco Paradise</a></h3>
+                <p class="brand-sub">Seaside resort · Ain Sokhna · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/AmexcoResort" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A resort buyer has many questions, so the ads opened conversations and the budget followed the ad that answered best.</p>
+          <div class="metrics"><div class="metric"><b>382</b><span>Conversations, best ad</span></div><div class="metric"><b>25.53 <i>EGP</i></b><span>Per conversation, best ad</span></div><div class="metric"><b>882,347</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="amexco">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="realestate" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/23-g-stone-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="gstone" aria-label="Open the results table: G.Stone"><img src="assets/proof-gstone.webp" width="1018" height="482" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/G.StoneTower/" target="_blank" rel="noopener">G.Stone</a></h3>
+                <p class="brand-sub">Real estate · New Capital, Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/G.StoneTower/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Most of the ads built engagement on the page, and the rest went to page likes and video views.</p>
+          <div class="metrics"><div class="metric"><b>215,228</b><span>Impressions</span></div><div class="metric"><b>0.02 <i>EGP</i></b><span>Lowest cost per engagement</span></div><div class="metric"><b>4,269 <i>EGP</i></b><span>Ad spend</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="gstone">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="clinic" hidden>
+          <div class="case-visual stage" style="--c:#45b88e">
+            <img class="stage-logo" src="assets/09-straumann-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="straumann" aria-label="Open the results table: Straumann"><img src="assets/proof-straumann.webp?v=2" width="654" height="630" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Straumann</h3>
+                <p class="brand-sub">Dental implants · Saudi Arabia · Meta</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A global implant brand speaking to the Saudi market. Awareness and profile visits ran as separate campaigns, and each ten-day period was compared with the one before.</p>
+          <div class="metrics"><div class="metric"><b>11.7M</b><span>Impressions</span></div><div class="metric"><b>8,204</b><span>Profile visits in ten days</span></div><div class="metric"><b>0.64 <i>SAR</i></b><span>Per profile visit</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="straumann">See the results table</button><button type="button" class="act" data-plan="straumann">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="clinic" hidden>
+          <div class="case-visual stage" style="--c:#2ba965">
+            <img class="stage-logo" src="assets/25-dr-amr-elders-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="amr-elders" aria-label="Open the results table: Dr. Amr Elders"><img src="assets/proof-amr-elders.webp?v=3" width="673" height="582" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/Dr.AmrElders/" target="_blank" rel="noopener">Dr. Amr Elders</a></h3>
+                <p class="brand-sub">Orthopedic clinic · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/Dr.AmrElders/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A doctor’s page grows on trust, so the budget went to content people react to and then to page likes.</p>
+          <div class="metrics"><div class="metric"><b>883,149</b><span>Impressions</span></div><div class="metric"><b>497,154</b><span>People reached</span></div><div class="metric"><b>0.01 <i>EGP</i></b><span>Lowest cost per engagement</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="amr-elders">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="clinic" hidden>
+          <div class="case-visual stage" style="--c:#1b2465">
+            <img class="stage-logo" src="assets/07-dental-town-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="dental-town" aria-label="Open the results table: Dental Town"><img src="assets/proof-dental-town.webp" width="1500" height="308" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/dentaltown10th" target="_blank" rel="noopener">Dental Town</a></h3>
+                <p class="brand-sub">Dental clinic · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/dentaltown10th" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">The campaign asked for one action: start a chat with the clinic.</p>
+          <div class="metrics"><div class="metric"><b>126</b><span>Conversations from one ad</span></div><div class="metric"><b>11.09 <i>EGP</i></b><span>Per conversation</span></div><div class="metric"><b>129,370</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="dental-town">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="clinic" hidden>
+          <div class="case-visual stage" style="--c:#ed6d4b">
+            <img class="stage-logo" src="assets/10-paws-up-veterinary-clinic-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="pawsup" aria-label="Open the results table: Paws Up"><img src="assets/proof-pawsup.webp" width="1500" height="475" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/pawsupvetclinic/" target="_blank" rel="noopener">Paws Up</a></h3>
+                <p class="brand-sub">Veterinary clinic · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.instagram.com/pawsupvetclinic/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Several message ads were tested against each other, and the best one cost less than half as much per conversation as the two largest.</p>
+          <div class="metrics"><div class="metric"><b>267</b><span>Conversations</span></div><div class="metric"><b>13.92 <i>EGP</i></b><span>Lowest cost per conversation</span></div><div class="metric"><b>91,948</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="pawsup">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="equip" hidden>
+          <div class="case-visual stage" style="--c:#cb0616">
+            <img class="stage-logo" src="assets/22-brava-power-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="brava" aria-label="Open the results table: BRAVA Power"><img src="assets/proof-brava.webp" width="1442" height="544" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/bravaegypt" target="_blank" rel="noopener">BRAVA Power</a></h3>
+                <p class="brand-sub">Power products · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/bravaegypt" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Seven ads split between engagement and messages. One message ad found the right buyer and carried the results.</p>
+          <div class="metrics"><div class="metric"><b>278</b><span>Conversations, best ad</span></div><div class="metric"><b>6 <i>EGP</i></b><span>Per conversation, best ad</span></div><div class="metric"><b>158,687</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="brava">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="equip" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/03-honda-power-products-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="honda" aria-label="Open the results table: Honda Power Products"><img src="assets/proof-honda.webp?v=3" width="906" height="445" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/HondaPowerProductsEgypt1" target="_blank" rel="noopener">Honda Power Products</a></h3>
+                <p class="brand-sub">Power equipment · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/HondaPowerProductsEgypt1" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">The page needed followers who buy equipment. One ad built the audience at under half a pound each, and message ads worked alongside it.</p>
+          <div class="metrics"><div class="metric"><b>4,156</b><span>Followers or likes</span></div><div class="metric"><b>0.47 <i>EGP</i></b><span>Per follower or like</span></div><div class="metric"><b>216,911</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="honda">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="interior" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/56-kitchen-line-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="kitchen-line" aria-label="Open the results table: Kitchen Line"><img src="assets/proof-kitchen-line.webp" width="1500" height="809" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/sklsaudi/" target="_blank" rel="noopener">Kitchen Line</a></h3>
+                <p class="brand-sub">Kitchens and appliances · Saudi Arabia · Meta</p>
+                <a class="visit-link" href="https://www.instagram.com/sklsaudi/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A kitchen is a considered purchase, so the campaign offered two ways in: leave your details, or call now. Both were measured on their own cost.</p>
+          <div class="metrics"><div class="metric"><b>91</b><span>Leads</span></div><div class="metric"><b>77</b><span>Calls placed</span></div><div class="metric"><b>9,097 <i>SAR</i></b><span>Ad spend</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="kitchen-line">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="interior" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/34-maqam-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="maqam" aria-label="Open the results table: Maqam"><img src="assets/proof-maqam.webp" width="1492" height="465" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/maqam.egypt/?hl=ar" target="_blank" rel="noopener">Maqam</a></h3>
+                <p class="brand-sub">Interior design · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.instagram.com/maqam.egypt/?hl=ar" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Lead forms were tested beside video and message ads, and forms gave the lowest cost per enquiry.</p>
+          <div class="metrics"><div class="metric"><b>21</b><span>Leads</span></div><div class="metric"><b>37.06 <i>EGP</i></b><span>Per lead</span></div><div class="metric"><b>146,247</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="maqam">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="interior" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/53-arc-in-space-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="arc" aria-label="Open the plan pages: Arc in Space"><img src="assets/plan-arc-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">Plan or report</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Arc in Space</h3>
+                <p class="brand-sub">Interior design and construction · Cairo · Meta, Google</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A monthly plan for villa owners in chosen areas, with a lead form that asks about the unit and the budget before anyone calls.</p>
+          <div class="metrics"><div class="metric"><b>30,000 <i>EGP</i></b><span>Planned monthly budget</span></div><div class="metric"><b>45–60</b><span>Leads expected</span></div><div class="metric"><b>15–25</b><span>Qualified leads expected</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="arc">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="events" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/35-le-mariage-orabi-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="orabi" aria-label="Open the results table: Le Mariage Orabi"><img src="assets/proof-orabi.webp?v=3" width="729" height="657" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/le.mariage.orabi/" target="_blank" rel="noopener">Le Mariage Orabi</a></h3>
+                <p class="brand-sub">Weddings and events · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.instagram.com/le.mariage.orabi/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">One ad worked far better than the rest. Most of the budget moved to it while the others were kept small as tests.</p>
+          <div class="metrics"><div class="metric"><b>4,343</b><span>Conversations, top ad</span></div><div class="metric"><b>3.52 <i>EGP</i></b><span>Per conversation, top ad</span></div><div class="metric"><b>20,402 <i>EGP</i></b><span>Ad spend</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="orabi">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="events" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/57-top-notch-events-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="top-notch" aria-label="Open the results table: Top Notch Events"><img src="assets/proof-top-notch.webp" width="1500" height="902" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/eventsbytopnotch/" target="_blank" rel="noopener">Top Notch Events</a></h3>
+                <p class="brand-sub">Wedding and event planners · Egypt · Meta</p>
+                <a class="visit-link" href="https://www.instagram.com/eventsbytopnotch/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A luxury planner with a small, selective market. Eleven ads tested moodboards, timelines and people on camera.</p>
+          <div class="metrics"><div class="metric"><b>495</b><span>Conversations</span></div><div class="metric"><b>70.89 <i>EGP</i></b><span>Per conversation on average</span></div><div class="metric"><b>35,092 <i>EGP</i></b><span>Ad spend</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="top-notch">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="events" hidden>
+          <div class="case-visual stage" style="--c:#c6a15b">
+            <img class="stage-logo" src="assets/55-dj-sam-name.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="djsam" aria-label="Open the plan pages: DJ Sam"><img src="assets/plan-djsam-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">Plan or report</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.instagram.com/djsam___official/" target="_blank" rel="noopener">DJ Sam</a></h3>
+                <p class="brand-sub">Wedding DJ · Egypt · Instagram</p>
+                <a class="visit-link" href="https://www.instagram.com/djsam___official/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Sixteen campaigns reviewed in one report, followed by three budget scenarios for the next phase.</p>
+          <div class="metrics"><div class="metric"><b>1,997+</b><span>Conversations</span></div><div class="metric"><b>31.88 <i>EGP</i></b><span>Lowest cost per conversation</span></div><div class="metric"><b>69%</b><span>Of new contacts came from ads</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="djsam">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="events" hidden>
+          <div class="case-visual stage" style="--c:#174a72">
+            <img class="stage-logo" src="assets/47-accordionella-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="accordionella" aria-label="Open the plan pages: Accordionella"><img src="assets/plan-accordionella-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">Plan or report</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Accordionella</h3>
+                <p class="brand-sub">Live band · Egypt · Instagram</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">When the cost rose in September, the report separated what the market did from what the ads did, then set the plan to bring it back.</p>
+          <div class="metrics"><div class="metric"><b>365</b><span>Conversations in August 2026</span></div><div class="metric"><b>81 <i>EGP</i></b><span>Per conversation in August</span></div><div class="metric"><b>3</b><span>Causes measured</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="accordionella">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="travel" hidden>
+          <div class="case-visual stage" style="--c:#0e2e55">
+            <img class="stage-logo" src="assets/01-camino-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="camino" aria-label="Open the plan pages: Camino"><img src="assets/plan-camino-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">Plan or report</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://camino-sa.com" target="_blank" rel="noopener">Camino</a></h3>
+                <p class="brand-sub">Trips and adventures · Saudi Arabia · TikTok, Instagram</p>
+                <a class="visit-link" href="https://camino-sa.com" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A fifteen-day plan on a tight budget: which trips to promote, which to leave out, and the main risk stated from the start.</p>
+          <div class="metrics"><div class="metric"><b>4,000 <i>SAR</i></b><span>Plan budget</span></div><div class="metric"><b>4</b><span>Ad groups</span></div><div class="metric"><b>70%</b><span>Of the budget on TikTok</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="camino">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="b2b" hidden>
+          <div class="case-visual stage" style="--c:#054382">
+            <img class="stage-logo" src="assets/12-abc-egypt-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="abc" aria-label="Open the results table: ABC Egypt"><img src="assets/proof-abc.webp" width="1500" height="486" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://www.facebook.com/abcegypt" target="_blank" rel="noopener">ABC Egypt</a></h3>
+                <p class="brand-sub">Egypt · Meta</p>
+                <a class="visit-link" href="https://www.facebook.com/abcegypt" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Low-cost engagement built a wide audience first, and lead forms then collected the enquiries.</p>
+          <div class="metrics"><div class="metric"><b>158</b><span>Leads</span></div><div class="metric"><b>$1.21</b><span>Lowest cost per lead</span></div><div class="metric"><b>1,016,631</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="abc">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="b2b" hidden>
+          <div class="case-visual stage" style="--c:#013366">
+            <img class="stage-logo" src="assets/52-wasla-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="wasla" aria-label="Open the plan pages: Wasla Talent"><img src="assets/plan-wasla-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">Plan or report</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Wasla Talent</h3>
+                <p class="brand-sub">Staffing for Gulf companies · Instagram, Google, ChatGPT</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">An eight-week plan measured by booked meetings: two weeks of testing, then six weeks behind what works.</p>
+          <div class="metrics"><div class="metric"><b>35,000 <i>EGP</i></b><span>Media budget</span></div><div class="metric"><b>8</b><span>Weeks</span></div><div class="metric"><b>6–14</b><span>Meetings expected</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="wasla">Read the plan and report pages</button></div>
+        </article>
+        <article class="case client" data-i="agency" hidden>
+          <div class="case-visual stage" style="--c:#e12429">
+            <img class="stage-logo" src="assets/21-tafasil-logo-v2.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-proof="tafasil" aria-label="Open the results table: Tafasil"><img src="assets/proof-tafasil.webp" width="1400" height="1062" alt="" loading="lazy" /></button>
+            <span class="v-tag">Ad account results</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3><a class="case-name-link" href="https://tafasil.sa/" target="_blank" rel="noopener">Tafasil</a></h3>
+                <p class="brand-sub">Marketing agency · Saudi Arabia · Meta</p>
+                <a class="visit-link" href="https://tafasil.sa/" target="_blank" rel="noopener">Visit the account ↗</a>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">Ads that bring clients to the agency itself. Team members on camera, client work and service reels ran side by side, and the media buying reel gave one of the lowest costs.</p>
+          <div class="metrics"><div class="metric"><b>134</b><span>Conversations</span></div><div class="metric"><b>50.28 <i>SAR</i></b><span>Per conversation on average</span></div><div class="metric"><b>145,723</b><span>Impressions</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-proof="tafasil">See the results table</button></div>
+        </article>
+        <article class="case client" data-i="agency" hidden>
+          <div class="case-visual stage" style="--c:#5170ad">
+            <img class="stage-logo" src="assets/54-primez-media-logo.webp" width="400" height="400" alt="" loading="lazy" /><button type="button" class="shot" data-plan="primez" aria-label="Open the plan pages: Primez Media"><img src="assets/plan-primez-1.webp" width="1400" height="788" alt="" loading="lazy" /></button>
+            <span class="v-tag">Plan or report</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <div>
+                <h3>Primez Media</h3>
+                <p class="brand-sub">Marketing agency · UAE and Saudi Arabia · Meta, Google, LinkedIn</p>
+              </div>
+            </div>
+          </div>
+          <p class="case-desc">A three-month lead plan for the agency’s own services, with three budget scenarios and the leads expected from each.</p>
+          <div class="metrics"><div class="metric"><b>15,000 <i>AED</i></b><span>Recommended monthly budget</span></div><div class="metric"><b>210–270</b><span>Leads expected a month</span></div><div class="metric"><b>3</b><span>Platforms</span></div></div>
+          <div class="case-acts"><button type="button" class="act" data-plan="primez">Read the plan and report pages</button></div>
         </article>
       </div>
 
@@ -1585,14 +2104,15 @@
   chips.forEach(function(b){ b.addEventListener('click', function(){
     var f = b.dataset.f, n = 0, n2, casesEl = document.querySelector('.cases');
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
-    cs.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; c.classList.add('in'); if (!c.hidden) n++; });
+    cs.forEach(function(c){ c.hidden = f === 'all' ? c.classList.contains('client') : c.dataset.i !== f; c.classList.add('in'); if (!c.hidden) n++; });
     ps.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; });
     document.querySelectorAll('.ind').forEach(function(c){ c.hidden = c.dataset.i !== f; });
     n2 = 0; pl.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; if (!c.hidden) n2++; });
-    document.getElementById('plans').hidden = !n2;
+    document.getElementById('plans').hidden = f !== 'all';
+    document.querySelectorAll('.proof-head,.proof-sub,.proofs').forEach(function(x){ x.hidden = f !== 'all'; });
     document.querySelector('.plans').classList.toggle('one', n2 < 2);
     pfWrap.classList.toggle('short', f === 'all' && !pfAll); pfMore.hidden = f !== 'all' || pfAll;
-    casesEl.hidden = !n; casesEl.classList.toggle('one', n < 3);
+    casesEl.hidden = !n; casesEl.classList.toggle('ind-view', f !== 'all');
     document.getElementById('work').scrollIntoView();
   }); });
 
@@ -1606,6 +2126,12 @@
     lbPrev.hidden = lbNext.hidden = lbSet.length < 2;
   }
   function lbOpen(set, i){ lbSet = set; lbShow(i); lb.showModal(); }
+  document.querySelectorAll('[data-proof],[data-plan]').forEach(function(x){ x.addEventListener('click', function(){
+    var k = x.dataset.proof, set = k
+      ? [document.querySelector('.proof img[src*="proof-' + k + '.webp"]').closest('button')]
+      : [].slice.call(document.querySelectorAll('.plan button[data-full*="plan-' + x.dataset.plan + '-"]'));
+    lbOpen(set, 0);
+  }); });
   ps.forEach(function(p){ var b = p.querySelector('button'); b.addEventListener('click', function(){ lbOpen([b], 0); }); });
   pl.forEach(function(p){ var set = [].slice.call(p.querySelectorAll('.pages button')); set.forEach(function(b, i){ b.addEventListener('click', function(){ lbOpen(set, i); }); }); });
   lbPrev.addEventListener('click', function(){ lbShow(lbAt - 1); });
