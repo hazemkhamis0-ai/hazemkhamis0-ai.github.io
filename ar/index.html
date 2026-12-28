@@ -119,6 +119,12 @@
   .fbar button:focus-visible{outline:2px solid var(--gold2); outline-offset:-2px}
   /* floating WhatsApp button */
   .wa-float{position:fixed; z-index:40; inset-inline-end:22px; bottom:calc(22px + env(safe-area-inset-bottom,0px)); width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:var(--gold); color:#0B0B0E; box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .wa-float::before{content:""; position:absolute; inset:0; z-index:-1; border-radius:50%; background:var(--gold); animation:waRing 5s ease-out infinite}
+  .wa-float{animation:waHop 5s ease-in-out infinite}
+  .wa-float:hover,.wa-float:focus-visible{animation-play-state:paused}
+  @keyframes waHop{0%,60%,100%{transform:none} 66%{transform:translateY(-12px) rotate(-10deg)} 72%{transform:translateY(0) rotate(9deg)} 78%{transform:translateY(-6px) rotate(-7deg)} 84%{transform:translateY(0) rotate(4deg)} 90%{transform:none}}
+  @keyframes waRing{0%,58%{transform:scale(1); opacity:0} 62%{transform:scale(1); opacity:.55} 95%,100%{transform:scale(1.9); opacity:0}}
+  @media (prefers-reduced-motion:reduce){.wa-float,.wa-float::before{animation:none}}
   .wa-float:hover{background:var(--gold2)}
   .wa-float:focus-visible{outline:3px solid var(--gold2); outline-offset:3px}
   .wa-float svg{width:30px; height:30px; fill:currentColor}
@@ -301,6 +307,28 @@
   .proof b{font-size:15px; margin-top:2px}
   .proof strong{margin-top:10px; font-size:19px; line-height:1.25; color:var(--gold2)}
   .proof span{margin-top:2px; font-size:14px; color:#CFC9BC}
+  .case.wide{grid-column:1 / -1}
+  .case.wide .case-visual{height:270px}
+  .plans{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .plans.one{grid-template-columns:1fr; max-width:640px}
+  .plan{display:flex; flex-direction:column; min-width:0; border:1px solid var(--line-soft); border-radius:18px; overflow:hidden; background:var(--surface)}
+  .plan[hidden],#plans[hidden]{display:none}
+  .pages{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; background:#101014}
+  .pages button{padding:0; border:0; min-height:0; background:none; cursor:zoom-in; border-radius:8px; overflow:hidden}
+  .pages button:first-child{grid-column:1 / -1; border-radius:12px}
+  .pages button:focus-visible{outline:2px solid var(--gold2); outline-offset:1px}
+  .pages img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+  .plan-body{display:flex; flex-direction:column; flex:1; padding:16px 20px 20px}
+  .plan-body small{font-size:12.5px; color:var(--muted)}
+  .plan-body h3{margin:2px 0 0; font-size:19px; font-weight:800}
+  .plan-body p{margin:8px 0 0; font-size:15px; color:#CFC9BC}
+  .plan-body .plan-type{margin:2px 0 0; font-size:14px; font-weight:700; color:var(--gold2)}
+  .plan-body dl{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:auto 0 0; padding-top:16px}
+  .plan-body dl div{display:flex; flex-direction:column-reverse; justify-content:flex-end; border-top:1px solid var(--line); padding-top:10px}
+  .plan-body dt{font-size:12.5px; line-height:1.35; color:var(--muted)}
+  .plan-body dd{margin:0; font-size:18px; font-weight:800; line-height:1.3}
+  .lb-nav{display:flex; justify-content:center; gap:8px}
+  .lb-nav [hidden]{display:none}
   .lb{border:0; padding:0; background:transparent; max-width:min(1100px,94vw); max-height:92vh; text-align:center}
   .lb::backdrop{background:rgba(5,5,8,.88)}
   .lb img{display:block; width:min(1100px,94vw); height:auto; max-height:78vh; object-fit:contain; border-radius:10px}
@@ -410,6 +438,10 @@
     .facts div{grid-template-columns:104px 1fr; padding:11px 0}
     .proof-head{margin-top:30px; font-size:19px}
     .proofs{grid-template-columns:1fr; gap:12px}
+    .plans{grid-template-columns:1fr; gap:12px}
+    .plan-body{padding:14px 16px 16px}
+    .plan-body dd{font-size:16px}
+    .case.wide .case-visual{height:170px}
     .steps{grid-template-columns:1fr; gap:18px}
     .steps li{padding-top:12px}
     .brief{grid-template-columns:1fr; gap:14px}
@@ -537,6 +569,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 .hero-ctas .btn-ghost{direction:ltr}
 .metric b{direction:ltr;display:inline-block}
 .steps li::before{font-family:inherit}
+.plan-body dd,.plan-body dt{unicode-bidi:plaintext;text-align:right}
 
 </style>
 </head>
@@ -553,6 +586,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
     <nav class="top-links" aria-label="Quick links">
       <a href="#about">نبذة</a>
       <a href="#work">النتائج</a>
+      <a href="#plans">الخطط</a>
       <a href="#services">الخدمات</a>
       <a href="#brands">العلامات التجارية</a>
       <a href="#experience">الخبرة</a>
@@ -568,6 +602,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
       <button type="button" data-f="fnb" aria-pressed="false">الأغذية والحلويات</button>
       <button type="button" data-f="realestate" aria-pressed="false">العقارات</button>
       <button type="button" data-f="clinic" aria-pressed="false">العيادات</button>
+      <button type="button" data-f="edu" aria-pressed="false">التعليم</button>
       <button type="button" data-f="travel" aria-pressed="false">السفر والمناسبات</button>
     </div>
   </div>
@@ -616,7 +651,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         <dl class="facts">
           <div><dt>الدور الحالي</dt><dd>مشترٍ إعلاني أول، وكالة تفاصيل</dd></div>
           <div><dt>الأسواق</dt><dd>السعودية، الإمارات، مصر</dd></div>
-          <div><dt>القطاعات</dt><dd>التجارة الإلكترونية، الرعاية الصحية، العقارات، الأغذية والمشروبات، السفر، الألعاب</dd></div>
+          <div><dt>القطاعات</dt><dd>التجارة الإلكترونية، الرعاية الصحية، العقارات، الأغذية والمشروبات، التعليم، السفر، الألعاب</dd></div>
           <div><dt>اللغات</dt><dd>العربية (لغة أم)، الإنجليزية</dd></div>
           <div><dt>المقر</dt><dd>القاهرة، والعمل عن بُعد</dd></div>
         </dl>
@@ -652,7 +687,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           <p class="case-desc">لا بكسل، ولا كتالوج، ولا سجل إعلاني سابق. بنيت المنظومة كاملة — التتبُّع والكتالوج وهيكل الحملات — ثم وسّعت الإنفاق في المواضع التي ثبت فيها العائد وحدها.</p>
           <div class="metrics">
             <div class="metric"><b>103,300 <i>SAR</i></b><span>إيرادات خلال شهرين</span></div>
-            <div class="metric"><b>5.01<i>x</i></b><span>عائد على الإنفاق الإعلاني</span></div>
+            <div class="metric"><b>5.01<i>x</i></b><span>العائد على الإنفاق</span></div>
             <div class="metric"><b>20,600 <i>SAR</i></b><span>إنفاق إعلاني مُدار</span></div>
           </div>
           <div class="case-foot"><strong>الخلاصة لصنّاع القرار:</strong> البنية أولًا ثم التوسّع — ولهذا ظل العائد ثابتًا مع نمو الإنفاق.</div>
@@ -751,6 +786,30 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <div class="metric"><b>مكالمات</b><span>صيغة عملاء منخفضة التكلفة وعالية النية الشرائية</span></div>
           </div>
         </article>
+
+        <article class="case wide rv" data-i="edu">
+          <div class="case-visual">
+            <a tabindex="-1" class="vis-link" href="https://manhajedu.com/" target="_blank" rel="noopener" aria-label="منهج — زيارة الموقع"><img width="2184" height="540" src="/assets/case-manhaj.webp" alt="خمسة إعلانات لمنهج تعرض حصة تجريبية مجانية" loading="lazy" /></a>
+            <span class="v-tag">إعلانات الحملة</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <a tabindex="-1" class="c-logo-link" href="https://manhajedu.com/" target="_blank" rel="noopener" aria-label="منهج — زيارة الموقع"><img width="360" height="360" class="c-logo" src="/assets/41-manhaj-logo.webp" alt="شعار منهج" loading="lazy" /></a>
+              <div>
+                <h3><a tabindex="-1" class="case-name-link" href="https://manhajedu.com/" target="_blank" rel="noopener">منهج</a></h3>
+                <p class="brand-sub">تعليم عن بُعد · السعودية · ميتا وسناب شات</p>
+                <a class="visit-link" href="https://manhajedu.com/" target="_blank" rel="noopener">زيارة الموقع ↗</a>
+              </div>
+            </div>
+            <span class="tag">30 حصة تجريبية</span>
+          </div>
+          <p class="case-desc">احتاج أولياء الأمور إلى سبب لتجربة التعليم عن بُعد، فقادت كل الإعلانات إلى عرض واحد: حصة تجريبية مجانية. ثم تتبّعت مصدر كل حجز لمعرفة القنوات التي تستحق الميزانية.</p>
+          <div class="metrics">
+            <div class="metric"><b>30</b><span>حصة تجريبية محجوزة خلال خمسة أسابيع</span></div>
+            <div class="metric"><b>75<i>%</i></b><span>من عملاء نموذج ميتا كانوا مؤهلين</span></div>
+            <div class="metric"><b>193 <i>SAR</i></b><span>للعميل المؤهل من نموذج ميتا، قبل الضريبة</span></div>
+          </div>
+        </article>
       </div>
 
       <h3 class="proof-head">من داخل الحسابات الإعلانية</h3>
@@ -769,11 +828,110 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: د. عمرو الدرس"><img src="/assets/proof-amr-elders.webp?v=2" width="543" height="469" alt="نتائج مدير الإعلانات: د. عمرو الدرس" loading="lazy" /></button><figcaption><small>ميتا، عيادة عظام</small><b>د. عمرو الدرس</b><strong>883,149 ظهورًا</strong><span>ابتداءً من 0.01 جنيه للتفاعل</span></figcaption></figure>
         <figure class="proof" data-i="power"><button type="button" aria-label="تكبير الصورة: Honda Power Products"><img src="/assets/proof-honda.webp?v=2" width="647" height="318" alt="نتائج مدير الإعلانات: Honda Power Products" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Honda Power Products</b><strong>0.47 جنيه للمتابع</strong><span>4,156 متابعة أو إعجابًا من إعلان واحد</span></figcaption></figure>
       </div>
-      <dialog class="lb" id="lb"><img alt="" /><button type="button" class="btn btn-ghost">إغلاق</button></dialog>
+      <dialog class="lb" id="lb"><img alt="" /><div class="lb-nav"><button type="button" class="btn btn-ghost" id="lbPrev">السابق</button><button type="button" class="btn btn-ghost" id="lbNext">التالي</button><button type="button" class="btn btn-ghost" id="lbClose">إغلاق</button></div></dialog>
     </section>
 
 
     <!-- BRANDS -->
+    <section id="plans">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">الخطط والتقارير</p>
+          <h2>الخطة أولًا، <em>ثم التقرير.</em></h2>
+        </div>
+        <p>صفحات مختارة من أعمال سلّمتها لعملاء، باللغة التي استلمها كل عميل. اضغط أي صفحة لقراءتها.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" data-i="edu">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-manhaj-1.webp" aria-label="تكبير الصفحة 1: منهج"><img src="/assets/plan-manhaj-1-s.webp" width="560" height="315" alt="منهج، صفحة 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-manhaj-2.webp" aria-label="تكبير الصفحة 2: منهج"><img src="/assets/plan-manhaj-2-s.webp" width="560" height="315" alt="منهج، صفحة 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-manhaj-3.webp" aria-label="تكبير الصفحة 3: منهج"><img src="/assets/plan-manhaj-3-s.webp" width="560" height="315" alt="منهج، صفحة 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-manhaj-4.webp" aria-label="تكبير الصفحة 4: منهج"><img src="/assets/plan-manhaj-4-s.webp" width="560" height="315" alt="منهج، صفحة 4" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-manhaj-5.webp" aria-label="تكبير الصفحة 5: منهج"><img src="/assets/plan-manhaj-5-s.webp" width="560" height="315" alt="منهج، صفحة 5" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>تعليم عن بُعد، السعودية</small>
+            <h3>منهج</h3>
+            <p class="plan-type">خطة إعلانية وتقرير حملة</p>
+            <p>خطة شهرية بميزانية 15,000 ريال على إنستجرام وتيك توك وجوجل، ثم تقرير لاحق تتبّع الحجوزات حسب المصدر واقترح إعادة توزيع الميزانية.</p>
+            <dl><div><dt>تواصل وارد</dt><dd>144</dd></div><div><dt>عميل مؤهل</dt><dd>58</dd></div><div><dt>حصة محجوزة</dt><dd>30</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="ecom">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-kleen-1.webp" aria-label="تكبير الصفحة 1: Kleen Gaming"><img src="/assets/plan-kleen-1-s.webp" width="560" height="315" alt="Kleen Gaming، صفحة 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-kleen-2.webp" aria-label="تكبير الصفحة 2: Kleen Gaming"><img src="/assets/plan-kleen-2-s.webp" width="560" height="315" alt="Kleen Gaming، صفحة 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-kleen-3.webp" aria-label="تكبير الصفحة 3: Kleen Gaming"><img src="/assets/plan-kleen-3-s.webp" width="560" height="315" alt="Kleen Gaming، صفحة 3" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>متجر ألعاب إلكتروني، السعودية</small>
+            <h3>Kleen Gaming</h3>
+            <p class="plan-type">تقرير شهري</p>
+            <p>نوفمبر 2025 على تيك توك: مقارنة الإنفاق الإعلاني بالطلبات الفعلية من المتجرين الإلكترونيين، مع احتساب أكواد صنّاع المحتوى على حدة.</p>
+            <dl><div><dt>العائد على الإنفاق</dt><dd>5.8x</dd></div><div><dt>المبيعات</dt><dd>33,380 ريال</dd></div><div><dt>طلبًا</dt><dd>50</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="realestate">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-aain-1.webp" aria-label="تكبير الصفحة 1: Aain Valuation"><img src="/assets/plan-aain-1-s.webp" width="560" height="315" alt="Aain Valuation، صفحة 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-aain-2.webp" aria-label="تكبير الصفحة 2: Aain Valuation"><img src="/assets/plan-aain-2-s.webp" width="560" height="315" alt="Aain Valuation، صفحة 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-aain-3.webp" aria-label="تكبير الصفحة 3: Aain Valuation"><img src="/assets/plan-aain-3-s.webp" width="560" height="315" alt="Aain Valuation، صفحة 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-aain-4.webp" aria-label="تكبير الصفحة 4: Aain Valuation"><img src="/assets/plan-aain-4-s.webp" width="560" height="315" alt="Aain Valuation، صفحة 4" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>تقييم عقاري، السعودية</small>
+            <h3>Aain Valuation</h3>
+            <p class="plan-type">خطة إعلانية وتقرير شهري</p>
+            <p>خطة شهرية على إعلانات جوجل بميزانية 10,000 ريال موزّعة على العملاء المحتملين وواتساب وإعادة الاستهداف، إلى جانب نتائج نوفمبر 2025.</p>
+            <dl><div><dt>تحويلًا</dt><dd>125</dd></div><div><dt>للتحويل</dt><dd>62 ريال</dd></div><div><dt>للنقرة</dt><dd>1.39 ريال</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="clinic">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-straumann-1.webp" aria-label="تكبير الصفحة 1: Straumann"><img src="/assets/plan-straumann-1-s.webp" width="560" height="315" alt="Straumann، صفحة 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-straumann-2.webp" aria-label="تكبير الصفحة 2: Straumann"><img src="/assets/plan-straumann-2-s.webp" width="560" height="315" alt="Straumann، صفحة 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-straumann-3.webp" aria-label="تكبير الصفحة 3: Straumann"><img src="/assets/plan-straumann-3-s.webp" width="560" height="315" alt="Straumann، صفحة 3" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>زراعة أسنان، السعودية</small>
+            <h3>Straumann</h3>
+            <p class="plan-type">خطة إعلانية وتقرير أداء</p>
+            <p>خطة لشهر واحد بميزانية 40,000 ريال على إنستجرام وإكس، وتقرير يقارن ثلاث فترات في أكتوبر.</p>
+            <dl><div><dt>زيارة للحساب في عشرة أيام</dt><dd>8,204</dd></div><div><dt>للزيارة</dt><dd>0.64 ريال</dd></div><div><dt>شخص تم الوصول إليهم</dt><dd>1.02 مليون</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="travel">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-djsam-1.webp" aria-label="تكبير الصفحة 1: DJ Sam"><img src="/assets/plan-djsam-1-s.webp" width="560" height="315" alt="DJ Sam، صفحة 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-djsam-2.webp" aria-label="تكبير الصفحة 2: DJ Sam"><img src="/assets/plan-djsam-2-s.webp" width="560" height="315" alt="DJ Sam، صفحة 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-djsam-3.webp" aria-label="تكبير الصفحة 3: DJ Sam"><img src="/assets/plan-djsam-3-s.webp" width="560" height="315" alt="DJ Sam، صفحة 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-djsam-4.webp" aria-label="تكبير الصفحة 4: DJ Sam"><img src="/assets/plan-djsam-4-s.webp" width="560" height="315" alt="DJ Sam، صفحة 4" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>أفراح ومناسبات، مصر</small>
+            <h3>DJ Sam</h3>
+            <p class="plan-type">تقرير أداء وخطة المرحلة التالية</p>
+            <p>مراجعة 16 حملة، ثم ثلاثة سيناريوهات لميزانية المرحلة التالية.</p>
+            <dl><div><dt>محادثة</dt><dd>1,997+</dd></div><div><dt>أقل تكلفة للمحادثة</dt><dd>31.88 جنيه</dd></div><div><dt>من جهات الاتصال الجديدة من الإعلانات</dt><dd>69%</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="travel">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-camino-1.webp" aria-label="تكبير الصفحة 1: Camino"><img src="/assets/plan-camino-1-s.webp" width="560" height="315" alt="Camino، صفحة 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-camino-2.webp" aria-label="تكبير الصفحة 2: Camino"><img src="/assets/plan-camino-2-s.webp" width="560" height="315" alt="Camino، صفحة 2" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>رحلات ومغامرات، السعودية</small>
+            <h3>Camino</h3>
+            <p class="plan-type">خطة إعلانية</p>
+            <p>خمسة عشر يومًا بميزانية 4,000 ريال: ما نروّج له، وما نستبعده، والمخاطرة الأساسية معلنة من البداية.</p>
+            <dl><div><dt>مجموعات إعلانية</dt><dd>4</dd></div><div><dt>يوميًا</dt><dd>267 ريال</dd></div><div><dt>على تيك توك</dt><dd>70%</dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="brands">
       <div class="sec-head">
         <div>
@@ -808,7 +966,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         <a class="brand rv" href="https://www.instagram.com/alharafish.ksa/" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="/assets/30-al-harafish-logo.webp" alt="Al Harafish logo" loading="lazy" /></div><div class="b-name">Al Harafish</div><p>مطعم · السعودية</p></a>
         <div class="brand rv"><div class="b-logo"><img width="280" height="280" class="logo-gold" src="/assets/31-el-masia-logo.webp" alt="El Masia logo" loading="lazy" /></div><div class="b-name">El Masia</div><p>الماسية</p></div>
         <a class="brand rv" href="https://www.facebook.com/abcegypt" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="/assets/12-abc-egypt-logo.webp" alt="ABC Egypt logo" loading="lazy" /></div><div class="b-name">ABC Egypt</div><p>إيه بي سي</p></a>
-        <a class="brand rv" href="https://www.instagram.com/jeomse_official/" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="/assets/32-jeomse-logo.webp" alt="Jeomse logo" loading="lazy" /></div><div class="b-name">Jeomse</div><p>أجهزة وأسلوب حياة · لندن</p></a>
+        <a class="brand rv" href="https://manhajedu.com/" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="/assets/41-manhaj-logo.webp" alt="شعار منهج" loading="lazy" /></div><div class="b-name">منهج</div><p>تعليم عن بُعد · السعودية</p></a>
         <a class="brand rv" href="https://www.facebook.com/AmexcoResort" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="/assets/33-amexco-paradise-logo.webp" alt="Amexco Paradise logo" loading="lazy" /></div><div class="b-name">Amexco Paradise</div><p>منتجعات · العين السخنة</p></a>
         <a class="brand rv" href="https://www.instagram.com/maqam.egypt/?hl=ar" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="/assets/34-maqam-logo.webp" alt="Maqam logo" loading="lazy" /></div><div class="b-name">Maqam</div></a>
         <a class="brand rv" href="https://www.instagram.com/le.mariage.orabi/" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="/assets/35-le-mariage-orabi-logo.webp" alt="Le Mariage Orabi logo" loading="lazy" /></div><div class="b-name">Le Mariage Orabi</div><p>أفراح ومناسبات</p></a>
@@ -998,22 +1156,39 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* industry filter */
-  var chips = document.querySelectorAll('.fbar button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof');
+  var chips = document.querySelectorAll('.fbar button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof'), pl = document.querySelectorAll('.plan');
   chips.forEach(function(b){ b.addEventListener('click', function(){
-    var f = b.dataset.f, n = 0, casesEl = document.querySelector('.cases');
+    var f = b.dataset.f, n = 0, n2, casesEl = document.querySelector('.cases');
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
     cs.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; c.classList.add('in'); if (!c.hidden) n++; });
     ps.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; });
+    n2 = 0; pl.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; if (!c.hidden) n2++; });
+    document.getElementById('plans').hidden = !n2;
+    document.querySelector('.plans').classList.toggle('one', n2 < 2);
     casesEl.hidden = !n; casesEl.classList.toggle('one', n < 3);
     document.getElementById('work').scrollIntoView();
   }); });
 
-  /* screenshot viewer */
-  var lb = document.getElementById('lb');
-  ps.forEach(function(p){ p.querySelector('button').addEventListener('click', function(){
-    var s = p.querySelector('img'), t = lb.querySelector('img'); t.src = s.src; t.alt = s.alt; lb.showModal();
-  }); });
-  lb.addEventListener('click', function(e){ if (e.target.tagName !== 'IMG') lb.close(); });
+  /* image viewer: single screenshots, or a set of plan pages */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbSet = [], lbAt = 0;
+  var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext');
+  function lbShow(i){
+    lbAt = (i + lbSet.length) % lbSet.length;
+    var s = lbSet[lbAt].querySelector('img');
+    lbImg.src = lbSet[lbAt].dataset.full || s.src; lbImg.alt = s.alt;
+    lbPrev.hidden = lbNext.hidden = lbSet.length < 2;
+  }
+  function lbOpen(set, i){ lbSet = set; lbShow(i); lb.showModal(); }
+  ps.forEach(function(p){ var b = p.querySelector('button'); b.addEventListener('click', function(){ lbOpen([b], 0); }); });
+  pl.forEach(function(p){ var set = [].slice.call(p.querySelectorAll('.pages button')); set.forEach(function(b, i){ b.addEventListener('click', function(){ lbOpen(set, i); }); }); });
+  lbPrev.addEventListener('click', function(){ lbShow(lbAt - 1); });
+  lbNext.addEventListener('click', function(){ lbShow(lbAt + 1); });
+  document.getElementById('lbClose').addEventListener('click', function(){ lb.close(); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', function(e){
+    if (lbSet.length < 2 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    lbShow(lbAt + ((e.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl') ? 1 : -1));
+  });
 
   /* project brief → WhatsApp, using the labels on the page so it works in both languages */
   var bf = document.getElementById('brief');

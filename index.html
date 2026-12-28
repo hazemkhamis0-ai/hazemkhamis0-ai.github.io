@@ -119,6 +119,12 @@
   .fbar button:focus-visible{outline:2px solid var(--gold2); outline-offset:-2px}
   /* floating WhatsApp button */
   .wa-float{position:fixed; z-index:40; inset-inline-end:22px; bottom:calc(22px + env(safe-area-inset-bottom,0px)); width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:var(--gold); color:#0B0B0E; box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .wa-float::before{content:""; position:absolute; inset:0; z-index:-1; border-radius:50%; background:var(--gold); animation:waRing 5s ease-out infinite}
+  .wa-float{animation:waHop 5s ease-in-out infinite}
+  .wa-float:hover,.wa-float:focus-visible{animation-play-state:paused}
+  @keyframes waHop{0%,60%,100%{transform:none} 66%{transform:translateY(-12px) rotate(-10deg)} 72%{transform:translateY(0) rotate(9deg)} 78%{transform:translateY(-6px) rotate(-7deg)} 84%{transform:translateY(0) rotate(4deg)} 90%{transform:none}}
+  @keyframes waRing{0%,58%{transform:scale(1); opacity:0} 62%{transform:scale(1); opacity:.55} 95%,100%{transform:scale(1.9); opacity:0}}
+  @media (prefers-reduced-motion:reduce){.wa-float,.wa-float::before{animation:none}}
   .wa-float:hover{background:var(--gold2)}
   .wa-float:focus-visible{outline:3px solid var(--gold2); outline-offset:3px}
   .wa-float svg{width:30px; height:30px; fill:currentColor}
@@ -301,6 +307,28 @@
   .proof b{font-size:15px; margin-top:2px}
   .proof strong{margin-top:10px; font-size:19px; line-height:1.25; color:var(--gold2)}
   .proof span{margin-top:2px; font-size:14px; color:#CFC9BC}
+  .case.wide{grid-column:1 / -1}
+  .case.wide .case-visual{height:270px}
+  .plans{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .plans.one{grid-template-columns:1fr; max-width:640px}
+  .plan{display:flex; flex-direction:column; min-width:0; border:1px solid var(--line-soft); border-radius:18px; overflow:hidden; background:var(--surface)}
+  .plan[hidden],#plans[hidden]{display:none}
+  .pages{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; background:#101014}
+  .pages button{padding:0; border:0; min-height:0; background:none; cursor:zoom-in; border-radius:8px; overflow:hidden}
+  .pages button:first-child{grid-column:1 / -1; border-radius:12px}
+  .pages button:focus-visible{outline:2px solid var(--gold2); outline-offset:1px}
+  .pages img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+  .plan-body{display:flex; flex-direction:column; flex:1; padding:16px 20px 20px}
+  .plan-body small{font-size:12.5px; color:var(--muted)}
+  .plan-body h3{margin:2px 0 0; font-size:19px; font-weight:800}
+  .plan-body p{margin:8px 0 0; font-size:15px; color:#CFC9BC}
+  .plan-body .plan-type{margin:2px 0 0; font-size:14px; font-weight:700; color:var(--gold2)}
+  .plan-body dl{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:auto 0 0; padding-top:16px}
+  .plan-body dl div{display:flex; flex-direction:column-reverse; justify-content:flex-end; border-top:1px solid var(--line); padding-top:10px}
+  .plan-body dt{font-size:12.5px; line-height:1.35; color:var(--muted)}
+  .plan-body dd{margin:0; font-size:18px; font-weight:800; line-height:1.3}
+  .lb-nav{display:flex; justify-content:center; gap:8px}
+  .lb-nav [hidden]{display:none}
   .lb{border:0; padding:0; background:transparent; max-width:min(1100px,94vw); max-height:92vh; text-align:center}
   .lb::backdrop{background:rgba(5,5,8,.88)}
   .lb img{display:block; width:min(1100px,94vw); height:auto; max-height:78vh; object-fit:contain; border-radius:10px}
@@ -410,6 +438,10 @@
     .facts div{grid-template-columns:104px 1fr; padding:11px 0}
     .proof-head{margin-top:30px; font-size:19px}
     .proofs{grid-template-columns:1fr; gap:12px}
+    .plans{grid-template-columns:1fr; gap:12px}
+    .plan-body{padding:14px 16px 16px}
+    .plan-body dd{font-size:16px}
+    .case.wide .case-visual{height:170px}
     .steps{grid-template-columns:1fr; gap:18px}
     .steps li{padding-top:12px}
     .brief{grid-template-columns:1fr; gap:14px}
@@ -529,6 +561,7 @@
     <nav class="top-links" aria-label="Quick links">
       <a href="#about">About</a>
       <a href="#work">Results</a>
+      <a href="#plans">Plans</a>
       <a href="#services">Services</a>
       <a href="#brands">Brands</a>
       <a href="#experience">Experience</a>
@@ -544,6 +577,7 @@
       <button type="button" data-f="fnb" aria-pressed="false">Food &amp; sweets</button>
       <button type="button" data-f="realestate" aria-pressed="false">Property</button>
       <button type="button" data-f="clinic" aria-pressed="false">Clinics</button>
+      <button type="button" data-f="edu" aria-pressed="false">Education</button>
       <button type="button" data-f="travel" aria-pressed="false">Travel and events</button>
     </div>
   </div>
@@ -591,7 +625,7 @@
         <dl class="facts">
           <div><dt>Current role</dt><dd>Senior Media Buyer, Tafasil Co.</dd></div>
           <div><dt>Markets</dt><dd>Saudi Arabia, UAE, Egypt</dd></div>
-          <div><dt>Industries</dt><dd>E-commerce, healthcare, real estate, food &amp; beverage, travel, gaming</dd></div>
+          <div><dt>Industries</dt><dd>E-commerce, healthcare, real estate, food &amp; beverage, education, travel, gaming</dd></div>
           <div><dt>Languages</dt><dd>Arabic (native), English</dd></div>
           <div><dt>Based in</dt><dd>Cairo, working remotely</dd></div>
         </dl>
@@ -726,6 +760,30 @@
             <div class="metric"><b>Calls</b><span>Low-cost, high-intent lead format</span></div>
           </div>
         </article>
+
+        <article class="case wide rv" data-i="edu">
+          <div class="case-visual">
+            <a tabindex="-1" class="vis-link" href="https://manhajedu.com/" target="_blank" rel="noopener" aria-label="Manhaj — visit the website"><img width="2184" height="540" src="assets/case-manhaj.webp" alt="Five Manhaj ads offering a free trial lesson" loading="lazy" /></a>
+            <span class="v-tag">Campaign ads</span>
+          </div>
+          <div class="case-top">
+            <div class="case-id">
+              <a tabindex="-1" class="c-logo-link" href="https://manhajedu.com/" target="_blank" rel="noopener" aria-label="Manhaj — visit the website"><img width="360" height="360" class="c-logo" src="assets/41-manhaj-logo.webp" alt="Manhaj logo" loading="lazy" /></a>
+              <div>
+                <h3><a tabindex="-1" class="case-name-link" href="https://manhajedu.com/" target="_blank" rel="noopener">Manhaj</a></h3>
+                <p class="brand-sub">Online tutoring · Saudi Arabia · Meta and Snapchat</p>
+                <a class="visit-link" href="https://manhajedu.com/" target="_blank" rel="noopener">Visit the website ↗</a>
+              </div>
+            </div>
+            <span class="tag">30 trial lessons</span>
+          </div>
+          <p class="case-desc">Parents needed a reason to try online tutoring, so every ad led to one offer: a free trial lesson. I then traced each booking back to its source to see which channels deserved the budget.</p>
+          <div class="metrics">
+            <div class="metric"><b>30</b><span>Trial lessons booked in five weeks</span></div>
+            <div class="metric"><b>75<i>%</i></b><span>Of Meta form leads were qualified</span></div>
+            <div class="metric"><b>193 <i>SAR</i></b><span>Per qualified lead on the Meta form, before VAT</span></div>
+          </div>
+        </article>
       </div>
 
       <h3 class="proof-head">Straight from the ad accounts</h3>
@@ -744,11 +802,110 @@
         <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Dr. Amr Elders"><img src="assets/proof-amr-elders.webp?v=2" width="543" height="469" alt="Ads manager results: Dr. Amr Elders" loading="lazy" /></button><figcaption><small>Meta, orthopedic clinic</small><b>Dr. Amr Elders</b><strong>883,149 impressions</strong><span>From 0.01 EGP per engagement</span></figcaption></figure>
         <figure class="proof" data-i="power"><button type="button" aria-label="Enlarge screenshot: Honda Power Products"><img src="assets/proof-honda.webp?v=2" width="647" height="318" alt="Ads manager results: Honda Power Products" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Honda Power Products</b><strong>0.47 EGP per follower</strong><span>4,156 followers or likes from one ad</span></figcaption></figure>
       </div>
-      <dialog class="lb" id="lb"><img alt="" /><button type="button" class="btn btn-ghost">Close</button></dialog>
+      <dialog class="lb" id="lb"><img alt="" /><div class="lb-nav"><button type="button" class="btn btn-ghost" id="lbPrev">Previous</button><button type="button" class="btn btn-ghost" id="lbNext">Next</button><button type="button" class="btn btn-ghost" id="lbClose">Close</button></div></dialog>
     </section>
 
 
     <!-- BRANDS -->
+    <section id="plans">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">Plans and reports</p>
+          <h2>The plan first, <em>then the report.</em></h2>
+        </div>
+        <p>Selected pages from work I delivered to clients, in the language each client received. Tap a page to read it.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" data-i="edu">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-manhaj-1.webp" aria-label="Enlarge page 1: Manhaj"><img src="assets/plan-manhaj-1-s.webp" width="560" height="315" alt="Manhaj, page 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-manhaj-2.webp" aria-label="Enlarge page 2: Manhaj"><img src="assets/plan-manhaj-2-s.webp" width="560" height="315" alt="Manhaj, page 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-manhaj-3.webp" aria-label="Enlarge page 3: Manhaj"><img src="assets/plan-manhaj-3-s.webp" width="560" height="315" alt="Manhaj, page 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-manhaj-4.webp" aria-label="Enlarge page 4: Manhaj"><img src="assets/plan-manhaj-4-s.webp" width="560" height="315" alt="Manhaj, page 4" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-manhaj-5.webp" aria-label="Enlarge page 5: Manhaj"><img src="assets/plan-manhaj-5-s.webp" width="560" height="315" alt="Manhaj, page 5" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>Online tutoring, Saudi Arabia</small>
+            <h3>Manhaj</h3>
+            <p class="plan-type">Media plan and campaign report</p>
+            <p>A 15,000 SAR monthly plan for Instagram, TikTok and Google, and a later report that traced bookings by source and proposed where the budget should move.</p>
+            <dl><div><dt>Enquiries</dt><dd>144</dd></div><div><dt>Qualified leads</dt><dd>58</dd></div><div><dt>Lessons booked</dt><dd>30</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="ecom">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-kleen-1.webp" aria-label="Enlarge page 1: Kleen Gaming"><img src="assets/plan-kleen-1-s.webp" width="560" height="315" alt="Kleen Gaming, page 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-kleen-2.webp" aria-label="Enlarge page 2: Kleen Gaming"><img src="assets/plan-kleen-2-s.webp" width="560" height="315" alt="Kleen Gaming, page 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-kleen-3.webp" aria-label="Enlarge page 3: Kleen Gaming"><img src="assets/plan-kleen-3-s.webp" width="560" height="315" alt="Kleen Gaming, page 3" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>Gaming e-commerce, Saudi Arabia</small>
+            <h3>Kleen Gaming</h3>
+            <p class="plan-type">Monthly report</p>
+            <p>November 2025 on TikTok: ad spend read against real orders from both online stores, with streamer coupons counted separately.</p>
+            <dl><div><dt>Return on ad spend</dt><dd>5.8x</dd></div><div><dt>Sales</dt><dd>33,380 SAR</dd></div><div><dt>Orders</dt><dd>50</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="realestate">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-aain-1.webp" aria-label="Enlarge page 1: Aain Valuation"><img src="assets/plan-aain-1-s.webp" width="560" height="315" alt="Aain Valuation, page 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-aain-2.webp" aria-label="Enlarge page 2: Aain Valuation"><img src="assets/plan-aain-2-s.webp" width="560" height="315" alt="Aain Valuation, page 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-aain-3.webp" aria-label="Enlarge page 3: Aain Valuation"><img src="assets/plan-aain-3-s.webp" width="560" height="315" alt="Aain Valuation, page 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-aain-4.webp" aria-label="Enlarge page 4: Aain Valuation"><img src="assets/plan-aain-4-s.webp" width="560" height="315" alt="Aain Valuation, page 4" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>Property valuation, Saudi Arabia</small>
+            <h3>Aain Valuation</h3>
+            <p class="plan-type">Media plan and monthly report</p>
+            <p>A 10,000 SAR monthly Google Ads plan split across leads, WhatsApp and retargeting, next to the November 2025 results.</p>
+            <dl><div><dt>Conversions</dt><dd>125</dd></div><div><dt>Per conversion</dt><dd>62 SAR</dd></div><div><dt>Per click</dt><dd>1.39 SAR</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="clinic">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-straumann-1.webp" aria-label="Enlarge page 1: Straumann"><img src="assets/plan-straumann-1-s.webp" width="560" height="315" alt="Straumann, page 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-straumann-2.webp" aria-label="Enlarge page 2: Straumann"><img src="assets/plan-straumann-2-s.webp" width="560" height="315" alt="Straumann, page 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-straumann-3.webp" aria-label="Enlarge page 3: Straumann"><img src="assets/plan-straumann-3-s.webp" width="560" height="315" alt="Straumann, page 3" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>Dental implants, Saudi Arabia</small>
+            <h3>Straumann</h3>
+            <p class="plan-type">Media plan and performance report</p>
+            <p>A 40,000 SAR one-month plan for Instagram and X, and a report that compares three periods in October.</p>
+            <dl><div><dt>Profile visits in ten days</dt><dd>8,204</dd></div><div><dt>Per visit</dt><dd>0.64 SAR</dd></div><div><dt>People reached</dt><dd>1.02M</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="travel">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-djsam-1.webp" aria-label="Enlarge page 1: DJ Sam"><img src="assets/plan-djsam-1-s.webp" width="560" height="315" alt="DJ Sam, page 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-djsam-2.webp" aria-label="Enlarge page 2: DJ Sam"><img src="assets/plan-djsam-2-s.webp" width="560" height="315" alt="DJ Sam, page 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-djsam-3.webp" aria-label="Enlarge page 3: DJ Sam"><img src="assets/plan-djsam-3-s.webp" width="560" height="315" alt="DJ Sam, page 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-djsam-4.webp" aria-label="Enlarge page 4: DJ Sam"><img src="assets/plan-djsam-4-s.webp" width="560" height="315" alt="DJ Sam, page 4" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>Weddings and events, Egypt</small>
+            <h3>DJ Sam</h3>
+            <p class="plan-type">Performance report and next plan</p>
+            <p>Sixteen campaigns reviewed, then three budget scenarios for the next phase.</p>
+            <dl><div><dt>Conversations</dt><dd>1,997+</dd></div><div><dt>Lowest cost per conversation</dt><dd>31.88 EGP</dd></div><div><dt>Of new contacts came from ads</dt><dd>69%</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="travel">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-camino-1.webp" aria-label="Enlarge page 1: Camino"><img src="assets/plan-camino-1-s.webp" width="560" height="315" alt="Camino, page 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-camino-2.webp" aria-label="Enlarge page 2: Camino"><img src="assets/plan-camino-2-s.webp" width="560" height="315" alt="Camino, page 2" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>Trips and adventures, Saudi Arabia</small>
+            <h3>Camino</h3>
+            <p class="plan-type">Media plan</p>
+            <p>Fifteen days on 4,000 SAR: what to promote, what to leave out, and the main risk stated up front.</p>
+            <dl><div><dt>Ad groups</dt><dd>4</dd></div><div><dt>Per day</dt><dd>267 SAR</dd></div><div><dt>On TikTok</dt><dd>70%</dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="brands">
       <div class="sec-head">
         <div>
@@ -783,7 +940,7 @@
         <a class="brand rv" href="https://www.instagram.com/alharafish.ksa/" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="assets/30-al-harafish-logo.webp" alt="Al Harafish logo" loading="lazy" /></div><div class="b-name">Al Harafish</div><p>Restaurant · Saudi Arabia</p></a>
         <div class="brand rv"><div class="b-logo"><img width="280" height="280" class="logo-gold" src="assets/31-el-masia-logo.webp" alt="El Masia logo" loading="lazy" /></div><div class="b-name">El Masia</div><p>الماسية</p></div>
         <a class="brand rv" href="https://www.facebook.com/abcegypt" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="assets/12-abc-egypt-logo.webp" alt="ABC Egypt logo" loading="lazy" /></div><div class="b-name">ABC Egypt</div><p>إيه بي سي</p></a>
-        <a class="brand rv" href="https://www.instagram.com/jeomse_official/" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="assets/32-jeomse-logo.webp" alt="Jeomse logo" loading="lazy" /></div><div class="b-name">Jeomse</div><p>Lifestyle Gadgets · London</p></a>
+        <a class="brand rv" href="https://manhajedu.com/" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="assets/41-manhaj-logo.webp" alt="Manhaj logo" loading="lazy" /></div><div class="b-name">Manhaj</div><p>Online Tutoring · Saudi Arabia</p></a>
         <a class="brand rv" href="https://www.facebook.com/AmexcoResort" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="assets/33-amexco-paradise-logo.webp" alt="Amexco Paradise logo" loading="lazy" /></div><div class="b-name">Amexco Paradise</div><p>Resorts · Ain Sokhna</p></a>
         <a class="brand rv" href="https://www.instagram.com/maqam.egypt/?hl=ar" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="assets/34-maqam-logo.webp" alt="Maqam logo" loading="lazy" /></div><div class="b-name">Maqam</div></a>
         <a class="brand rv" href="https://www.instagram.com/le.mariage.orabi/" target="_blank" rel="noopener"><div class="b-logo"><img width="360" height="360" class="logo-gold" src="assets/35-le-mariage-orabi-logo.webp" alt="Le Mariage Orabi logo" loading="lazy" /></div><div class="b-name">Le Mariage Orabi</div><p>Weddings & Events</p></a>
@@ -973,22 +1130,39 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* industry filter */
-  var chips = document.querySelectorAll('.fbar button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof');
+  var chips = document.querySelectorAll('.fbar button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof'), pl = document.querySelectorAll('.plan');
   chips.forEach(function(b){ b.addEventListener('click', function(){
-    var f = b.dataset.f, n = 0, casesEl = document.querySelector('.cases');
+    var f = b.dataset.f, n = 0, n2, casesEl = document.querySelector('.cases');
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
     cs.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; c.classList.add('in'); if (!c.hidden) n++; });
     ps.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; });
+    n2 = 0; pl.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; if (!c.hidden) n2++; });
+    document.getElementById('plans').hidden = !n2;
+    document.querySelector('.plans').classList.toggle('one', n2 < 2);
     casesEl.hidden = !n; casesEl.classList.toggle('one', n < 3);
     document.getElementById('work').scrollIntoView();
   }); });
 
-  /* screenshot viewer */
-  var lb = document.getElementById('lb');
-  ps.forEach(function(p){ p.querySelector('button').addEventListener('click', function(){
-    var s = p.querySelector('img'), t = lb.querySelector('img'); t.src = s.src; t.alt = s.alt; lb.showModal();
-  }); });
-  lb.addEventListener('click', function(e){ if (e.target.tagName !== 'IMG') lb.close(); });
+  /* image viewer: single screenshots, or a set of plan pages */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbSet = [], lbAt = 0;
+  var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext');
+  function lbShow(i){
+    lbAt = (i + lbSet.length) % lbSet.length;
+    var s = lbSet[lbAt].querySelector('img');
+    lbImg.src = lbSet[lbAt].dataset.full || s.src; lbImg.alt = s.alt;
+    lbPrev.hidden = lbNext.hidden = lbSet.length < 2;
+  }
+  function lbOpen(set, i){ lbSet = set; lbShow(i); lb.showModal(); }
+  ps.forEach(function(p){ var b = p.querySelector('button'); b.addEventListener('click', function(){ lbOpen([b], 0); }); });
+  pl.forEach(function(p){ var set = [].slice.call(p.querySelectorAll('.pages button')); set.forEach(function(b, i){ b.addEventListener('click', function(){ lbOpen(set, i); }); }); });
+  lbPrev.addEventListener('click', function(){ lbShow(lbAt - 1); });
+  lbNext.addEventListener('click', function(){ lbShow(lbAt + 1); });
+  document.getElementById('lbClose').addEventListener('click', function(){ lb.close(); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', function(e){
+    if (lbSet.length < 2 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    lbShow(lbAt + ((e.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl') ? 1 : -1));
+  });
 
   /* project brief → WhatsApp, using the labels on the page so it works in both languages */
   var bf = document.getElementById('brief');
