@@ -293,13 +293,17 @@
   .brief :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
   .cases.one .case{grid-column:1/-1}
   .proof[hidden]{display:none}
+  .proofs.short .proof:nth-child(n+10){display:none}
+  .proofs-more{margin-top:18px; font-family:inherit; cursor:pointer; background:var(--surface)}
+  .proofs-more[hidden]{display:none}
   .proof-head{margin:44px 0 0; font-size:21px; font-weight:800}
   .proof-sub{margin:4px 0 18px; color:var(--muted); font-size:15px}
   .proofs{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .proof{margin:0; border:1px solid var(--line-soft); border-radius:16px; overflow:hidden; background:var(--surface)}
   .proof button{display:block; width:100%; padding:0; border:0; background:#fff; cursor:zoom-in}
   .proof img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:50% 100%}
-  .proof img[src*="etoile"]{object-position:0 100%}
+  .proof img[src*="etoile"],.proof img[src*="alharafish"]{object-position:0 100%}
+  .proof img[width="1500"]:not([src*="alharafish"]),.proof img[src*="eldoha"],.proof img[src*="samar"],.proof img[src*="gstone"],.proof img[src*="brava"],.proof img[src*="hajjo"],.proof img[src*="amazon"],.proof img[src*="maqam"]{object-position:100% 100%}
   .proof button:focus-visible{outline:2px solid var(--gold2); outline-offset:-2px}
   .proof figcaption{padding:14px 16px 16px}
   .proof figcaption>*{display:block}
@@ -610,6 +614,7 @@
       <button type="button" data-f="realestate" aria-pressed="false">Property</button>
       <button type="button" data-f="clinic" aria-pressed="false">Clinics</button>
       <button type="button" data-f="edu" aria-pressed="false">Education</button>
+      <button type="button" data-f="retail" aria-pressed="false">Retail</button>
       <button type="button" data-f="travel" aria-pressed="false">Travel and events</button>
     </div>
   </div>
@@ -689,6 +694,7 @@
               <h4>Clients and results</h4>
               <div class="ind-client"><div><h5>Kleen Gaming</h5><small>TikTok, Saudi Arabia</small></div><ul><li>20,600 SAR spend returned 103,300 SAR in two months</li><li>5.8x return in November 2025 from 50 orders</li><li>3.6M impressions at 0.05 SAR per click</li></ul></div>
               <div class="ind-client"><div><h5>Shapers</h5><small>Meta, Egypt</small></div><ul><li>Orders rose from 80 to 300 a month</li><li>60k EGP spend, profitable at three times the competitors’ price</li><li>3,410 conversations at 11.74 EGP each</li></ul></div>
+              <div class="ind-client"><div><h5>Heshma</h5><small>Instagram plan, Egypt</small></div><ul><li>One-month plan on 30,000 EGP with stop and scale rules</li></ul></div>
             </div>
             <div>
               <h4>How I run it</h4>
@@ -698,7 +704,7 @@
         </div>
       </article>
       <article class="ind" data-i="fnb" hidden>
-        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/02-toile-patisserie-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/11-hekaya-el-shawaya-logo.webp" width="225" height="225" alt="" loading="lazy" /><img class="logo-gold" src="assets/28-el-sheikh-logo.webp" width="360" height="359" alt="" loading="lazy" /><img class="logo-gold" src="assets/08-amazon-caf-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/27-ben-moury-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/29-sea-in-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/30-al-harafish-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/40-uncle-khalil-s-logo.webp" width="280" height="280" alt="" loading="lazy" /></div>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/02-toile-patisserie-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/11-hekaya-el-shawaya-logo.webp" width="225" height="225" alt="" loading="lazy" /><img class="logo-gold" src="assets/28-el-sheikh-logo.webp" width="360" height="359" alt="" loading="lazy" /><img class="logo-gold" src="assets/27-ben-moury-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/08-amazon-caf-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/30-al-harafish-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/29-sea-in-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/40-uncle-khalil-s-logo.webp" width="280" height="280" alt="" loading="lazy" /></div>
         <div class="ind-body">
           <h3>Food &amp; sweets</h3>
           <p class="ind-lead">Restaurants and patisseries that sell with the eye first. TikTok and Meta carry the product, and each campaign asks for one action: a sign-up, a message or a visit.</p>
@@ -714,7 +720,10 @@
               <div class="ind-client"><div><h5>Étoile</h5><small>TikTok, Saudi Arabia</small></div><ul><li>7M+ views and 227k likes</li><li>Engagement up 150%</li><li>20k new followers</li></ul></div>
               <div class="ind-client"><div><h5>Hekaya El Shawaya</h5><small>Restaurant, Saudi Arabia</small></div><ul><li>10M paid impressions</li><li>13,911 sign-ups at 4.72 SAR each</li></ul></div>
               <div class="ind-client"><div><h5>El Sheikh</h5><small>Meta, restaurant</small></div><ul><li>584 conversations from six ads</li><li>$0.18 per conversation</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> Amazon Café · Ben Moury · Sea In · Al Harafish · Uncle Khalil's</p>
+              <div class="ind-client"><div><h5>Ben Moury</h5><small>Meta, burger restaurant</small></div><ul><li>422 conversations</li><li>From 7.67 EGP each, across four ads</li></ul></div>
+              <div class="ind-client"><div><h5>Amazon Café</h5><small>Meta, café and restaurant</small></div><ul><li>863,199 impressions</li><li>634,884 people reached on 4,347 EGP</li></ul></div>
+              <div class="ind-client"><div><h5>Al Harafish</h5><small>Meta, Saudi Arabia</small></div><ul><li>80,914 engagements</li><li>0.01 SAR each, 160,982 impressions</li></ul></div>
+              <p class="ind-more"><b>Also worked with</b> Sea In · Uncle Khalil's</p>
             </div>
             <div>
               <h4>How I run it</h4>
@@ -724,7 +733,7 @@
         </div>
       </article>
       <article class="ind" data-i="realestate" hidden>
-        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/18-el-doha-urban-development-logo.webp" width="400" height="415" alt="" loading="lazy" /><img class="logo-gold" src="assets/26-aain-valuation-logo.webp" width="292" height="274" alt="" loading="lazy" /><img class="logo-gold" src="assets/05-delta-development-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/23-g-stone-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/24-the-property-stats-logo.webp" width="360" height="358" alt="" loading="lazy" /></div>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/18-el-doha-urban-development-logo.webp" width="400" height="415" alt="" loading="lazy" /><img class="logo-gold" src="assets/26-aain-valuation-logo.webp" width="292" height="274" alt="" loading="lazy" /><img class="logo-gold" src="assets/05-delta-development-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/34-maqam-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/23-g-stone-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/24-the-property-stats-logo.webp" width="360" height="358" alt="" loading="lazy" /></div>
         <div class="ind-body">
           <h3>Property</h3>
           <p class="ind-lead">Developers and a valuation firm in Egypt and Saudi Arabia. Buyers take time, so the campaigns are judged on qualified leads and how fast the sales team calls them back.</p>
@@ -737,10 +746,13 @@
           <div class="ind-cols">
             <div>
               <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>El Doha Development</h5><small>Pre-construction units, Egypt</small></div><ul><li>27 EGP per qualified lead</li><li>1,000 followers in one week</li></ul></div>
+              <div class="ind-client"><div><h5>El Doha Development</h5><small>Pre-construction units, Egypt</small></div><ul><li>27 EGP per qualified lead</li><li>1,000 followers in one week</li><li>328,636 impressions on 5,665 EGP</li></ul></div>
               <div class="ind-client"><div><h5>Aain Valuation</h5><small>Google Ads, Saudi Arabia</small></div><ul><li>39,806 clicks and engagements at 1.95 SAR on average</li><li>125 conversions in November 2025 on 7,758 SAR</li></ul></div>
               <div class="ind-client"><div><h5>New property launches</h5><small>Meta lead forms, Egypt</small></div><ul><li>223 leads at 72.53 EGP each on average</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> Delta Development · G.Stone · The Property Stats</p>
+              <div class="ind-client"><div><h5>Delta Development</h5><small>Meta, Egypt</small></div><ul><li>85 leads at 50.63 EGP</li><li>One reach ad got to 319,857 people</li></ul></div>
+              <div class="ind-client"><div><h5>Maqam</h5><small>Meta, Egypt</small></div><ul><li>21 leads at 37.06 EGP</li><li>146,247 impressions from six ad sets</li></ul></div>
+              <div class="ind-client"><div><h5>G.Stone</h5><small>Meta, New Capital</small></div><ul><li>215,228 impressions</li><li>From 0.02 EGP per engagement</li></ul></div>
+              <p class="ind-more"><b>Also worked with</b> The Property Stats</p>
             </div>
             <div>
               <h4>How I run it</h4>
@@ -763,10 +775,12 @@
           <div class="ind-cols">
             <div>
               <h4>Clients and results</h4>
-              <div class="ind-client"><div><h5>Dr. Samar Samir</h5><small>Physical therapy and nutrition, Cairo</small></div><ul><li>Low-cost call leads and a full rebrand</li><li>Second branch opened in Cairo</li></ul></div>
+              <div class="ind-client"><div><h5>Dr. Samar Samir</h5><small>Physical therapy and nutrition, Cairo</small></div><ul><li>Low-cost call leads and a full rebrand</li><li>Second branch opened in Cairo</li><li>550,383 impressions on 3,667 EGP</li></ul></div>
               <div class="ind-client"><div><h5>Straumann</h5><small>Meta, dental implants, Saudi Arabia</small></div><ul><li>11.7M impressions from 53 ads on 42,970 SAR</li><li>8,204 profile visits in ten days</li></ul></div>
               <div class="ind-client"><div><h5>Dr. Amr Elders</h5><small>Meta, orthopedic clinic</small></div><ul><li>883,149 impressions, from 0.01 EGP per engagement</li></ul></div>
-              <p class="ind-more"><b>Also worked with</b> Dental Town · Paws Up · Marwa Sadek Pharmacy</p>
+              <div class="ind-client"><div><h5>Dental Town</h5><small>Meta, dental clinic</small></div><ul><li>11.09 EGP per conversation</li><li>126 conversations from one ad</li></ul></div>
+              <div class="ind-client"><div><h5>Paws Up</h5><small>Meta, veterinary clinic</small></div><ul><li>267 conversations</li><li>From 13.92 EGP each</li></ul></div>
+              <p class="ind-more"><b>Also worked with</b> Marwa Sadek Pharmacy</p>
             </div>
             <div>
               <h4>How I run it</h4>
@@ -798,6 +812,33 @@
           </div>
         </div>
       </article>
+      <article class="ind" data-i="retail" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/22-brava-power-logo.webp" width="360" height="356" alt="" loading="lazy" /><img class="logo-gold" src="assets/03-honda-power-products-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/13-hajjo-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/12-abc-egypt-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/38-pro-fit-logo.webp" width="360" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>Retail</h3>
+          <p class="ind-lead">Power equipment, menswear and home products in Egypt. The buyer compares prices, so the ads open a conversation or collect a lead, and the best creative gets the budget.</p>
+          <div class="metrics">
+            <div class="metric"><b>6 EGP</b><span>Per conversation, BRAVA Power</span></div>
+            <div class="metric"><b>0.47 EGP</b><span>Per follower, Honda Power Products</span></div>
+            <div class="metric"><b>158</b><span>Leads, ABC Egypt</span></div>
+            <div class="metric"><b>257</b><span>Conversations from one ad, Hajjo</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>Clients and results</h4>
+              <div class="ind-client"><div><h5>BRAVA Power</h5><small>Meta, power products</small></div><ul><li>278 conversations at 6 EGP</li><li>158,687 impressions from seven ads</li></ul></div>
+              <div class="ind-client"><div><h5>Honda Power Products</h5><small>Meta, power equipment</small></div><ul><li>4,156 followers or likes at 0.47 EGP</li><li>216,911 impressions on 4,304 EGP</li></ul></div>
+              <div class="ind-client"><div><h5>Hajjo</h5><small>Meta, menswear</small></div><ul><li>15.10 EGP per conversation</li><li>257 conversations from the best ad</li></ul></div>
+              <div class="ind-client"><div><h5>ABC Egypt</h5><small>Meta, Egypt</small></div><ul><li>158 leads, from $1.21</li><li>1,016,631 impressions</li></ul></div>
+              <p class="ind-more"><b>Also worked with</b> Pro Fit</p>
+            </div>
+            <div>
+              <h4>How I run it</h4>
+              <ol><li>Several creatives run at once, and the cheapest result wins the budget.</li><li>Engagement ads build the audience; message ads bring the enquiries.</li><li>Cost per conversation decides what continues.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
       <article class="ind" data-i="travel" hidden>
         <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="assets/35-le-mariage-orabi-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/33-amexco-paradise-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="assets/01-camino-logo.webp" width="480" height="480" alt="" loading="lazy" /><img class="logo-gold" src="assets/36-next-travel-logo.webp" width="360" height="255" alt="" loading="lazy" /><img class="logo-gold" src="assets/37-bravo-travel-logo.webp" width="359" height="360" alt="" loading="lazy" /></div>
         <div class="ind-body">
@@ -814,6 +855,7 @@
               <h4>Clients and results</h4>
               <div class="ind-client"><div><h5>Le Mariage Orabi</h5><small>Meta, Egypt</small></div><ul><li>4,343 conversations from the top ad</li><li>3.52 EGP per conversation</li></ul></div>
               <div class="ind-client"><div><h5>DJ Sam</h5><small>Meta, weddings and events, Egypt</small></div><ul><li>16 campaigns, 1.25M impressions</li><li>69% of new contacts came from ads</li></ul></div>
+              <div class="ind-client"><div><h5>Accordionella</h5><small>Meta, live music, Egypt</small></div><ul><li>365 conversations in August 2026 at 81 EGP each</li></ul></div>
               <div class="ind-client"><div><h5>Amexco Paradise</h5><small>Meta, Ain Sokhna</small></div><ul><li>Best ad: 382 conversations at 25.53 EGP</li></ul></div>
               <div class="ind-client"><div><h5>Camino</h5><small>TikTok and Instagram plan, Saudi Arabia</small></div><ul><li>Four ad groups over 15 days on 4,000 SAR</li></ul></div>
               <p class="ind-more"><b>Also worked with</b> Next Travel · Bravo Travel</p>
@@ -972,20 +1014,34 @@
 
       <h3 class="proof-head">Straight from the ad accounts</h3>
       <p class="proof-sub">Result tables from the ad platforms. Tap one to read it. Account names and IDs are cropped out.</p>
-      <div class="proofs">
+      <div class="proofs short">
         <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: Hekaya El Shawaya"><img src="assets/proof-hekaya.webp?v=2" width="590" height="631" alt="Ads manager results: Hekaya El Shawaya" loading="lazy" /></button><figcaption><small>Restaurant, Saudi Arabia</small><b>Hekaya El Shawaya</b><strong>10M paid impressions</strong><span>13,911 sign-ups at 4.72 SAR each</span></figcaption></figure>
         <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: Aain Valuation"><img src="assets/proof-aain.webp?v=2" width="740" height="574" alt="Ads manager results: Aain Valuation" loading="lazy" /></button><figcaption><small>Google Ads, Saudi Arabia</small><b>Aain Valuation</b><strong>39,806 clicks and engagements</strong><span>1.95 SAR average cost on 77,662 SAR spend</span></figcaption></figure>
         <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Straumann"><img src="assets/proof-straumann.webp?v=2" width="654" height="630" alt="Ads manager results: Straumann" loading="lazy" /></button><figcaption><small>Meta, Saudi Arabia</small><b>Straumann</b><strong>11.7M impressions</strong><span>53 ads on 42,970 SAR spend</span></figcaption></figure>
-        <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: Étoile"><img src="assets/proof-etoile.webp?v=2" width="932" height="294" alt="Ads manager results: Étoile" loading="lazy" /></button><figcaption><small>TikTok Ads, Saudi Arabia</small><b>Étoile</b><strong>7.3M impressions</strong><span>March to July 2024</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: Étoile"><img src="assets/proof-etoile.webp?v=3" width="1361" height="429" alt="Ads manager results: Étoile" loading="lazy" /></button><figcaption><small>TikTok Ads, Saudi Arabia</small><b>Étoile</b><strong>7.3M impressions</strong><span>March to July 2024</span></figcaption></figure>
         <figure class="proof" data-i="ecom"><button type="button" aria-label="Enlarge screenshot: Kleen Gaming"><img src="assets/proof-kleen.webp?v=2" width="923" height="562" alt="Ads manager results: Kleen Gaming" loading="lazy" /></button><figcaption><small>TikTok Ads, Saudi Arabia</small><b>Kleen Gaming</b><strong>0.05 SAR per click</strong><span>3.6M impressions on 20,601 SAR spend</span></figcaption></figure>
         <figure class="proof" data-i="ecom"><button type="button" aria-label="Enlarge screenshot: Shapers"><img src="assets/proof-shapers.webp?v=2" width="586" height="474" alt="Ads manager results: Shapers" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Shapers</b><strong>3,410 conversations</strong><span>11.74 EGP per conversation</span></figcaption></figure>
-        <figure class="proof" data-i="travel"><button type="button" aria-label="Enlarge screenshot: Le Mariage Orabi"><img src="assets/proof-orabi.webp?v=2" width="486" height="438" alt="Ads manager results: Le Mariage Orabi" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Le Mariage Orabi</b><strong>3.52 EGP per conversation</strong><span>4,343 conversations from the top ad</span></figcaption></figure>
-        <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: New property launches"><img src="assets/proof-property-leads.webp?v=2" width="565" height="373" alt="Ads manager results: New property launches" loading="lazy" /></button><figcaption><small>Meta lead forms, Egypt</small><b>New property launches</b><strong>223 leads</strong><span>72.53 EGP per lead on average</span></figcaption></figure>
+        <figure class="proof" data-i="travel"><button type="button" aria-label="Enlarge screenshot: Le Mariage Orabi"><img src="assets/proof-orabi.webp?v=3" width="729" height="657" alt="Ads manager results: Le Mariage Orabi" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Le Mariage Orabi</b><strong>3.52 EGP per conversation</strong><span>4,343 conversations from the top ad</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: New property launches"><img src="assets/proof-property-leads.webp?v=3" width="802" height="530" alt="Ads manager results: New property launches" loading="lazy" /></button><figcaption><small>Meta lead forms, Egypt</small><b>New property launches</b><strong>223 leads</strong><span>72.53 EGP per lead on average</span></figcaption></figure>
         <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: El Sheikh"><img src="assets/proof-sheikh.webp?v=2" width="610" height="400" alt="Ads manager results: El Sheikh" loading="lazy" /></button><figcaption><small>Meta, restaurant</small><b>El Sheikh</b><strong>$0.18 per conversation</strong><span>584 conversations from six ads</span></figcaption></figure>
         <figure class="proof" data-i="travel"><button type="button" aria-label="Enlarge screenshot: Amexco Paradise"><img src="assets/proof-amexco.webp?v=2" width="528" height="464" alt="Ads manager results: Amexco Paradise" loading="lazy" /></button><figcaption><small>Meta, Ain Sokhna</small><b>Amexco Paradise</b><strong>882,347 impressions</strong><span>Best ad: 382 conversations at 25.53 EGP</span></figcaption></figure>
-        <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Dr. Amr Elders"><img src="assets/proof-amr-elders.webp?v=2" width="543" height="469" alt="Ads manager results: Dr. Amr Elders" loading="lazy" /></button><figcaption><small>Meta, orthopedic clinic</small><b>Dr. Amr Elders</b><strong>883,149 impressions</strong><span>From 0.01 EGP per engagement</span></figcaption></figure>
-        <figure class="proof" data-i="power"><button type="button" aria-label="Enlarge screenshot: Honda Power Products"><img src="assets/proof-honda.webp?v=2" width="647" height="318" alt="Ads manager results: Honda Power Products" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Honda Power Products</b><strong>0.47 EGP per follower</strong><span>4,156 followers or likes from one ad</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Dr. Amr Elders"><img src="assets/proof-amr-elders.webp?v=3" width="673" height="582" alt="Ads manager results: Dr. Amr Elders" loading="lazy" /></button><figcaption><small>Meta, orthopedic clinic</small><b>Dr. Amr Elders</b><strong>883,149 impressions</strong><span>From 0.01 EGP per engagement</span></figcaption></figure>
+        <figure class="proof" data-i="retail"><button type="button" aria-label="Enlarge screenshot: Honda Power Products"><img src="assets/proof-honda.webp?v=3" width="906" height="445" alt="Ads manager results: Honda Power Products" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Honda Power Products</b><strong>0.47 EGP per follower</strong><span>4,156 followers or likes from one ad</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: El Doha Development"><img src="assets/proof-eldoha.webp" width="936" height="300" alt="Ads manager results: El Doha Development" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>El Doha Development</b><strong>27.51 EGP per lead</strong><span>328,636 impressions from six ads</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: Delta Development"><img src="assets/proof-delta.webp" width="1017" height="603" alt="Ads manager results: Delta Development" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Delta Development</b><strong>85 leads at 50.63 EGP</strong><span>One reach ad got to 319,857 people</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: Maqam"><img src="assets/proof-maqam.webp" width="1492" height="465" alt="Ads manager results: Maqam" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>Maqam</b><strong>21 leads at 37.06 EGP</strong><span>146,247 impressions from six ad sets</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="Enlarge screenshot: G.Stone"><img src="assets/proof-gstone.webp" width="1018" height="482" alt="Ads manager results: G.Stone" loading="lazy" /></button><figcaption><small>Meta, New Capital</small><b>G.Stone</b><strong>215,228 impressions</strong><span>From 0.02 EGP per engagement</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Dr. Samar Samir"><img src="assets/proof-samar.webp" width="1086" height="418" alt="Ads manager results: Dr. Samar Samir" loading="lazy" /></button><figcaption><small>Meta, physical therapy</small><b>Dr. Samar Samir</b><strong>550,383 impressions</strong><span>55 conversations at 11.53 EGP each</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Dental Town"><img src="assets/proof-dental-town.webp" width="1500" height="308" alt="Ads manager results: Dental Town" loading="lazy" /></button><figcaption><small>Meta, dental clinic</small><b>Dental Town</b><strong>11.09 EGP per conversation</strong><span>126 conversations from one ad</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="Enlarge screenshot: Paws Up"><img src="assets/proof-pawsup.webp" width="1500" height="475" alt="Ads manager results: Paws Up" loading="lazy" /></button><figcaption><small>Meta, veterinary clinic</small><b>Paws Up</b><strong>267 conversations</strong><span>From 13.92 EGP each</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: Ben Moury"><img src="assets/proof-benmoury.webp" width="1500" height="494" alt="Ads manager results: Ben Moury" loading="lazy" /></button><figcaption><small>Meta, burger restaurant</small><b>Ben Moury</b><strong>422 conversations</strong><span>From 7.67 EGP each, across four ads</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: Amazon Café"><img src="assets/proof-amazon.webp" width="1444" height="641" alt="Ads manager results: Amazon Café" loading="lazy" /></button><figcaption><small>Meta, café and restaurant</small><b>Amazon Café</b><strong>863,199 impressions</strong><span>634,884 people reached on 4,347 EGP</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="Enlarge screenshot: Al Harafish"><img src="assets/proof-alharafish.webp" width="1500" height="415" alt="Ads manager results: Al Harafish" loading="lazy" /></button><figcaption><small>Meta, Saudi Arabia</small><b>Al Harafish</b><strong>80,914 engagements</strong><span>0.01 SAR each, 160,982 impressions</span></figcaption></figure>
+        <figure class="proof" data-i="retail"><button type="button" aria-label="Enlarge screenshot: BRAVA Power"><img src="assets/proof-brava.webp" width="1442" height="544" alt="Ads manager results: BRAVA Power" loading="lazy" /></button><figcaption><small>Meta, power products</small><b>BRAVA Power</b><strong>278 conversations at 6 EGP</strong><span>158,687 impressions from seven ads</span></figcaption></figure>
+        <figure class="proof" data-i="retail"><button type="button" aria-label="Enlarge screenshot: Hajjo"><img src="assets/proof-hajjo.webp" width="1443" height="413" alt="Ads manager results: Hajjo" loading="lazy" /></button><figcaption><small>Meta, menswear</small><b>Hajjo</b><strong>15.10 EGP per conversation</strong><span>257 conversations from the best ad</span></figcaption></figure>
+        <figure class="proof" data-i="retail"><button type="button" aria-label="Enlarge screenshot: ABC Egypt"><img src="assets/proof-abc.webp" width="1500" height="486" alt="Ads manager results: ABC Egypt" loading="lazy" /></button><figcaption><small>Meta, Egypt</small><b>ABC Egypt</b><strong>158 leads, from $1.21</strong><span>1,016,631 impressions</span></figcaption></figure>
       </div>
+      <button type="button" class="btn btn-ghost proofs-more" id="moreProofs">Show all 25 screenshots</button>
       <dialog class="lb" id="lb"><img alt="" /><div class="lb-nav"><button type="button" class="btn btn-ghost" id="lbPrev">Previous</button><button type="button" class="btn btn-ghost" id="lbNext">Next</button><button type="button" class="btn btn-ghost" id="lbClose">Close</button></div></dialog>
     </section>
 
@@ -1072,6 +1128,36 @@
             <p class="plan-type">Performance report and next plan</p>
             <p>Sixteen campaigns reviewed, then three budget scenarios for the next phase.</p>
             <dl><div><dt>Conversations</dt><dd>1,997+</dd></div><div><dt>Lowest cost per conversation</dt><dd>31.88 EGP</dd></div><div><dt>Of new contacts came from ads</dt><dd>69%</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="travel">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-accordionella-1.webp" aria-label="Enlarge page 1: Accordionella"><img src="assets/plan-accordionella-1-s.webp" width="560" height="315" alt="Accordionella, page 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-accordionella-2.webp" aria-label="Enlarge page 2: Accordionella"><img src="assets/plan-accordionella-2-s.webp" width="560" height="315" alt="Accordionella, page 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-accordionella-3.webp" aria-label="Enlarge page 3: Accordionella"><img src="assets/plan-accordionella-3-s.webp" width="560" height="315" alt="Accordionella, page 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-accordionella-4.webp" aria-label="Enlarge page 4: Accordionella"><img src="assets/plan-accordionella-4-s.webp" width="560" height="315" alt="Accordionella, page 4" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>Live music act, Egypt</small>
+            <h3>Accordionella</h3>
+            <p class="plan-type">Performance report</p>
+            <p>August against September 2026: what changed, why the cost rose, and the plan to bring it back.</p>
+            <dl><div><dt>Conversations in August</dt><dd>365</dd></div><div><dt>Per conversation in August</dt><dd>81 EGP</dd></div><div><dt>Causes measured</dt><dd>3</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="ecom">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-heshma-1.webp" aria-label="Enlarge page 1: Heshma"><img src="assets/plan-heshma-1-s.webp" width="560" height="315" alt="Heshma, page 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-heshma-2.webp" aria-label="Enlarge page 2: Heshma"><img src="assets/plan-heshma-2-s.webp" width="560" height="315" alt="Heshma, page 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-heshma-3.webp" aria-label="Enlarge page 3: Heshma"><img src="assets/plan-heshma-3-s.webp" width="560" height="315" alt="Heshma, page 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-heshma-4.webp" aria-label="Enlarge page 4: Heshma"><img src="assets/plan-heshma-4-s.webp" width="560" height="315" alt="Heshma, page 4" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>Modest fashion store, Egypt</small>
+            <h3>Heshma</h3>
+            <p class="plan-type">Media plan</p>
+            <p>A one-month Instagram plan with expected ranges for every stage and written rules for when to stop or scale an ad.</p>
+            <dl><div><dt>Planned monthly budget</dt><dd>30,000 EGP</dd></div><div><dt>Messages expected</dt><dd>482–1,050</dd></div><div><dt>Ad pieces</dt><dd>14</dd></div></dl>
           </div>
         </article>
         <article class="plan" data-i="travel">
@@ -1315,6 +1401,8 @@
 
   /* industry filter */
   var chips = document.querySelectorAll('.fbar button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof'), pl = document.querySelectorAll('.plan');
+  var pfAll = false, pfWrap = document.querySelector('.proofs'), pfMore = document.getElementById('moreProofs');
+  pfMore.addEventListener('click', function(){ pfAll = true; pfWrap.classList.remove('short'); pfMore.hidden = true; });
   chips.forEach(function(b){ b.addEventListener('click', function(){
     var f = b.dataset.f, n = 0, n2, casesEl = document.querySelector('.cases');
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
@@ -1324,6 +1412,7 @@
     n2 = 0; pl.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; if (!c.hidden) n2++; });
     document.getElementById('plans').hidden = !n2;
     document.querySelector('.plans').classList.toggle('one', n2 < 2);
+    pfWrap.classList.toggle('short', f === 'all' && !pfAll); pfMore.hidden = f !== 'all' || pfAll;
     casesEl.hidden = !n; casesEl.classList.toggle('one', n < 3);
     document.getElementById('work').scrollIntoView();
   }); });

@@ -293,13 +293,17 @@
   .brief :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
   .cases.one .case{grid-column:1/-1}
   .proof[hidden]{display:none}
+  .proofs.short .proof:nth-child(n+10){display:none}
+  .proofs-more{margin-top:18px; font-family:inherit; cursor:pointer; background:var(--surface)}
+  .proofs-more[hidden]{display:none}
   .proof-head{margin:44px 0 0; font-size:21px; font-weight:800}
   .proof-sub{margin:4px 0 18px; color:var(--muted); font-size:15px}
   .proofs{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .proof{margin:0; border:1px solid var(--line-soft); border-radius:16px; overflow:hidden; background:var(--surface)}
   .proof button{display:block; width:100%; padding:0; border:0; background:#fff; cursor:zoom-in}
   .proof img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:50% 100%}
-  .proof img[src*="etoile"]{object-position:0 100%}
+  .proof img[src*="etoile"],.proof img[src*="alharafish"]{object-position:0 100%}
+  .proof img[width="1500"]:not([src*="alharafish"]),.proof img[src*="eldoha"],.proof img[src*="samar"],.proof img[src*="gstone"],.proof img[src*="brava"],.proof img[src*="hajjo"],.proof img[src*="amazon"],.proof img[src*="maqam"]{object-position:100% 100%}
   .proof button:focus-visible{outline:2px solid var(--gold2); outline-offset:-2px}
   .proof figcaption{padding:14px 16px 16px}
   .proof figcaption>*{display:block}
@@ -637,6 +641,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
       <button type="button" data-f="realestate" aria-pressed="false">العقارات</button>
       <button type="button" data-f="clinic" aria-pressed="false">العيادات</button>
       <button type="button" data-f="edu" aria-pressed="false">التعليم</button>
+      <button type="button" data-f="retail" aria-pressed="false">التجزئة</button>
       <button type="button" data-f="travel" aria-pressed="false">السفر والمناسبات</button>
     </div>
   </div>
@@ -717,6 +722,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
               <h4>العملاء والنتائج</h4>
               <div class="ind-client"><div><h5>Kleen Gaming</h5><small>تيك توك، السعودية</small></div><ul><li>إنفاق 20,600 ريال حقق 103,300 ريال في شهرين</li><li>عائد 5.8x في نوفمبر 2025 من 50 طلبًا</li><li>3.6 مليون ظهور بتكلفة 0.05 ريال للنقرة</li></ul></div>
               <div class="ind-client"><div><h5>Shapers</h5><small>ميتا، مصر</small></div><ul><li>ارتفعت الطلبات من 80 إلى 300 شهريًا</li><li>إنفاق 60 ألف جنيه، مع ربحية بسعر ثلاثة أضعاف المنافسين</li><li>3,410 محادثات بتكلفة 11.74 جنيهًا للمحادثة</li></ul></div>
+              <div class="ind-client"><div><h5>حشمة</h5><small>خطة إنستجرام، مصر</small></div><ul><li>خطة شهر بميزانية 30,000 جنيه مع قواعد للإيقاف والتوسيع</li></ul></div>
             </div>
             <div>
               <h4>كيف أديرها</h4>
@@ -726,7 +732,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         </div>
       </article>
       <article class="ind" data-i="fnb" hidden>
-        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/02-toile-patisserie-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/11-hekaya-el-shawaya-logo.webp" width="225" height="225" alt="" loading="lazy" /><img class="logo-gold" src="/assets/28-el-sheikh-logo.webp" width="360" height="359" alt="" loading="lazy" /><img class="logo-gold" src="/assets/08-amazon-caf-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/27-ben-moury-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/29-sea-in-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/30-al-harafish-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/40-uncle-khalil-s-logo.webp" width="280" height="280" alt="" loading="lazy" /></div>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/02-toile-patisserie-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/11-hekaya-el-shawaya-logo.webp" width="225" height="225" alt="" loading="lazy" /><img class="logo-gold" src="/assets/28-el-sheikh-logo.webp" width="360" height="359" alt="" loading="lazy" /><img class="logo-gold" src="/assets/27-ben-moury-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/08-amazon-caf-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/30-al-harafish-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/29-sea-in-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/40-uncle-khalil-s-logo.webp" width="280" height="280" alt="" loading="lazy" /></div>
         <div class="ind-body">
           <h3>الأغذية والحلويات</h3>
           <p class="ind-lead">مطاعم ومحلات حلويات تبيع بالصورة أولًا. تيك توك وميتا يعرضان المنتج، وكل حملة تطلب خطوة واحدة: تسجيلًا أو رسالة أو زيارة.</p>
@@ -742,7 +748,10 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
               <div class="ind-client"><div><h5>Étoile</h5><small>تيك توك، السعودية</small></div><ul><li>أكثر من 7 ملايين مشاهدة و227 ألف إعجاب</li><li>زيادة التفاعل 150%</li><li>20 ألف متابع جديد</li></ul></div>
               <div class="ind-client"><div><h5>حكاية الشواية</h5><small>مطعم، السعودية</small></div><ul><li>10 ملايين ظهور مدفوع</li><li>13,911 تسجيلًا بتكلفة 4.72 ريال للتسجيل</li></ul></div>
               <div class="ind-client"><div><h5>الشيخ</h5><small>ميتا، مطعم</small></div><ul><li>584 محادثة من ستة إعلانات</li><li>0.18 دولار للمحادثة</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> Amazon Café · Ben Moury · Sea In · Al Harafish · Uncle Khalil's</p>
+              <div class="ind-client"><div><h5>Ben Moury</h5><small>ميتا، مطعم برجر</small></div><ul><li>422 محادثة</li><li>ابتداءً من 7.67 جنيهات، من أربعة إعلانات</li></ul></div>
+              <div class="ind-client"><div><h5>Amazon Café</h5><small>ميتا، مقهى ومطعم</small></div><ul><li>863,199 ظهورًا</li><li>الوصول إلى 634,884 شخصًا بإنفاق 4,347 جنيهًا</li></ul></div>
+              <div class="ind-client"><div><h5>Al Harafish</h5><small>ميتا، السعودية</small></div><ul><li>80,914 تفاعلًا</li><li>0.01 ريال للتفاعل، و160,982 ظهورًا</li></ul></div>
+              <p class="ind-more"><b>عملت أيضًا مع</b> Sea In · Uncle Khalil's</p>
             </div>
             <div>
               <h4>كيف أديرها</h4>
@@ -752,7 +761,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
         </div>
       </article>
       <article class="ind" data-i="realestate" hidden>
-        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/18-el-doha-urban-development-logo.webp" width="400" height="415" alt="" loading="lazy" /><img class="logo-gold" src="/assets/26-aain-valuation-logo.webp" width="292" height="274" alt="" loading="lazy" /><img class="logo-gold" src="/assets/05-delta-development-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/23-g-stone-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/24-the-property-stats-logo.webp" width="360" height="358" alt="" loading="lazy" /></div>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/18-el-doha-urban-development-logo.webp" width="400" height="415" alt="" loading="lazy" /><img class="logo-gold" src="/assets/26-aain-valuation-logo.webp" width="292" height="274" alt="" loading="lazy" /><img class="logo-gold" src="/assets/05-delta-development-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/34-maqam-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/23-g-stone-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/24-the-property-stats-logo.webp" width="360" height="358" alt="" loading="lazy" /></div>
         <div class="ind-body">
           <h3>العقارات</h3>
           <p class="ind-lead">مطورون عقاريون وشركة تقييم في مصر والسعودية. قرار الشراء يأخذ وقتًا، لذلك تُقاس الحملات بالعملاء المؤهلين وسرعة تواصل فريق المبيعات معهم.</p>
@@ -765,10 +774,13 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           <div class="ind-cols">
             <div>
               <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>El Doha Development</h5><small>وحدات تحت الإنشاء، مصر</small></div><ul><li>27 جنيهًا للعميل المؤهل</li><li>1,000 متابع في أسبوع</li></ul></div>
+              <div class="ind-client"><div><h5>El Doha Development</h5><small>وحدات تحت الإنشاء، مصر</small></div><ul><li>27 جنيهًا للعميل المؤهل</li><li>1,000 متابع في أسبوع</li><li>328,636 ظهورًا بإنفاق 5,665 جنيهًا</li></ul></div>
               <div class="ind-client"><div><h5>Aain Valuation</h5><small>إعلانات جوجل، السعودية</small></div><ul><li>39,806 نقرة وتفاعلًا بمتوسط 1.95 ريال</li><li>125 تحويلًا في نوفمبر 2025 بإنفاق 7,758 ريالًا</li></ul></div>
               <div class="ind-client"><div><h5>إطلاقات عقارية جديدة</h5><small>نماذج العملاء على ميتا، مصر</small></div><ul><li>223 عميلًا محتملًا بمتوسط 72.53 جنيهًا</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> Delta Development · G.Stone · The Property Stats</p>
+              <div class="ind-client"><div><h5>Delta Development</h5><small>ميتا، مصر</small></div><ul><li>85 عميلًا محتملًا بتكلفة 50.63 جنيهًا</li><li>إعلان واحد وصل إلى 319,857 شخصًا</li></ul></div>
+              <div class="ind-client"><div><h5>Maqam</h5><small>ميتا، مصر</small></div><ul><li>21 عميلًا محتملًا بتكلفة 37.06 جنيهًا</li><li>146,247 ظهورًا من ست مجموعات إعلانية</li></ul></div>
+              <div class="ind-client"><div><h5>G.Stone</h5><small>ميتا، العاصمة الإدارية</small></div><ul><li>215,228 ظهورًا</li><li>ابتداءً من 0.02 جنيه للتفاعل</li></ul></div>
+              <p class="ind-more"><b>عملت أيضًا مع</b> The Property Stats</p>
             </div>
             <div>
               <h4>كيف أديرها</h4>
@@ -791,10 +803,12 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           <div class="ind-cols">
             <div>
               <h4>العملاء والنتائج</h4>
-              <div class="ind-client"><div><h5>Dr. Samar Samir</h5><small>علاج طبيعي وتغذية، القاهرة</small></div><ul><li>مكالمات منخفضة التكلفة وهوية جديدة كاملة</li><li>افتتاح فرع ثانٍ في القاهرة</li></ul></div>
+              <div class="ind-client"><div><h5>Dr. Samar Samir</h5><small>علاج طبيعي وتغذية، القاهرة</small></div><ul><li>مكالمات منخفضة التكلفة وهوية جديدة كاملة</li><li>افتتاح فرع ثانٍ في القاهرة</li><li>550,383 ظهورًا بإنفاق 3,667 جنيهًا</li></ul></div>
               <div class="ind-client"><div><h5>Straumann</h5><small>ميتا، زراعة أسنان، السعودية</small></div><ul><li>11.7 مليون ظهور من 53 إعلانًا بإنفاق 42,970 ريالًا</li><li>8,204 زيارات للحساب في عشرة أيام</li></ul></div>
               <div class="ind-client"><div><h5>د. عمرو الدرس</h5><small>ميتا، عيادة عظام</small></div><ul><li>883,149 ظهورًا، ابتداءً من 0.01 جنيه للتفاعل</li></ul></div>
-              <p class="ind-more"><b>عملت أيضًا مع</b> Dental Town · Paws Up · Marwa Sadek Pharmacy</p>
+              <div class="ind-client"><div><h5>Dental Town</h5><small>ميتا، عيادة أسنان</small></div><ul><li>11.09 جنيهًا للمحادثة</li><li>126 محادثة من إعلان واحد</li></ul></div>
+              <div class="ind-client"><div><h5>Paws Up</h5><small>ميتا، عيادة بيطرية</small></div><ul><li>267 محادثة</li><li>ابتداءً من 13.92 جنيهًا للمحادثة</li></ul></div>
+              <p class="ind-more"><b>عملت أيضًا مع</b> Marwa Sadek Pharmacy</p>
             </div>
             <div>
               <h4>كيف أديرها</h4>
@@ -826,6 +840,33 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
           </div>
         </div>
       </article>
+      <article class="ind" data-i="retail" hidden>
+        <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/22-brava-power-logo.webp" width="360" height="356" alt="" loading="lazy" /><img class="logo-gold" src="/assets/03-honda-power-products-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/13-hajjo-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/12-abc-egypt-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/38-pro-fit-logo.webp" width="360" height="360" alt="" loading="lazy" /></div>
+        <div class="ind-body">
+          <h3>التجزئة</h3>
+          <p class="ind-lead">معدات طاقة وملابس رجالية ومنتجات منزلية في مصر. يقارن المشتري بين الأسعار، لذلك تفتح الإعلانات محادثة أو تجمع بيانات العميل، وتذهب الميزانية إلى أفضل إعلان.</p>
+          <div class="metrics">
+            <div class="metric"><b>6 جنيهات</b><span>للمحادثة، BRAVA Power</span></div>
+            <div class="metric"><b>0.47 جنيه</b><span>للمتابع، Honda Power Products</span></div>
+            <div class="metric"><b>158</b><span>عميلًا محتملًا، ABC Egypt</span></div>
+            <div class="metric"><b>257</b><span>محادثة من إعلان واحد، Hajjo</span></div>
+          </div>
+          <div class="ind-cols">
+            <div>
+              <h4>العملاء والنتائج</h4>
+              <div class="ind-client"><div><h5>BRAVA Power</h5><small>ميتا، منتجات طاقة</small></div><ul><li>278 محادثة بتكلفة 6 جنيهات</li><li>158,687 ظهورًا من سبعة إعلانات</li></ul></div>
+              <div class="ind-client"><div><h5>Honda Power Products</h5><small>ميتا، معدات طاقة</small></div><ul><li>4,156 متابعة أو إعجابًا بتكلفة 0.47 جنيه</li><li>216,911 ظهورًا بإنفاق 4,304 جنيهات</li></ul></div>
+              <div class="ind-client"><div><h5>Hajjo</h5><small>ميتا، ملابس رجالية</small></div><ul><li>15.10 جنيهًا للمحادثة</li><li>257 محادثة من أفضل إعلان</li></ul></div>
+              <div class="ind-client"><div><h5>ABC Egypt</h5><small>ميتا، مصر</small></div><ul><li>158 عميلًا محتملًا، ابتداءً من 1.21 دولار</li><li>1,016,631 ظهورًا</li></ul></div>
+              <p class="ind-more"><b>عملت أيضًا مع</b> Pro Fit</p>
+            </div>
+            <div>
+              <h4>كيف أديرها</h4>
+              <ol><li>تشغيل عدة إعلانات معًا، والأقل تكلفة يأخذ الميزانية.</li><li>إعلانات التفاعل تبني الجمهور، وإعلانات الرسائل تجلب الاستفسارات.</li><li>تكلفة المحادثة تحدد ما يستمر.</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
       <article class="ind" data-i="travel" hidden>
         <div class="ind-band" aria-hidden="true"><img class="logo-gold" src="/assets/35-le-mariage-orabi-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/33-amexco-paradise-logo.webp" width="360" height="360" alt="" loading="lazy" /><img class="logo-gold" src="/assets/01-camino-logo.webp" width="480" height="480" alt="" loading="lazy" /><img class="logo-gold" src="/assets/36-next-travel-logo.webp" width="360" height="255" alt="" loading="lazy" /><img class="logo-gold" src="/assets/37-bravo-travel-logo.webp" width="359" height="360" alt="" loading="lazy" /></div>
         <div class="ind-body">
@@ -842,6 +883,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
               <h4>العملاء والنتائج</h4>
               <div class="ind-client"><div><h5>Le Mariage Orabi</h5><small>ميتا، مصر</small></div><ul><li>4,343 محادثة من أفضل إعلان</li><li>3.52 جنيه للمحادثة</li></ul></div>
               <div class="ind-client"><div><h5>DJ Sam</h5><small>ميتا، أفراح ومناسبات، مصر</small></div><ul><li>16 حملة و1.25 مليون ظهور</li><li>69% من جهات الاتصال الجديدة من الإعلانات</li></ul></div>
+              <div class="ind-client"><div><h5>Accordionella</h5><small>ميتا، موسيقى حية، مصر</small></div><ul><li>365 محادثة في أغسطس 2026 بتكلفة 81 جنيهًا للمحادثة</li></ul></div>
               <div class="ind-client"><div><h5>Amexco Paradise</h5><small>ميتا، العين السخنة</small></div><ul><li>أفضل إعلان: 382 محادثة بتكلفة 25.53 جنيهًا</li></ul></div>
               <div class="ind-client"><div><h5>Camino</h5><small>خطة تيك توك وإنستجرام، السعودية</small></div><ul><li>أربع مجموعات إعلانية خلال 15 يومًا بميزانية 4,000 ريال</li></ul></div>
               <p class="ind-more"><b>عملت أيضًا مع</b> Next Travel · Bravo Travel</p>
@@ -1000,20 +1042,34 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 
       <h3 class="proof-head">من داخل الحسابات الإعلانية</h3>
       <p class="proof-sub">جداول النتائج من منصات الإعلان. اضغط أي صورة لقراءتها. حُذفت أسماء الحسابات وأرقامها.</p>
-      <div class="proofs">
+      <div class="proofs short">
         <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: حكاية الشواية"><img src="/assets/proof-hekaya.webp?v=2" width="590" height="631" alt="نتائج مدير الإعلانات: حكاية الشواية" loading="lazy" /></button><figcaption><small>مطعم، السعودية</small><b>حكاية الشواية</b><strong>10 ملايين ظهور مدفوع</strong><span>13,911 تسجيلًا بتكلفة 4.72 ريال للتسجيل</span></figcaption></figure>
         <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: عائن للتقييم"><img src="/assets/proof-aain.webp?v=2" width="740" height="574" alt="نتائج مدير الإعلانات: عائن للتقييم" loading="lazy" /></button><figcaption><small>إعلانات جوجل، السعودية</small><b>عائن للتقييم</b><strong>39,806 نقرة وتفاعلًا</strong><span>متوسط التكلفة 1.95 ريال من إنفاق 77,662 ريالًا</span></figcaption></figure>
         <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: Straumann"><img src="/assets/proof-straumann.webp?v=2" width="654" height="630" alt="نتائج مدير الإعلانات: Straumann" loading="lazy" /></button><figcaption><small>ميتا، السعودية</small><b>Straumann</b><strong>11.7 مليون ظهور</strong><span>53 إعلانًا بإنفاق 42,970 ريالًا</span></figcaption></figure>
-        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: Étoile"><img src="/assets/proof-etoile.webp?v=2" width="932" height="294" alt="نتائج مدير الإعلانات: Étoile" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Étoile</b><strong>7.3 ملايين ظهور</strong><span>من مارس إلى يوليو 2024</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: Étoile"><img src="/assets/proof-etoile.webp?v=3" width="1361" height="429" alt="نتائج مدير الإعلانات: Étoile" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Étoile</b><strong>7.3 ملايين ظهور</strong><span>من مارس إلى يوليو 2024</span></figcaption></figure>
         <figure class="proof" data-i="ecom"><button type="button" aria-label="تكبير الصورة: Kleen Gaming"><img src="/assets/proof-kleen.webp?v=2" width="923" height="562" alt="نتائج مدير الإعلانات: Kleen Gaming" loading="lazy" /></button><figcaption><small>إعلانات تيك توك، السعودية</small><b>Kleen Gaming</b><strong>0.05 ريال للنقرة</strong><span>3.6 ملايين ظهور بإنفاق 20,601 ريال</span></figcaption></figure>
         <figure class="proof" data-i="ecom"><button type="button" aria-label="تكبير الصورة: Shapers"><img src="/assets/proof-shapers.webp?v=2" width="586" height="474" alt="نتائج مدير الإعلانات: Shapers" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Shapers</b><strong>3,410 محادثات</strong><span>11.74 جنيهًا للمحادثة</span></figcaption></figure>
-        <figure class="proof" data-i="travel"><button type="button" aria-label="تكبير الصورة: Le Mariage Orabi"><img src="/assets/proof-orabi.webp?v=2" width="486" height="438" alt="نتائج مدير الإعلانات: Le Mariage Orabi" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Le Mariage Orabi</b><strong>3.52 جنيه للمحادثة</strong><span>4,343 محادثة من أفضل إعلان</span></figcaption></figure>
-        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: مشاريع عقارية جديدة"><img src="/assets/proof-property-leads.webp?v=2" width="565" height="373" alt="نتائج مدير الإعلانات: مشاريع عقارية جديدة" loading="lazy" /></button><figcaption><small>نماذج ميتا، مصر</small><b>مشاريع عقارية جديدة</b><strong>223 عميلًا محتملًا</strong><span>72.53 جنيهًا للعميل في المتوسط</span></figcaption></figure>
+        <figure class="proof" data-i="travel"><button type="button" aria-label="تكبير الصورة: Le Mariage Orabi"><img src="/assets/proof-orabi.webp?v=3" width="729" height="657" alt="نتائج مدير الإعلانات: Le Mariage Orabi" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Le Mariage Orabi</b><strong>3.52 جنيه للمحادثة</strong><span>4,343 محادثة من أفضل إعلان</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: مشاريع عقارية جديدة"><img src="/assets/proof-property-leads.webp?v=3" width="802" height="530" alt="نتائج مدير الإعلانات: مشاريع عقارية جديدة" loading="lazy" /></button><figcaption><small>نماذج ميتا، مصر</small><b>مشاريع عقارية جديدة</b><strong>223 عميلًا محتملًا</strong><span>72.53 جنيهًا للعميل في المتوسط</span></figcaption></figure>
         <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: الشيخ"><img src="/assets/proof-sheikh.webp?v=2" width="610" height="400" alt="نتائج مدير الإعلانات: الشيخ" loading="lazy" /></button><figcaption><small>ميتا، مطعم</small><b>الشيخ</b><strong>0.18 دولار للمحادثة</strong><span>584 محادثة من ستة إعلانات</span></figcaption></figure>
         <figure class="proof" data-i="travel"><button type="button" aria-label="تكبير الصورة: Amexco Paradise"><img src="/assets/proof-amexco.webp?v=2" width="528" height="464" alt="نتائج مدير الإعلانات: Amexco Paradise" loading="lazy" /></button><figcaption><small>ميتا، العين السخنة</small><b>Amexco Paradise</b><strong>882,347 ظهورًا</strong><span>أفضل إعلان: 382 محادثة بتكلفة 25.53 جنيهًا</span></figcaption></figure>
-        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: د. عمرو الدرس"><img src="/assets/proof-amr-elders.webp?v=2" width="543" height="469" alt="نتائج مدير الإعلانات: د. عمرو الدرس" loading="lazy" /></button><figcaption><small>ميتا، عيادة عظام</small><b>د. عمرو الدرس</b><strong>883,149 ظهورًا</strong><span>ابتداءً من 0.01 جنيه للتفاعل</span></figcaption></figure>
-        <figure class="proof" data-i="power"><button type="button" aria-label="تكبير الصورة: Honda Power Products"><img src="/assets/proof-honda.webp?v=2" width="647" height="318" alt="نتائج مدير الإعلانات: Honda Power Products" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Honda Power Products</b><strong>0.47 جنيه للمتابع</strong><span>4,156 متابعة أو إعجابًا من إعلان واحد</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: د. عمرو الدرس"><img src="/assets/proof-amr-elders.webp?v=3" width="673" height="582" alt="نتائج مدير الإعلانات: د. عمرو الدرس" loading="lazy" /></button><figcaption><small>ميتا، عيادة عظام</small><b>د. عمرو الدرس</b><strong>883,149 ظهورًا</strong><span>ابتداءً من 0.01 جنيه للتفاعل</span></figcaption></figure>
+        <figure class="proof" data-i="retail"><button type="button" aria-label="تكبير الصورة: Honda Power Products"><img src="/assets/proof-honda.webp?v=3" width="906" height="445" alt="نتائج مدير الإعلانات: Honda Power Products" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Honda Power Products</b><strong>0.47 جنيه للمتابع</strong><span>4,156 متابعة أو إعجابًا من إعلان واحد</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: El Doha Development"><img src="/assets/proof-eldoha.webp" width="936" height="300" alt="نتائج مدير الإعلانات: El Doha Development" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>El Doha Development</b><strong>27.51 جنيهًا للعميل المحتمل</strong><span>328,636 ظهورًا من ستة إعلانات</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: Delta Development"><img src="/assets/proof-delta.webp" width="1017" height="603" alt="نتائج مدير الإعلانات: Delta Development" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Delta Development</b><strong>85 عميلًا محتملًا بتكلفة 50.63 جنيهًا</strong><span>إعلان واحد وصل إلى 319,857 شخصًا</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: Maqam"><img src="/assets/proof-maqam.webp" width="1492" height="465" alt="نتائج مدير الإعلانات: Maqam" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>Maqam</b><strong>21 عميلًا محتملًا بتكلفة 37.06 جنيهًا</strong><span>146,247 ظهورًا من ست مجموعات إعلانية</span></figcaption></figure>
+        <figure class="proof" data-i="realestate"><button type="button" aria-label="تكبير الصورة: G.Stone"><img src="/assets/proof-gstone.webp" width="1018" height="482" alt="نتائج مدير الإعلانات: G.Stone" loading="lazy" /></button><figcaption><small>ميتا، العاصمة الإدارية</small><b>G.Stone</b><strong>215,228 ظهورًا</strong><span>ابتداءً من 0.02 جنيه للتفاعل</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: Dr. Samar Samir"><img src="/assets/proof-samar.webp" width="1086" height="418" alt="نتائج مدير الإعلانات: Dr. Samar Samir" loading="lazy" /></button><figcaption><small>ميتا، علاج طبيعي</small><b>Dr. Samar Samir</b><strong>550,383 ظهورًا</strong><span>55 محادثة بتكلفة 11.53 جنيهًا للمحادثة</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: Dental Town"><img src="/assets/proof-dental-town.webp" width="1500" height="308" alt="نتائج مدير الإعلانات: Dental Town" loading="lazy" /></button><figcaption><small>ميتا، عيادة أسنان</small><b>Dental Town</b><strong>11.09 جنيهًا للمحادثة</strong><span>126 محادثة من إعلان واحد</span></figcaption></figure>
+        <figure class="proof" data-i="clinic"><button type="button" aria-label="تكبير الصورة: Paws Up"><img src="/assets/proof-pawsup.webp" width="1500" height="475" alt="نتائج مدير الإعلانات: Paws Up" loading="lazy" /></button><figcaption><small>ميتا، عيادة بيطرية</small><b>Paws Up</b><strong>267 محادثة</strong><span>ابتداءً من 13.92 جنيهًا للمحادثة</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: Ben Moury"><img src="/assets/proof-benmoury.webp" width="1500" height="494" alt="نتائج مدير الإعلانات: Ben Moury" loading="lazy" /></button><figcaption><small>ميتا، مطعم برجر</small><b>Ben Moury</b><strong>422 محادثة</strong><span>ابتداءً من 7.67 جنيهات، من أربعة إعلانات</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: Amazon Café"><img src="/assets/proof-amazon.webp" width="1444" height="641" alt="نتائج مدير الإعلانات: Amazon Café" loading="lazy" /></button><figcaption><small>ميتا، مقهى ومطعم</small><b>Amazon Café</b><strong>863,199 ظهورًا</strong><span>الوصول إلى 634,884 شخصًا بإنفاق 4,347 جنيهًا</span></figcaption></figure>
+        <figure class="proof" data-i="fnb"><button type="button" aria-label="تكبير الصورة: Al Harafish"><img src="/assets/proof-alharafish.webp" width="1500" height="415" alt="نتائج مدير الإعلانات: Al Harafish" loading="lazy" /></button><figcaption><small>ميتا، السعودية</small><b>Al Harafish</b><strong>80,914 تفاعلًا</strong><span>0.01 ريال للتفاعل، و160,982 ظهورًا</span></figcaption></figure>
+        <figure class="proof" data-i="retail"><button type="button" aria-label="تكبير الصورة: BRAVA Power"><img src="/assets/proof-brava.webp" width="1442" height="544" alt="نتائج مدير الإعلانات: BRAVA Power" loading="lazy" /></button><figcaption><small>ميتا، منتجات طاقة</small><b>BRAVA Power</b><strong>278 محادثة بتكلفة 6 جنيهات</strong><span>158,687 ظهورًا من سبعة إعلانات</span></figcaption></figure>
+        <figure class="proof" data-i="retail"><button type="button" aria-label="تكبير الصورة: Hajjo"><img src="/assets/proof-hajjo.webp" width="1443" height="413" alt="نتائج مدير الإعلانات: Hajjo" loading="lazy" /></button><figcaption><small>ميتا، ملابس رجالية</small><b>Hajjo</b><strong>15.10 جنيهًا للمحادثة</strong><span>257 محادثة من أفضل إعلان</span></figcaption></figure>
+        <figure class="proof" data-i="retail"><button type="button" aria-label="تكبير الصورة: ABC Egypt"><img src="/assets/proof-abc.webp" width="1500" height="486" alt="نتائج مدير الإعلانات: ABC Egypt" loading="lazy" /></button><figcaption><small>ميتا، مصر</small><b>ABC Egypt</b><strong>158 عميلًا محتملًا، ابتداءً من 1.21 دولار</strong><span>1,016,631 ظهورًا</span></figcaption></figure>
       </div>
+      <button type="button" class="btn btn-ghost proofs-more" id="moreProofs">عرض كل الصور الـ25</button>
       <dialog class="lb" id="lb"><img alt="" /><div class="lb-nav"><button type="button" class="btn btn-ghost" id="lbPrev">السابق</button><button type="button" class="btn btn-ghost" id="lbNext">التالي</button><button type="button" class="btn btn-ghost" id="lbClose">إغلاق</button></div></dialog>
     </section>
 
@@ -1100,6 +1156,36 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
             <p class="plan-type">تقرير أداء وخطة المرحلة التالية</p>
             <p>مراجعة 16 حملة، ثم ثلاثة سيناريوهات لميزانية المرحلة التالية.</p>
             <dl><div><dt>محادثة</dt><dd>1,997+</dd></div><div><dt>أقل تكلفة للمحادثة</dt><dd>31.88 جنيه</dd></div><div><dt>من جهات الاتصال الجديدة من الإعلانات</dt><dd>69%</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="travel">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-accordionella-1.webp" aria-label="تكبير الصفحة 1: Accordionella"><img src="/assets/plan-accordionella-1-s.webp" width="560" height="315" alt="Accordionella، صفحة 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-accordionella-2.webp" aria-label="تكبير الصفحة 2: Accordionella"><img src="/assets/plan-accordionella-2-s.webp" width="560" height="315" alt="Accordionella، صفحة 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-accordionella-3.webp" aria-label="تكبير الصفحة 3: Accordionella"><img src="/assets/plan-accordionella-3-s.webp" width="560" height="315" alt="Accordionella، صفحة 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-accordionella-4.webp" aria-label="تكبير الصفحة 4: Accordionella"><img src="/assets/plan-accordionella-4-s.webp" width="560" height="315" alt="Accordionella، صفحة 4" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>فرقة موسيقية، مصر</small>
+            <h3>Accordionella</h3>
+            <p class="plan-type">تقرير أداء</p>
+            <p>أغسطس مقابل سبتمبر 2026: ما الذي تغيّر، ولماذا ارتفعت التكلفة، وخطة إعادتها.</p>
+            <dl><div><dt>محادثة في أغسطس</dt><dd>365</dd></div><div><dt>للمحادثة في أغسطس</dt><dd>81 جنيهًا</dd></div><div><dt>أسباب مقيسة</dt><dd>3</dd></div></dl>
+          </div>
+        </article>
+        <article class="plan" data-i="ecom">
+          <div class="pages">
+            <button type="button" data-full="/assets/plan-heshma-1.webp" aria-label="تكبير الصفحة 1: حشمة"><img src="/assets/plan-heshma-1-s.webp" width="560" height="315" alt="حشمة، صفحة 1" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-heshma-2.webp" aria-label="تكبير الصفحة 2: حشمة"><img src="/assets/plan-heshma-2-s.webp" width="560" height="315" alt="حشمة، صفحة 2" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-heshma-3.webp" aria-label="تكبير الصفحة 3: حشمة"><img src="/assets/plan-heshma-3-s.webp" width="560" height="315" alt="حشمة، صفحة 3" loading="lazy" /></button>
+            <button type="button" data-full="/assets/plan-heshma-4.webp" aria-label="تكبير الصفحة 4: حشمة"><img src="/assets/plan-heshma-4-s.webp" width="560" height="315" alt="حشمة، صفحة 4" loading="lazy" /></button>
+          </div>
+          <div class="plan-body">
+            <small>متجر أزياء محتشمة، مصر</small>
+            <h3>حشمة</h3>
+            <p class="plan-type">خطة إعلانية</p>
+            <p>خطة شهر على إنستجرام، بنطاقات متوقعة لكل مرحلة وقواعد مكتوبة لإيقاف الإعلان أو توسيعه.</p>
+            <dl><div><dt>الميزانية الشهرية المخططة</dt><dd>30,000 جنيه</dd></div><div><dt>رسالة متوقعة</dt><dd>482–1,050</dd></div><div><dt>مادة إعلانية</dt><dd>14</dd></div></dl>
           </div>
         </article>
         <article class="plan" data-i="travel">
@@ -1343,6 +1429,8 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
 
   /* industry filter */
   var chips = document.querySelectorAll('.fbar button'), cs = document.querySelectorAll('.case'), ps = document.querySelectorAll('.proof'), pl = document.querySelectorAll('.plan');
+  var pfAll = false, pfWrap = document.querySelector('.proofs'), pfMore = document.getElementById('moreProofs');
+  pfMore.addEventListener('click', function(){ pfAll = true; pfWrap.classList.remove('short'); pfMore.hidden = true; });
   chips.forEach(function(b){ b.addEventListener('click', function(){
     var f = b.dataset.f, n = 0, n2, casesEl = document.querySelector('.cases');
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
@@ -1352,6 +1440,7 @@ a.brand::after{right:auto;left:12px;content:"\2196"}
     n2 = 0; pl.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.i !== f; if (!c.hidden) n2++; });
     document.getElementById('plans').hidden = !n2;
     document.querySelector('.plans').classList.toggle('one', n2 < 2);
+    pfWrap.classList.toggle('short', f === 'all' && !pfAll); pfMore.hidden = f !== 'all' || pfAll;
     casesEl.hidden = !n; casesEl.classList.toggle('one', n < 3);
     document.getElementById('work').scrollIntoView();
   }); });
