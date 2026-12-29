@@ -273,11 +273,20 @@ BODY = """<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->""" % GTM
+TRACK = (ROOT/"assets"/"track.js").read_text(encoding="utf-8")
 n = 0
 for f in ROOT.rglob("index.html"):
     s = f.read_text(encoding="utf-8")
     if GTM not in s:
-        s, a = re.subn(r'(<meta charset="utf-8" />)', lambda m: m[1] + "\n" + HEAD, s, count=1)
+        rel = f.relative_to(ROOT).as_posix(); lang = "ar" if rel.startswith("ar/") else "en"; rel = rel.removeprefix("ar/")
+        ind = next((v[0] for v in IND.values() if rel == f"work/{v[0]}/index.html"), "none")
+        kind = {"index.html":"home"}.get(rel) or {"work":"industry","services":"service","videos":"videos"}[rel.split("/")[0]]
+        ctx = f"""<!-- Data layer: page details, read by GTM -->
+<script>window.siteContext={{page_type:'{kind}',industry:'{ind}',site_language:'{lang}'}};
+window.dataLayer=window.dataLayer||[];dataLayer.push(siteContext);</script>
+"""
+        s = s.replace("</body>", f'<script src="/assets/track.js?v={ver(TRACK)}" defer></script>\n</body>', 1)
+        s, a = re.subn(r'(<meta charset="utf-8" />)', lambda m: m[1] + "\n" + ctx + HEAD, s, count=1)
         s, b = re.subn(r'(<body[^>]*>)', lambda m: m[1] + "\n" + BODY, s, count=1)
         assert a and b, f
         f.write_text(s, encoding="utf-8")
