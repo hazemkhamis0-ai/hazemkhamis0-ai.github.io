@@ -217,3 +217,7 @@ body = "\n".join(
 print(f"videos: {len(videos)} | pages: {len(written)} | noindex: {NOINDEX}")
 for w in written: print("  ", w)
 print("sitemap urls:", len(urls))
+
+# the full sitemap belongs to build_pages.py
+import subprocess, sys
+subprocess.run([sys.executable, str(ROOT / "build" / "build_pages.py")], check=True)

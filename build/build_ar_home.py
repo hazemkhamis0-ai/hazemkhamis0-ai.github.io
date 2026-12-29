@@ -3,7 +3,7 @@
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://hazemkhamis.online"
-h = (ROOT / "index.html").read_text(encoding="utf-8")
+h = (ROOT / "build" / "home.src").read_text(encoding="utf-8")
 
 # ---------- 1. text ----------
 TR = [
@@ -1065,7 +1065,7 @@ h = h.replace('<p class="hero-meta">',
 
 out = ROOT / "ar"
 out.mkdir(exist_ok=True)
-(out / "index.html").write_text(h, encoding="utf-8")
+(ROOT / "build" / ".ar_full.html").write_text(h, encoding="utf-8")
 left = len(re.findall(r'[A-Za-z]{4,}', re.sub(r'<[^>]+>|<style.*?</style>|<script.*?</script>', '',
         re.search(r'<body.*?</body>', h, re.S).group(0), flags=re.S)))
 print("ar/index.html written:", len(h), "bytes | latin words left in body text:", left)
