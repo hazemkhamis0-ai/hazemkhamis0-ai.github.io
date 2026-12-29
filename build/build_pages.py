@@ -259,3 +259,27 @@ d = datetime.date.today().isoformat()
 (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f'  <url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod><priority>{r}</priority></url>\n' for p, r in urls) + '</urlset>\n', encoding="utf-8")
 print(len(urls), "pages")
+
+# ---------- Google Tag Manager on every page ----------
+GTM = "GTM-WXTT6727"
+HEAD = """<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','%s');</script>
+<!-- End Google Tag Manager -->""" % GTM
+BODY = """<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->""" % GTM
+n = 0
+for f in ROOT.rglob("index.html"):
+    s = f.read_text(encoding="utf-8")
+    if GTM not in s:
+        s, a = re.subn(r'(<meta charset="utf-8" />)', lambda m: m[1] + "\n" + HEAD, s, count=1)
+        s, b = re.subn(r'(<body[^>]*>)', lambda m: m[1] + "\n" + BODY, s, count=1)
+        assert a and b, f
+        f.write_text(s, encoding="utf-8")
+    n += 1
+print("GTM on", n, "pages")

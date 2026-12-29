@@ -811,7 +811,7 @@ TR = [
 ("Monthly ad budget (USD)","الميزانية الإعلانية الشهرية (بالدولار)"),("Under $1,000","أقل من 1,000 دولار"),("$1,000 to $5,000","من 1,000 إلى 5,000 دولار"),("$5,000 to $10,000","من 5,000 إلى 10,000 دولار"),("Over $10,000","أكثر من 10,000 دولار"),("Not decided yet","لم تُحدَّد بعد"),
 ("Platforms you want","المنصات المطلوبة"),("<span>Meta</span>","<span>ميتا</span>"),("<span>TikTok</span>","<span>تيك توك</span>"),("<span>Google</span>","<span>جوجل</span>"),("<span>Snapchat</span>","<span>سناب شات</span>"),
 ("What do you need to achieve? (optional)","ما الذي تريد تحقيقه؟ (اختياري)"),("Send on WhatsApp","إرسال عبر واتساب"),
-("Opens WhatsApp with your answers filled in. This site stores nothing.","يفتح واتساب وإجاباتك مكتوبة. لا يحفظ الموقع أي بيانات."),
+("Opens WhatsApp with your answers filled in. Your answers are not saved on this site.","يفتح واتساب وبه إجاباتك جاهزة للإرسال. لا تُحفظ إجاباتك في هذا الموقع."),
 ("Hazem Khamis, Performance Marketer","حازم خميس، متخصص في تسويق الأداء"),
 # nav + identity
 ("Cairo · Egypt &amp; Gulf", "القاهرة · مصر والخليج"),
